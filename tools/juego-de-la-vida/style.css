@@ -50,6 +50,8 @@ p { color: #94a3b8; font-size: 0.9rem; margin-top: 0.25rem; }
   border: 1px solid var(--border-color);
   font-family: monospace;
   font-size: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .canvas-container {
@@ -95,3 +97,71 @@ canvas {
 .btn.danger:hover { background-color: #ef4444; color: #fff; }
 .btn.download { border-color: #38bdf8; color: #38bdf8; }
 .btn.download:hover { background-color: #38bdf8; color: #000; }
+/* Estado de la simulación en la barra de stats */
+.stats-bar .status {
+  color: var(--accent-color);
+  font-size: 0.85rem;
+  text-align: right;
+  flex: 1;
+  margin-left: 1rem;
+  min-width: 0;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* Fila de controles: velocidad, patrones y descarga */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 150px;
+}
+
+.speed-control {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.speed-control span { flex-shrink: 0; }
+
+input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+select.btn {
+  flex: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select.btn option { background: var(--card-bg); color: var(--text-color); }
+
+/* Botones/controles deshabilitados mientras corre la simulación */
+.btn:disabled,
+select.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn:disabled:hover { border-color: var(--border-color); }
+
+:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
