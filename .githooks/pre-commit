@@ -1,0 +1,7 @@
+#!/bin/sh
+# Hook pre-commit de Bibliotek. Se activa con:
+#   git config core.hooksPath .githooks
+sh scripts/check_cifrado.sh --staged || {
+  echo "Commit cancelado por el hook pre-commit (ver arriba)."
+  exit 1
+}

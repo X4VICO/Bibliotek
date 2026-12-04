@@ -204,6 +204,15 @@ python3 .\tools\examhub\scripts\build_manifest.py
 No hagas commit de la versión descifrada por accidente — revisa
 `git diff` antes de subir.
 
+**Red de seguridad:** las asignaturas listadas en `tools/examhub/cifradas.txt`
+no se pueden commitear en claro. Lo impide el hook `.githooks/pre-commit`
+(actívalo una vez por clon con `git config core.hooksPath .githooks`) y,
+como segunda barrera, el workflow `check-cifrado.yml` de GitHub Actions.
+
+Los scripts también leen la contraseña de la variable de entorno
+`EXAMHUB_PASSWORD` (PowerShell: `$env:EXAMHUB_PASSWORD = "..."`), útil para
+no teclearla en cada script de una misma sesión.
+
 ---
 
 ## 🗂️ Scripts

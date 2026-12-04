@@ -17,6 +17,9 @@ Uso:
     python3 scripts/encrypt_subject.py data/cyberops-associate --password "miclave"
     (no recomendado: la contraseña queda en el historial de la terminal)
 
+    También lee la variable de entorno EXAMHUB_PASSWORD si existe (útil para
+    automatizar sin que la contraseña quede en el historial).
+
 IMPORTANTE:
   - Guarda la contraseña en un sitio seguro (gestor de contraseñas). No hay
     forma de recuperar el contenido si la pierdes.
@@ -96,7 +99,7 @@ def main():
         print(f"No existe la carpeta: {args.carpeta}")
         sys.exit(1)
 
-    password = args.password
+    password = args.password or os.environ.get("EXAMHUB_PASSWORD")
     if not password:
         password = getpass.getpass("Contraseña para esta asignatura: ")
         confirmar = getpass.getpass("Repite la contraseña: ")
