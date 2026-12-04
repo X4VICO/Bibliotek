@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planner semanal</title>
+    <title>Planner semanal - Bibliotek</title>
+    <meta name="description" content="Planifica tu semana en bloques de 30 minutos y descárgala como imagen o archivo.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/img/bibliotek.png" />
     <link rel="stylesheet" href="./assets/css/styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
   </head>
   <body>
     <div class="wrap">
@@ -20,10 +21,13 @@
             Volver a Bibliotek
           </a>
           <h1><span class="bracket">/</span>Planner semanal</h1>
-          <p class="hint">Arrastra sobre una franja para crear un bloque de 30 min. Toca uno existente para editarlo.</p>
+          <p class="hint">Arrastra sobre las franjas para crear un bloque (en el móvil, mantén pulsado y arrastra). Toca uno existente para editarlo.</p>
         </div>
         <div class="toolbar">
           <span class="status" id="status">cargando…</span>
+          <button id="addBtn" class="icon-btn" title="Nuevo bloque" aria-label="Nuevo bloque">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
           <button id="themeBtn" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema">
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -55,6 +59,7 @@
         <h2>Reparto de horas</h2>
         <div class="stat-bar" id="statBar"></div>
         <div class="legend" id="legend"></div>
+        <p class="hidden-note" id="hiddenNote" hidden></p>
       </div>
     
     </div>
@@ -62,9 +67,19 @@
     <div class="overlay" id="overlay">
       <div class="card">
         <h3 id="cardTitle">Nuevo bloque</h3>
-        <div class="range" id="cardRange"></div>
-        <input type="text" id="titleInput" placeholder="¿Qué vas a hacer?" maxlength="40">
-        <div class="chips" id="chips"></div>
+        <input type="text" id="titleInput" placeholder="¿Qué vas a hacer?" maxlength="40" aria-label="Título del bloque">
+        <div class="when">
+          <select id="evDay" aria-label="Día"></select>
+          <select id="evStart" aria-label="Empieza a las"></select>
+          <span class="sep">–</span>
+          <select id="evEnd" aria-label="Termina a las"></select>
+        </div>
+        <div class="repeat" id="repeatRow">
+          <span class="repeat-label">Repetir también en</span>
+          <div class="repeat-days" id="repeatDays"></div>
+        </div>
+        <div class="chips" id="chips" role="radiogroup" aria-label="Etiqueta"></div>
+        <div class="block-error" id="blockError" role="alert" hidden></div>
         <div class="card-actions">
           <button id="deleteBtn" class="text-danger" style="display:none;">Eliminar</button>
           <button id="cancelBtn">Cancelar</button>

@@ -193,7 +193,8 @@ button.text-danger:hover{color:var(--danger);background:rgba(229,72,77,0.1);}
 .day-col{
   position:relative;
   border-right:1px solid var(--line);
-  touch-action:none;
+  /* deja hacer scroll con el dedo; el arrastre para crear bloques empieza tras mantener pulsado */
+  touch-action:pan-x pan-y;
 }
 .hour-slot{
   height:var(--row-h);
@@ -551,3 +552,35 @@ button.text-danger:hover{color:var(--danger);background:rgba(229,72,77,0.1);}
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;}
 }
+
+/* ---------- bloque: día, horas y repetición ---------- */
+.block:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.chip{font-family:inherit;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.when{display:flex;align-items:center;gap:6px;margin-bottom:14px;}
+.when select{
+  flex:1;min-width:0;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  padding:7px 6px;border-radius:8px;
+  border:1px solid var(--line-hour);background:var(--surface);color:var(--ink);
+}
+.when #evDay{flex:1.3;font-family:'Space Grotesk',sans-serif;}
+.when .sep{color:var(--ink-faint);}
+.repeat{margin-bottom:14px;}
+.repeat[hidden]{display:none;}
+.repeat-label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:6px;}
+.repeat-days{display:flex;gap:4px;flex-wrap:wrap;}
+.repeat-days label{position:relative;cursor:pointer;}
+.repeat-days input{position:absolute;opacity:0;width:1px;height:1px;}
+.repeat-days span{
+  display:inline-block;min-width:34px;text-align:center;
+  padding:5px 4px;border-radius:7px;font-size:11px;
+  border:1.5px solid var(--line-hour);color:var(--ink-soft);background:var(--surface);
+}
+.repeat-days input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);}
+.repeat-days input:disabled + span{opacity:.6;cursor:default;}
+.repeat-days input:focus-visible + span{outline:2px solid var(--accent);outline-offset:1px;}
+.block-error{font-size:11.5px;color:var(--danger);margin:-8px 0 14px;line-height:1.4;}
+.block-error[hidden]{display:none;}
+.hidden-note{font-size:11.5px;color:var(--ink-soft);margin:10px 0 0;}
+.hidden-note[hidden]{display:none;}

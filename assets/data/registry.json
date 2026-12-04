@@ -19,7 +19,7 @@
     "category": "herramientas",
     "type": "web",
     "description": "Diseña tu rutina semanal interactiva y expórtala como imagen o JSON.",
-    "path": "./tools/Planner-semanal/index.html",
+    "path": "./tools/planner-semanal/index.html",
     "tags": [
       "Web",
       "Productividad",
