@@ -3,7 +3,6 @@ let ITEMS = GV_STORE.get('gv_inventario_items', []);
 let activeCategory = 'todos';
 let pendingImportData = null;
 let gvChartInstance = null;
-let toastTimer = null;
 let gvExpanded = new Set();
 let gvSort = { field: 'fecha', dir: 'desc' };
 let gvChartMode = 'mes'; // 'mes' | 'año'
@@ -18,31 +17,6 @@ const GV_XLSX_TYPES = [{ description: 'Libro de Excel', accept: { 'application/v
 const GV_XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 // ---------- Helpers ----------
-function gvHtmlEsc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function gvFormatDate(iso) {
-  if (!iso) return '—';
-  const [y, m, d] = String(iso).split('-');
-  if (!y || !m || !d) return iso;
-  return `${d}/${m}/${y}`;
-}
-function gvFormatMoney(n) {
-  if (n === null || n === undefined || n === '') return '—';
-  return Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-}
-function gvDaysDiff(fromISO, toISO) { return Math.round((new Date(toISO) - new Date(fromISO)) / 86400000); }
-function gvRowsOrHeader(rows, headers) { if (rows.length) return rows; const o = {}; headers.forEach(h => o[h] = ''); return [o]; }
-function gvToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
-}
-function gvOpenModal(id) { document.getElementById(id).classList.add('open'); }
-function gvCloseModal(id) { document.getElementById(id).classList.remove('open'); }
-function gvRound2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
 
 function gvAllCategories() {
   const set = new Set(ITEMS.map(i => i.categoria).filter(Boolean));
@@ -57,8 +31,9 @@ function gvCatColor(name) {
 // Duración en meses completos entre dos fechas ISO (fin por defecto = hoy).
 function gvDurationMonths(startISO, endISO) {
   if (!startISO) return null;
-  const start = new Date(startISO);
-  const end = endISO ? new Date(endISO) : new Date();
+  const start = gvParseISO(startISO);
+  const end = endISO ? gvParseISO(endISO) : new Date();
+  if (!start || !end) return null;
   let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
   if (end.getDate() < start.getDate()) months--;
   return Math.max(0, months);
@@ -72,9 +47,7 @@ function gvDurationLabel(months) {
 }
 function gvFinGarantia(item) {
   if (!item.fechaCompra || !item.garantiaMeses) return '';
-  const d = new Date(item.fechaCompra);
-  d.setMonth(d.getMonth() + Number(item.garantiaMeses));
-  return d.toISOString().slice(0, 10);
+  return gvAddMonths(item.fechaCompra, item.garantiaMeses);
 }
 
 // ---------- Persistencia ----------
@@ -87,14 +60,7 @@ function gvSaveState() {
 }
 
 function gvBuildSheetsRows() {
-  const headers = ['Categoría', 'Artículo', 'Marca / Modelo', 'Fecha compra', 'Precio (€)', 'Vendedor / Tienda', 'Garantía (meses)', 'Estado', 'Fecha baja', 'Observaciones'];
-  const rows = ITEMS.map(i => ({
-    'Categoría': i.categoria, 'Artículo': i.articulo, 'Marca / Modelo': i.marcaModelo,
-    'Fecha compra': i.fechaCompra, 'Precio (€)': i.precio, 'Vendedor / Tienda': i.vendedor,
-    'Garantía (meses)': i.garantiaMeses, 'Estado': i.estado === 'baja' ? 'De baja' : 'Activo',
-    'Fecha baja': i.fechaBaja, 'Observaciones': i.observaciones
-  }));
-  return { headers, rows };
+  return GV_SHEETS.inventario(ITEMS);
 }
 
 const GV_OWN_SHEETS = ['Inventario'];
@@ -129,7 +95,7 @@ async function gvAdoptHandle(handle) {
   try {
     const file = await handle.getFile();
     const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     ITEMS = gvParseWorkbook(wb);
     gvFileHandle = handle;
     gvFileName = handle.name;
@@ -162,7 +128,7 @@ async function gvOpenFile() {
   try {
     const res = await GV_FILE.open({ types: GV_XLSX_TYPES, accept: '.xlsx,.xls' });
     const buf = await res.file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     ITEMS = gvParseWorkbook(wb);
     gvFileHandle = res.handle;
     gvFileName = res.name;
@@ -249,7 +215,7 @@ function gvComputeStats(filtered) {
   const duraciones = bajas.map(i => gvDurationMonths(i.fechaCompra, i.fechaBaja)).filter(m => m !== null);
   const duracionMedia = duraciones.length ? Math.round(duraciones.reduce((a, b) => a + b, 0) / duraciones.length) : null;
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = gvToday();
   const conGarantia = filtered
     .filter(i => i.estado !== 'baja' && gvFinGarantia(i))
     .map(i => ({ item: i, fin: gvFinGarantia(i) }))
@@ -264,7 +230,7 @@ function gvRenderStats(filtered) {
   const s = gvComputeStats(filtered);
   let gHtml = '—', gClass = '';
   if (s.garantia) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = gvToday();
     const days = gvDaysDiff(today, s.garantia.fin);
     if (days < 0) { gClass = 'bad'; gHtml = 'Caducada'; }
     else if (days <= 30) { gClass = 'warn'; gHtml = `en ${days} días`; }
@@ -463,7 +429,7 @@ function gvRenderTable() {
     return 0;
   });
   gvUpdateSortHeaders();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = gvToday();
 
   document.getElementById('itemsBody').innerHTML = rows.length ? rows.map(i => {
     let garHtml = '—';
@@ -524,7 +490,7 @@ function gvOpenItemModal(item) {
   document.getElementById('itemEstado').value = item ? item.estado : 'activo';
   document.getElementById('itemArticulo').value = item ? item.articulo : '';
   document.getElementById('itemMarcaModelo').value = item ? (item.marcaModelo || '') : '';
-  document.getElementById('itemFechaCompra').value = item ? (item.fechaCompra || '') : new Date().toISOString().slice(0, 10);
+  document.getElementById('itemFechaCompra').value = item ? (item.fechaCompra || '') : gvToday();
   document.getElementById('itemPrecio').value = item ? (item.precio ?? '') : '';
   document.getElementById('itemVendedor').value = item ? (item.vendedor || '') : '';
   document.getElementById('itemGarantia').value = item ? (item.garantiaMeses ?? '') : '';

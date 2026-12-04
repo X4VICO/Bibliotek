@@ -3,41 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gestión de Vida</title>
+<title>Gestión de Vida - Bibliotek</title>
+<meta name="description" content="Garaje, inventario, deudas y vida laboral en un mismo sitio, guardado en tu propio Excel.">
 <link rel="stylesheet" href="./assets/css/style.css">
 <link rel="icon" type="image/png" href="../../assets/img/bibliotek.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <a class="back-link" href="../../index.html">← Bibliotek</a>
-      <button id="readmeBtn" onclick="toggleReadme()" class="btn-readme">📖 Ver README</button>
+      <button id="readmeBtn" type="button" class="btn-readme">📖 Ver README</button>
     </header>
 
-    <div class="title-block" style="margin-bottom:1.6rem;">
+    <div class="title-block hub-title">
       <h1>🧭 Gestión de Vida</h1>
       <p>Un panel para las cosas que quieres llevar controladas: el coche, lo que compras, lo que debes y por dónde has pasado.</p>
     </div>
 
-    <div id="readmeCard" class="card" style="display:none; margin-bottom:2rem; border-color: var(--green); width:100%;">
-      <div style="border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:16px;">
-        <h2 style="color:var(--green); margin:0; font-size:1.2rem; font-family:var(--font-display);">📖 README.md</h2>
-      </div>
-      <div id="readmeContent" class="readme-body" style="max-height:520px; overflow-y:auto; padding-right:10px;">
-        ⏳ Cargando contenido...
-      </div>
-    </div>
+    <section id="readmeCard" class="card readme-card" hidden>
+      <div class="readme-head"><h2>📖 README.md</h2></div>
+      <div id="readmeContent" class="readme-body">⏳ Cargando contenido...</div>
+    </section>
 
     <div class="hub-grid" id="hubGrid"></div>
 
     <div class="template-box">
       <p><strong>¿Primera vez?</strong> Descarga la plantilla Excel con las hojas ya preparadas, rellénala (o impórtala directamente en cada app) y empieza desde ahí.</p>
-      <button class="btn primary" onclick="gvDownloadFullTemplate()">⬇ Descargar plantilla Excel</button>
+      <button class="btn primary" type="button" id="btnTemplate">⬇ Descargar plantilla Excel</button>
+    </div>
+
+    <div class="template-box backup-box">
+      <p><strong>Copia de seguridad.</strong> Descarga en un solo Excel todo lo que tienen guardado las cuatro apps en este navegador. Para recuperarlo, ábrelo desde cualquier app con «Abrir archivo»: cada una lee su hoja.</p>
+      <button class="btn" type="button" id="btnBackup">💾 Descargar copia completa</button>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <footer>
     <div class="footer-content">
@@ -54,7 +58,9 @@
   </footer>
 
   <script src="./assets/js/shared/storage.js"></script>
+  <script src="./assets/js/shared/ui.js"></script>
   <script src="./assets/js/shared/io.js"></script>
+  <script src="./assets/js/shared/sheets.js"></script>
   <script src="./assets/js/shared/template.js"></script>
   <script src="./assets/js/hub.js"></script>
 </body>

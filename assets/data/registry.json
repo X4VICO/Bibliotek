@@ -31,7 +31,7 @@
     "title": "Gestión de Vida",
     "category": "herramientas",
     "type": "web",
-    "description": "Gestiona tus cosillas de manera comoda (las que a mi me convienen de momento xd)",
+    "description": "Garaje, inventario, deudas y vida laboral en un mismo sitio, guardado en tu propio Excel.",
     "path": "./tools/gestion-vida/index.html",
     "tags": [
       "Web",

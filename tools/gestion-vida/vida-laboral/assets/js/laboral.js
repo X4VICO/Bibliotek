@@ -3,7 +3,6 @@ let ITEMS = GV_STORE.get('gv_laboral_items', []);
 let activeTipo = 'todos';
 let pendingImportData = null;
 let gvChartInstance = null;
-let toastTimer = null;
 let gvExpanded = new Set();
 let gvSort = { field: 'fecha', dir: 'desc' };
 let gvChartMode = 'mes'; // 'mes' | 'año'
@@ -18,25 +17,6 @@ const GV_XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetm
 const GV_OWN_SHEETS = ['Vida Laboral'];
 
 // ---------- Helpers ----------
-function gvHtmlEsc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function gvFormatDate(iso) {
-  if (!iso) return '—';
-  const [y, m, d] = String(iso).split('-');
-  if (!y || !m || !d) return iso;
-  return `${d}/${m}/${y}`;
-}
-function gvRowsOrHeader(rows, headers) { if (rows.length) return rows; const o = {}; headers.forEach(h => o[h] = ''); return [o]; }
-function gvToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
-}
-function gvOpenModal(id) { document.getElementById(id).classList.add('open'); }
-function gvCloseModal(id) { document.getElementById(id).classList.remove('open'); }
 
 function gvAllTipos() { return Array.from(new Set(ITEMS.map(i => i.tipoContrato).filter(Boolean))); }
 function gvCatColor(name) {
@@ -47,8 +27,9 @@ function gvCatColor(name) {
 
 function gvDurationMonths(startISO, endISO) {
   if (!startISO) return 0;
-  const start = new Date(startISO);
-  const end = endISO ? new Date(endISO) : new Date();
+  const start = gvParseISO(startISO);
+  const end = endISO ? gvParseISO(endISO) : new Date();
+  if (!start || !end) return 0;
   let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
   if (end.getDate() < start.getDate()) months--;
   return Math.max(0, months);
@@ -70,12 +51,7 @@ function gvSaveState() {
 }
 
 function gvBuildSheetsRows() {
-  const headers = ['Empresa', 'Puesto', 'Fecha inicio', 'Fecha final', 'Tipo de contrato', 'Modalidad', 'Notas'];
-  const rows = ITEMS.map(i => ({
-    'Empresa': i.empresa, 'Puesto': i.puesto, 'Fecha inicio': i.fechaInicio, 'Fecha final': i.fechaFin,
-    'Tipo de contrato': i.tipoContrato, 'Modalidad': i.modalidad, 'Notas': i.notas
-  }));
-  return { headers, rows };
+  return GV_SHEETS.laboral(ITEMS);
 }
 
 async function gvBuildMergedBuffer(handle) {
@@ -107,7 +83,7 @@ async function gvAdoptHandle(handle) {
   try {
     const file = await handle.getFile();
     const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     ITEMS = gvParseWorkbook(wb);
     gvFileHandle = handle; gvFileName = handle.name; gvDirty = false;
     GV_STORE.set('gv_laboral_items', ITEMS);
@@ -135,7 +111,7 @@ async function gvOpenFile() {
   try {
     const res = await GV_FILE.open({ types: GV_XLSX_TYPES, accept: '.xlsx,.xls' });
     const buf = await res.file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     ITEMS = gvParseWorkbook(wb);
     gvFileHandle = res.handle; gvFileName = res.name; gvDirty = false; gvReconnectHandle = null;
     if (res.handle) GV_FILE.rememberHandle(res.handle);
@@ -196,12 +172,12 @@ function gvRenderAll() {
 function gvComputeTimeline(items) {
   const withDates = items.filter(i => i.fechaInicio).slice().sort((a, b) => a.fechaInicio.localeCompare(b.fechaInicio));
   if (!withDates.length) return [];
-  const minDate = new Date(withDates[0].fechaInicio);
+  const minDate = gvParseISO(withDates[0].fechaInicio);
   let maxDate = minDate;
-  withDates.forEach(i => { const end = i.fechaFin ? new Date(i.fechaFin) : new Date(); if (end > maxDate) maxDate = end; });
-  const totalMonths = Math.max(1, gvDurationMonths(minDate.toISOString().slice(0, 10), maxDate.toISOString().slice(0, 10)));
+  withDates.forEach(i => { const end = (i.fechaFin && gvParseISO(i.fechaFin)) || new Date(); if (end > maxDate) maxDate = end; });
+  const totalMonths = Math.max(1, gvDurationMonths(gvToISO(minDate), gvToISO(maxDate)));
   return withDates.map(i => {
-    const offset = gvDurationMonths(minDate.toISOString().slice(0, 10), i.fechaInicio);
+    const offset = gvDurationMonths(gvToISO(minDate), i.fechaInicio);
     const dur = Math.max(1, gvDurationMonths(i.fechaInicio, i.fechaFin || null));
     const leftPct = (offset / totalMonths) * 100;
     const widthPct = Math.min(100 - leftPct, (dur / totalMonths) * 100);
