@@ -89,7 +89,7 @@
     "title": "0xFlag",
     "category": "herramientas",
     "type": "web",
-    "description": "Plataforma/herramienta de retos CTF y ciberseguridad.",
+    "description": "Generador de comandos para CTF: Nmap, fuzzing web, reverse shells, TTY y PEASS, con tu configuración guardada.",
     "path": "./tools/0xflag/index.html",
     "github": "https://github.com/X4VICO/Bibliotek/tree/main/tools/0xflag",
     "tags": [

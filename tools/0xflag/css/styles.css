@@ -214,3 +214,33 @@ code, pre, .font-monospace {
   border-color: var(--cyber-blue) !important;
   box-shadow: 0 0 0 3px var(--cyber-blue-dim) !important;
 }
+/* 5. Reverse Shell: tarjetas de selección de tipo */
+.cursor-pointer { cursor: pointer; }
+
+.shell-card {
+  transition: all 0.18s ease;
+}
+
+.shell-card:hover {
+  border-color: var(--cyber-blue) !important;
+  transform: translateY(-2px);
+}
+
+.shell-card.active {
+  border-color: var(--cyber-green) !important;
+  background: var(--cyber-green-dim) !important;
+  box-shadow: 0 0 14px rgba(89, 248, 148, 0.25);
+}
+
+/* Botón de copiar: estado "copiado" */
+.btn-copy.copiado,
+.btn.copiado {
+  background-color: var(--cyber-green) !important;
+  color: var(--bg-main) !important;
+  border-color: var(--cyber-green) !important;
+}
+
+/* Botón de copiar minimalista (TTY / listas) */
+.btn-copy {
+  cursor: pointer;
+}
