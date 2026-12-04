@@ -26,7 +26,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El IDS recibe una copia del tráfico (fuera de banda, por un SPAN o TAP) y solo alerta; el IPS está en línea, el tráfico lo atraviesa, y puede bloquearlo."
     },
     {
       "id": "qbechs6",
@@ -49,7 +49,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El HIPS es un agente instalado en un equipo concreto que protege ese host (procesos, ficheros, tráfico propio). El NIPS protege un segmento de red y el WIPS, redes inalámbricas."
     },
     {
       "id": "qd310ks",
@@ -72,7 +72,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La detección por firma compara el tráfico con patrones de ataques conocidos. Es precisa con lo conocido, pero no detecta ataques nuevos."
     },
     {
       "id": "q5e2q39",
@@ -95,7 +95,7 @@
           "correcta": true
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un zero-day no tiene firma todavía, así que solo lo puede detectar un método que busque comportamientos que se salen de lo normal: la detección por anomalía."
     },
     {
       "id": "qiidsr4",
@@ -118,7 +118,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La detección por anomalía necesita saber qué es lo normal (línea base). En una universidad el tráfico es muy diverso y cambiante, así que es difícil definir esa normalidad y salen más falsos positivos."
     },
     {
       "id": "qofggy3",
@@ -141,7 +141,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Por política se define explícitamente qué está permitido (protocolos, destinos, usos) y se alerta o bloquea todo lo que no lo cumple. Aprender lo normal es la detección por anomalía; comparar con patrones, por firma."
     },
     {
       "id": "qp0nm7h",
@@ -164,7 +164,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Situado entre el router de borde e Internet, en el perímetro, filtra todo lo que entra y sale de la organización: es un IPS perimetral."
     },
     {
       "id": "qcriqak",
@@ -187,7 +187,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "SPAN (port mirroring) es una función del switch que copia el tráfico de unos puertos o VLANs a un puerto de monitorización, donde se conecta el IDS."
     },
     {
       "id": "qmxvnct",
@@ -210,7 +210,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El TAP es un dispositivo físico que copia la señal del cable, independiente del switch y sin perder paquetes. El SPAN depende del switch y, si este va cargado, puede descartar copias."
     },
     {
       "id": "q1itzsp",
@@ -233,7 +233,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un IPS en línea con un falso positivo puede cortar tráfico crítico legítimo. Cuando ese riesgo no es asumible, se usa un IDS, que solo alerta."
     },
     {
       "id": "q42395y",
@@ -256,7 +256,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En activo/pasivo, un IPS procesa todo el tráfico y el otro espera; si el activo falla, el pasivo toma el control automáticamente (failover) y el servicio no se interrumpe."
     },
     {
       "id": "qqxi3q6",
@@ -279,7 +279,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El bypass hardware es un mecanismo físico (fail-open): si el IPS se cuelga o se apaga, el tráfico pasa sin inspeccionar en lugar de cortarse. Es prioritario cuando la disponibilidad es crítica."
     },
     {
       "id": "q8jz4rr",
@@ -302,7 +302,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El tuning consiste en ajustar las reglas después de un periodo en modo IDS (solo alertar), para quitar los falsos positivos propios de esa red antes de activar el bloqueo."
     },
     {
       "id": "qsbr1xr",
@@ -325,7 +325,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Sin tuning, el IPS puede bloquear tráfico legítimo (falsos positivos) o dejar pasar ataques (falsos negativos): las dos cosas son graves."
     },
     {
       "id": "qmt2mnp",
@@ -348,7 +348,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Suricata es multihilo de forma nativa y reparte el análisis entre todos los núcleos de la CPU; Snort 2 es monohilo. Por eso Suricata escala mejor con mucho tráfico (Snort 3 ya es multihilo)."
     },
     {
       "id": "qn95dgx",
@@ -371,7 +371,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una regla de Suricata empieza por la acción (alert, drop, pass, reject), seguida de la cabecera (protocolo, IPs, puertos, dirección) y las opciones entre paréntesis (msg, sid…)."
     },
     {
       "id": "qyij0t8",
@@ -394,7 +394,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Emerging Threats es un conjunto de reglas de código abierto (ET Open) mantenido por la comunidad y Proofpoint, que se actualiza con mucha frecuencia con nuevas amenazas."
     },
     {
       "id": "qovy5mt",
@@ -417,7 +417,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "suricata-update es la herramienta oficial para descargar, combinar y actualizar los conjuntos de reglas (como ET Open) y dejarlos listos para que Suricata los cargue."
     },
     {
       "id": "qqehvb9",
@@ -440,7 +440,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un SIEM (Security Information and Event Management) recoge logs y eventos de muchas fuentes, los normaliza, los correlaciona, genera alertas y los guarda para investigar."
     },
     {
       "id": "qd0ufpp",
@@ -463,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un IDS o IPS solo ve su trozo de red; el SIEM cruza eventos de firewalls, servidores, IDS, directorio activo… y detecta ataques que solo se ven al juntar las piezas."
     }
   ],
   "redaccion": [

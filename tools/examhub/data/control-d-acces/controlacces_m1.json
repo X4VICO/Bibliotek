@@ -26,7 +26,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El Control de Accesos existe para proteger la triada CIA: que solo quien debe pueda ver (confidencialidad), modificar (integridad) y usar (disponibilidad) los recursos. Rendimiento, costes o inventario no son su fin."
     },
     {
       "id": "q8nopsa",
@@ -49,14 +49,14 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "CIA son las siglas de Confidentiality, Integrity y Availability: Confidencialidad, Integridad y Disponibilidad, los tres pilares que cualquier control de seguridad debe proteger."
     },
     {
       "id": "q0trsix",
       "enunciado": "¿En qué orden correcto se produce el proceso AAA?",
       "opciones": [
         {
-          "texto": "Autorización → Autenticación → Autenticación",
+          "texto": "Autorización → Autenticación → Identificación → Accountability",
           "correcta": false
         },
         {
@@ -72,7 +72,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Primero dices quién eres (identificación), luego lo demuestras (autenticación), después el sistema decide qué puedes hacer (autorización) y, por último, se registra lo que haces (accountability)."
     },
     {
       "id": "qwgtc6n",
@@ -95,7 +95,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La identificación es solo la declaración de identidad (escribir el usuario, pasar una tarjeta). La comprobación de que es verdad llega en la fase siguiente: la autenticación."
     },
     {
       "id": "qugen4r",
@@ -118,7 +118,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Los controles técnicos o lógicos los aplica la tecnología: firewalls, cifrado, IDS, ACLs. Un guardia o una cámara son controles físicos, y una política de RRHH es un control administrativo."
     },
     {
       "id": "qk1vnua",
@@ -141,7 +141,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Los controles administrativos son normas y procedimientos de la organización: políticas, formación, procesos de contratación. Cifrado e IDS son técnicos; una cerradura biométrica es física."
     },
     {
       "id": "qt4kkhu",
@@ -164,7 +164,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Preventivo = actúa antes del incidente para evitarlo (contraseñas, firewall). Detectivo = lo descubre cuando ocurre (IDS, logs). Correctivo = repara después (backups). Compensatorio = sustituye a otro control que no se puede aplicar."
     },
     {
       "id": "qycs06n",
@@ -187,7 +187,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Los planes de respuesta a incidentes y las copias de seguridad actúan después del incidente para restaurar la situación: son controles correctivos."
     },
     {
       "id": "qhicl1t",
@@ -210,7 +210,7 @@
           "correcta": true
         }
       ],
-      "explicacion": ""
+      "explicacion": "Accountability (rendición de cuentas) es registrar y auditar lo que hace cada usuario, de forma que cada acción se pueda atribuir a una identidad concreta."
     },
     {
       "id": "qsrc0hk",
@@ -233,7 +233,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "LDAP, IAM y los tokens son piezas propias del Control de Accesos (identidades, autenticación, segundo factor). Un switch de capa 2 solo da conectividad: es infraestructura de red, no de control de accesos."
     },
     {
       "id": "qfetuzq",
@@ -256,7 +256,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Zero Trust parte de «nunca confíes, verifica siempre»: estar dentro de la red no da confianza, y cada acceso se autentica y autoriza. La seguridad perimetral, en cambio, confía en todo lo que está dentro."
     },
     {
       "id": "q6pstns",
@@ -279,7 +279,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Muchos dispositivos IoT tienen poca CPU, memoria y batería, así que no pueden usar cifrado ni autenticación tradicionales; además suelen venir con credenciales por defecto."
     },
     {
       "id": "qoxnb0m",
@@ -302,7 +302,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "LDAP (directorio de usuarios) y RADIUS (autenticación AAA para redes, VPN y WiFi) son los servicios típicos de autenticación centralizada. HTTP, DNS o FTP no autentican usuarios de forma centralizada."
     },
     {
       "id": "qqyldiz",
@@ -325,7 +325,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Con BYOD los empleados usan sus propios dispositivos para trabajar: el reto es darles esa flexibilidad sin perder el control sobre cómo se accede a los datos corporativos (MDM, políticas de acceso condicional)."
     },
     {
       "id": "qu596pn",
@@ -348,7 +348,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El Control de Accesos evolucionó de ACLs y contraseñas simples a MFA, biometría y modelos basados en identidad (IAM, Zero Trust), sobre todo por la complejidad que trajeron Internet y el cloud. Los controles físicos siguen siendo necesarios."
     },
     {
       "id": "qdk63te",
@@ -371,7 +371,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un IAM gestiona el ciclo de vida de las identidades: altas, modificaciones y bajas de cuentas, y la asignación de roles y permisos. No monitoriza la red ni hace backups."
     },
     {
       "id": "qfna4s9",
@@ -394,7 +394,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La integridad garantiza que la información solo la modifique quien está autorizado y que no se altere de forma indebida. Esa es la necesidad que cubre el CA cuando restringe quién puede escribir o modificar."
     },
     {
       "id": "q7mukpt",
@@ -417,7 +417,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Defensa en profundidad = varias capas de seguridad independientes (física, red, host, aplicación, datos), de forma que si una falla, las demás siguen protegiendo."
     },
     {
       "id": "qqauyv8",
@@ -440,7 +440,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un permiso demasiado amplio o una regla mal configurada (un bucket público, una ACL «allow any») puede exponer datos sin que haga falta ningún ataque sofisticado. Es una de las causas más comunes de fugas."
     },
     {
       "id": "qu1dyyf",
@@ -463,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Los sistemas de IA manejan grandes volúmenes de datos sensibles y modelos valiosos; sin un control de accesos robusto pueden filtrar datos o ser manipulados (envenenamiento, abuso de APIs)."
     }
   ],
   "redaccion": [

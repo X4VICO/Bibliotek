@@ -26,7 +26,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Tras el acceso inicial, el atacante se desplaza entre equipos del mismo nivel (con credenciales robadas, pass-the-hash, RDP…) buscando datos valiosos, sistemas críticos o cuentas con más privilegios."
     },
     {
       "id": "qjqsms8",
@@ -49,7 +49,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Lateral = horizontal: de un equipo a otro con el mismo nivel de acceso. Vertical = escalar privilegios: de usuario normal a administrador o root en el mismo sistema o dominio."
     },
     {
       "id": "qhbg7wn",
@@ -72,7 +72,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El ciclo JML: Joiner es el alta (empleado nuevo: se crean cuentas y accesos), Mover el cambio de puesto (ajuste de permisos) y Leaver la baja (desactivación)."
     },
     {
       "id": "qqjlen7",
@@ -95,7 +95,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En una baja (Leaver) las cuentas se desactivan en el momento: una cuenta activa de alguien que ya no está es un acceso que nadie controla, tanto para el exempleado como para un atacante."
     },
     {
       "id": "qs0d7ki",
@@ -118,7 +118,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una cuenta inactiva con credenciales válidas es una puerta trasera perfecta: nadie la usa ni la vigila, y su actividad parece legítima porque la cuenta existe y tiene permisos."
     },
     {
       "id": "qfg9065",
@@ -141,7 +141,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En un PAM, la bóveda guarda las credenciales privilegiadas cifradas, las entrega bajo demanda y las rota automáticamente, para que nadie conozca ni reutilice las contraseñas de administrador."
     },
     {
       "id": "q81n815",
@@ -164,7 +164,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "UEBA crea un perfil del comportamiento habitual de cada usuario y entidad con Machine Learning, y alerta de desviaciones (horarios raros, volúmenes de descarga anómalos, accesos inusuales) que pueden indicar abuso de privilegios."
     },
     {
       "id": "q8xv6z5",
@@ -187,7 +187,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "DLP (Data Loss Prevention) vigila los datos sensibles en uso, en movimiento y en reposo, y bloquea o alerta cuando se intentan copiar, enviar o subir donde no se debe."
     },
     {
       "id": "qa36be2",
@@ -210,7 +210,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Es la segregación de funciones aplicada a la auditoría: quien asigna los privilegios no puede ser quien los revisa, porque estaría auditando su propio trabajo."
     },
     {
       "id": "qpkltvj",
@@ -233,7 +233,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La Política de Control de Accesos regula cuentas, privilegios, métodos de autenticación y el ciclo de vida de los usuarios. La política general es más amplia, y la AUP regula el uso de los recursos."
     },
     {
       "id": "qhvj1a7",
@@ -256,7 +256,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La AUP (Acceptable Use Policy) fija las normas de uso de los recursos corporativos (equipos, internet, correo, software): qué está permitido y qué está prohibido."
     },
     {
       "id": "q64e4hh",
@@ -279,7 +279,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "JML = Joiner-Mover-Leaver: las tres fases del ciclo de vida de los accesos de una persona (alta, cambio de puesto y baja)."
     },
     {
       "id": "qwgs27r",
@@ -302,7 +302,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Es legítimo cuando sigue el procedimiento: se solicita, se aprueba, es temporal, tiene un fin concreto y queda registrado (just-in-time access). Las demás opciones son explotaciones o abusos."
     },
     {
       "id": "qt18eys",
@@ -325,7 +325,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "RTO (Recovery Time Objective) es el tiempo máximo que un proceso puede estar parado antes de que el daño sea inaceptable. No hay que confundirlo con el RPO, que es la pérdida máxima de datos tolerable (hasta qué punto en el tiempo se recupera)."
     },
     {
       "id": "q39bbxr",
@@ -348,7 +348,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La política de clasificación define niveles de sensibilidad (pública, interna, confidencial, restringida) y cómo se etiqueta, guarda, transmite y destruye la información de cada nivel."
     },
     {
       "id": "qiwv15c",
@@ -371,7 +371,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Los administradores deben tener dos cuentas: una normal para el día a día (correo, navegación) y otra privilegiada solo para administrar. Si usan la privilegiada para el correo, un phishing compromete directamente la cuenta de administrador."
     },
     {
       "id": "q9673hq",
@@ -394,7 +394,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una política no es estática: se revisa periódicamente y siempre que cambian las amenazas, la tecnología, el negocio o la normativa. No hay que esperar a un incidente."
     },
     {
       "id": "qwkn77g",
@@ -417,7 +417,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Automatizar el alta y la baja de cuentas (provisioning y deprovisioning) elimina olvidos y errores manuales y hace los procesos más rápidos y consistentes. Las revisiones periódicas siguen siendo necesarias."
     },
     {
       "id": "qjfxcie",
@@ -440,7 +440,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Grabar las sesiones privilegiadas permite reproducir exactamente qué se hizo, como evidencia forense y para auditoría, y además disuade del abuso."
     },
     {
       "id": "qvmw1cy",
@@ -463,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La baja tiene que cubrir todos los accesos: aplicaciones, VPN, cloud y SaaS, accesos físicos (tarjetas, llaves) y cuentas compartidas. Borrar sus archivos no es parte del checklist (pueden ser necesarios para el negocio)."
     }
   ],
   "redaccion": [

@@ -26,7 +26,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un DoS sale de una sola máquina; un DDoS, de muchas a la vez (normalmente una botnet). Por eso un DDoS es más difícil de bloquear: no basta con cortar una IP."
     },
     {
       "id": "qvrz8v0",
@@ -49,7 +49,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El SYN flood ataca el three-way handshake de TCP, que es un mecanismo de la capa de transporte (capa 4)."
     },
     {
       "id": "qk53cua",
@@ -72,7 +72,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El atacante falsifica (spoofing) las IPs de origen: el servidor responde con SYN-ACK a equipos que nunca enviaron nada, el ACK final nunca llega y la conexión se queda a medias."
     },
     {
       "id": "q9giiza",
@@ -95,7 +95,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Cada SYN reserva una entrada en la cola de conexiones semiabiertas (SYN_RECEIVED). Cuando se llena, el servidor ya no acepta conexiones legítimas."
     },
     {
       "id": "qj9bsvo",
@@ -118,7 +118,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Con SYN cookies, el servidor no reserva memoria al recibir el SYN: codifica la información de la conexión en el número de secuencia del SYN-ACK y solo crea la conexión si llega un ACK válido."
     },
     {
       "id": "q0jxdyv",
@@ -141,7 +141,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "ICMP es un protocolo de la capa de red (capa 3), igual que IP. El flood de pings satura el enlace y la CPU de la víctima."
     },
     {
       "id": "qnu229a",
@@ -164,7 +164,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un ICMP flood consume el ancho de banda: los síntomas son de red (latencia muy alta, pérdida de paquetes, enlace saturado), no fallos de autenticación ni errores de aplicación."
     },
     {
       "id": "qdjnz7r",
@@ -187,7 +187,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En un HTTP flood cada conexión es completa y legítima (handshake TCP terminado, peticiones bien formadas), así que se parece mucho al tráfico real. Un SYN flood deja un patrón evidente de conexiones a medias."
     },
     {
       "id": "qqyvwif",
@@ -210,7 +210,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Cada petición HTTP hace trabajar a la aplicación (CPU, hilos, memoria, consultas a la base de datos); es un ataque de capa 7 que agota recursos del servidor más que el ancho de banda."
     },
     {
       "id": "qcxsclf",
@@ -233,7 +233,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una búsqueda obliga a consultar la base de datos y ejecutar lógica de negocio: cada petición cuesta mucho más al servidor que servir una página estática, así que con pocas peticiones se tumba el servicio."
     },
     {
       "id": "q0y7zwr",
@@ -256,7 +256,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "ARP no tiene autenticación y los equipos aceptan respuestas que no han pedido (gratuitous ARP), sobrescribiendo su caché. El atacante solo tiene que enviar respuestas falsas."
     },
     {
       "id": "qkwr8tf",
@@ -279,7 +279,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Para ponerse en medio, el atacante engaña a los dos extremos: a la víctima le dice que él es el gateway y al gateway que él es la víctima. Así el tráfico de ida y el de vuelta pasan por él."
     },
     {
       "id": "q52ynqa",
@@ -302,7 +302,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "DAI (Dynamic ARP Inspection) comprueba cada mensaje ARP contra la tabla IP–MAC de DHCP Snooping y descarta los que no coinciden."
     },
     {
       "id": "qe3jkja",
@@ -325,7 +325,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "ARP funciona dentro del dominio de broadcast (capa 2); los routers no reenvían esos broadcasts entre redes, así que el ataque no sale del segmento o la VLAN."
     },
     {
       "id": "qzur6v3",
@@ -348,7 +348,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "hping3 permite construir paquetes TCP/IP a medida (flags, puertos, tamaños, IP falsificada), así que sirve para generar floods de prueba. Wireshark captura, ss muestra sockets y arpwatch vigila ARP."
     },
     {
       "id": "q5it25t",
@@ -371,7 +371,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "arpwatch vigila la red y avisa cuando una IP aparece asociada a una MAC distinta de la habitual (flip-flop), que es la señal típica del ARP spoofing. Solo detecta, no bloquea."
     },
     {
       "id": "qpj8f1p",
@@ -394,7 +394,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Bastionar (hardening) es reducir la superficie de ataque: quitar servicios, puertos, cuentas y permisos que no se necesitan, y aplicar una configuración segura."
     },
     {
       "id": "qgp1h99",
@@ -417,7 +417,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Telnet viaja en texto claro; SSH cifra la sesión, y la autenticación por clave pública evita los ataques de fuerza bruta contra contraseñas. Las demás opciones empeoran la seguridad."
     },
     {
       "id": "q25nmpe",
@@ -440,7 +440,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "tcpdump captura tráfico desde la línea de comandos (ideal en servidores sin interfaz gráfica) y puede guardarlo en un .pcap para analizarlo después, por ejemplo con Wireshark."
     },
     {
       "id": "q0kel9l",
@@ -463,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Si el ataque viene de una sola IP real, lo más rápido es bloquear esa IP o limitar su tasa en el firewall. Las SYN cookies ayudan, pero el servidor sigue procesando los paquetes del atacante."
     }
   ],
   "redaccion": [

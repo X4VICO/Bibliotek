@@ -26,7 +26,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Según la metodología del curso, el riesgo crece con la amenaza (quién puede atacar), la vulnerabilidad (la debilidad que tiene el sistema) y el impacto (el daño si ocurre): Riesgo = Amenaza × Vulnerabilidad × Impacto."
     },
     {
       "id": "qmod7ss",
@@ -49,7 +49,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Transferir el riesgo es pasar sus consecuencias económicas a un tercero, típicamente mediante un ciberseguro o un contrato con un proveedor. El riesgo sigue existiendo, pero lo paga otro."
     },
     {
       "id": "q3g1vd5",
@@ -72,7 +72,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Se acepta un riesgo cuando tratarlo cuesta más que el daño que causaría, o cuando está dentro del apetito de riesgo de la organización. Debe ser una decisión consciente y documentada."
     },
     {
       "id": "q7yy6kv",
@@ -95,7 +95,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Zero-day es una vulnerabilidad desconocida para el fabricante o sin parche disponible: los defensores han tenido «cero días» para corregirla."
     },
     {
       "id": "qz3jpeh",
@@ -118,7 +118,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La vulnerabilidad es la debilidad (un fallo de código o de configuración); el exploit es el código o la técnica que la aprovecha. Puede haber vulnerabilidades sin exploit público."
     },
     {
       "id": "qonkip8",
@@ -141,7 +141,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El BIA identifica los procesos y activos críticos y estima qué pasaría si se interrumpieran (pérdidas, tiempos máximos tolerables), para priorizar dónde invertir en protección y continuidad."
     },
     {
       "id": "qui1yjo",
@@ -164,7 +164,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El ataque entró por el eslabón olvidado: una aplicación legacy sin MFA que había quedado fuera de la migración a Zero Trust, a través del phishing a un empleado de un área no crítica."
     },
     {
       "id": "qlpzupi",
@@ -187,7 +187,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El IdP secundario mal configurado era de confianza para la federación, así que las aserciones SAML que emitía con roles manipulados (attribute spoofing) se aceptaban como válidas."
     },
     {
       "id": "qhdztmj",
@@ -210,7 +210,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Broken Access Control (pérdida de control de acceso) encabeza el OWASP Top 10: usuarios que acceden a datos o funciones que no les corresponden por fallos de autorización."
     },
     {
       "id": "qi1l4vt",
@@ -233,7 +233,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El orden clásico: reconocimiento (recoger información) → escaneo (puertos, servicios, vulnerabilidades) → obtención de acceso → mantener el acceso (persistencia) → borrado de huellas."
     },
     {
       "id": "q9tuys3",
@@ -256,7 +256,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La motivación mide las ganas del atacante de ir a por ese objetivo (dinero, ideología, venganza). Un atacante muy motivado insistirá más, y eso aumenta la gravedad de la amenaza."
     },
     {
       "id": "qpmodto",
@@ -279,7 +279,7 @@
           "correcta": true
         }
       ],
-      "explicacion": ""
+      "explicacion": "Los controles disuasorios (carteles de videovigilancia, avisos legales en el login) desaniman al atacante sin bloquearlo físicamente."
     },
     {
       "id": "qfyp4zg",
@@ -302,7 +302,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Las service accounts con permisos máximos (cluster-admin) y los secretos en variables de entorno legibles permitieron que, al comprometer el pipeline, el atacante controlara toda la infraestructura. Es un fallo de mínimo privilegio y de gestión de secretos."
     },
     {
       "id": "q65i72t",
@@ -325,7 +325,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En OT/ICS un compromiso puede tener consecuencias físicas (paradas, daños, riesgo para personas), y son entornos con poca monitorización, logs limitados y auditorías manuales, donde el atacante puede pasar mucho tiempo sin ser detectado."
     },
     {
       "id": "qbowyig",
@@ -348,7 +348,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Las vulnerabilidades de operación o control vienen de cómo se gestiona el sistema: malas configuraciones o personal que no conoce sus responsabilidades. Las demás opciones son fallos de código o de diseño."
     },
     {
       "id": "qo01kws",
@@ -371,7 +371,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El análisis de vulnerabilidades da un inventario de debilidades (normalmente con escáneres); el pentest intenta explotarlas para demostrar el riesgo real y hasta dónde puede llegar un atacante."
     },
     {
       "id": "qz7r77h",
@@ -394,7 +394,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En el OWASP Mobile Top 10 de 2024, M1 es Improper Credential Usage: credenciales incrustadas en la app, mal almacenadas o mal transmitidas."
     },
     {
       "id": "q081rx0",
@@ -417,7 +417,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Las fases ordenadas de respuesta: identificar y evaluar, contener (frenar la propagación), erradicar (eliminar la causa), recuperar (volver a la normalidad) y lecciones aprendidas. Borrar el sistema de golpe destruye evidencias."
     },
     {
       "id": "q1lhjdc",
@@ -440,7 +440,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El análisis cualitativo (alto, medio, bajo) es rápido y no necesita cifras exactas, así que da una visión general útil para priorizar cuando no hay datos para un análisis cuantitativo."
     },
     {
       "id": "q1ta5zj",
@@ -463,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un Zero Trust a medias da una falsa sensación de seguridad: los sistemas que no se migraron (sin MFA, legacy) siguen siendo la vía de entrada. Hay que inventariar y cubrir todo."
     }
   ],
   "redaccion": [

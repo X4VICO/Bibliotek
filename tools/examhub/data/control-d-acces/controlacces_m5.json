@@ -26,7 +26,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Auditar el Control de Accesos es comprobar que los controles cumplen las políticas internas y la normativa externa (RGPD, ISO 27001…), de forma periódica y no solo tras un incidente."
     },
     {
       "id": "qhzlctk",
@@ -49,7 +49,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Splunk, IBM QRadar y LogRhythm son SIEM: recogen y correlacionan eventos. Wireshark y Nagios son de red y monitorización; Okta y SailPoint, de identidad; Nessus y Metasploit, de vulnerabilidades y pentesting."
     },
     {
       "id": "qx3008u",
@@ -72,7 +72,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Cada sistema registra en su propio formato; la normalización los pasa a un esquema común (mismos campos de fecha, usuario, IP…) para poder buscar y correlacionar entre fuentes."
     },
     {
       "id": "qfhh9pj",
@@ -95,7 +95,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La correlación cruza eventos de fuentes distintas: un login fallido, luego uno correcto desde otro país y luego una descarga masiva no dicen mucho por separado, pero juntos revelan un ataque."
     },
     {
       "id": "q7immxq",
@@ -118,7 +118,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El análisis estadístico establece qué es lo normal (línea base) y detecta lo que se sale de ella (outliers): picos de accesos, horarios inusuales, volúmenes anómalos."
     },
     {
       "id": "qaak5ny",
@@ -141,7 +141,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El ML aprende patrones a partir de los datos y puede detectar comportamientos sospechosos para los que nadie ha escrito una regla. Aun así tiene falsos positivos y no garantiza el 100 %."
     },
     {
       "id": "q81uets",
@@ -164,7 +164,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En el cloud el proveedor protege la infraestructura (seguridad «del» cloud) y el cliente lo que pone encima: datos, configuraciones, identidades y accesos (seguridad «en» el cloud)."
     },
     {
       "id": "q2o8iwm",
@@ -187,7 +187,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una configuración insegura (servicios innecesarios, contraseñas débiles, permisos por defecto) facilita el acceso no autorizado. Se audita comparando con guías de bastionado como las CIS Benchmarks."
     },
     {
       "id": "qkcv11b",
@@ -210,7 +210,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "HIPAA es la ley de EE. UU. que protege la información sanitaria (PHI) y exige revisar y monitorizar los registros de acceso a esos datos."
     },
     {
       "id": "qijgjzw",
@@ -233,7 +233,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La fuerza bruta deja un patrón claro: muchos intentos fallidos seguidos, desde la misma IP y en poco tiempo, a veces terminados en un acceso correcto."
     },
     {
       "id": "qprqhkb",
@@ -256,7 +256,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "No hay un plazo universal: depende de las leyes, la normativa sectorial y las necesidades de seguridad e investigación de cada organización, y se recoge en su política de retención."
     },
     {
       "id": "qocpytg",
@@ -279,7 +279,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El análisis de causa raíz reconstruye lo que pasó antes del incidente (cómo entró el atacante, qué técnicas usó, qué falló) para corregir el origen y que no se repita. No busca culpables."
     },
     {
       "id": "qlan3xe",
@@ -302,7 +302,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Okta y Microsoft Azure AD (ahora Entra ID) son plataformas IAM en la nube: SSO, MFA y gestión de identidades. Splunk y QRadar son SIEM, y Wireshark es un analizador de tráfico."
     },
     {
       "id": "qinxo1k",
@@ -325,7 +325,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un buen informe explica cómo se auditó, qué deficiencias hay (con evidencias), qué impacto podrían tener y qué hacer, con recomendaciones priorizadas."
     },
     {
       "id": "qg054k6",
@@ -348,7 +348,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La ISO 27001 exige auditorías internas periódicas del SGSI (además de las de certificación) como parte del ciclo de mejora continua (PDCA)."
     },
     {
       "id": "q0hfzm3",
@@ -371,7 +371,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Hay que comprobar que los tokens y cookies de sesión son aleatorios, caducan, viajan cifrados y llevan los flags HttpOnly y Secure, para que no se puedan robar ni reutilizar (secuestro de sesión)."
     },
     {
       "id": "q16ikq2",
@@ -394,7 +394,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Con todos los logs en un mismo sitio se pueden buscar y correlacionar eventos de distintos sistemas y responder más rápido. Además, guardarlos fuera de cada servidor dificulta que un atacante borre sus huellas."
     },
     {
       "id": "qve5i2v",
@@ -417,7 +417,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un pentest simula un ataque real autorizado para comprobar si los controles resisten. Las revisiones documentales y las entrevistas evalúan el diseño, pero no lo ponen a prueba."
     },
     {
       "id": "q4y7x9i",
@@ -440,7 +440,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Detectar sin reaccionar no sirve de nada: integrar las alertas con la respuesta a incidentes (playbooks, SOAR) permite contener la amenaza a tiempo."
     },
     {
       "id": "qj1c9op",
@@ -463,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El RGPD exige medidas técnicas y organizativas adecuadas (art. 32) y verificar periódicamente que funcionan; los controles de acceso y su auditoría son una parte central para evitar brechas."
     }
   ],
   "redaccion": [
