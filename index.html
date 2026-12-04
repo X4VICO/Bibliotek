@@ -4,47 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bibliotek</title>
+    <meta name="description" content="Colección personal de herramientas web, minijuegos y utilidades de ciberseguridad y sistemas. Todo funciona en el navegador.">
+    <meta name="theme-color" content="#0c1220">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Telegram…) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bibliotek">
+    <meta property="og:description" content="Colección personal de herramientas web, minijuegos y utilidades de ciberseguridad y sistemas.">
+    <meta property="og:url" content="https://x4vico.github.io/Bibliotek/">
+    <meta property="og:image" content="https://x4vico.github.io/Bibliotek/assets/img/bibliotek.png">
+    <meta name="twitter:card" content="summary">
+
     <link rel="stylesheet" href="./assets/css/main.css">
-    <link rel="icon" type="image/png" href="assets/img/bibliotek.png" />
-    <!-- Librería para renderizar el formato Markdown -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="icon" type="image/png" href="assets/img/bibliotek.png">
+    <!-- Librería para renderizar el README (versión fijada + comprobación de integridad) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+            integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+"
+            crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
   </head>
   <body>
 
     <div class="container">
-      <!-- Encabezado centrado -->
-      <header style="text-align: center; margin-bottom: 2.5rem;">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-          <img src="assets/img/bibliotek.png" alt="Logo Bibliotek" style="height: 2.8rem; width: auto; object-fit: contain;">
-          <h1 style="margin: 0; font-family: var(--font-display, sans-serif);">BIBLIOTEK</h1>
+      <header>
+        <div class="brand">
+          <img src="assets/img/bibliotek.png" alt="Logo Bibliotek" class="brand-logo">
+          <h1>BIBLIOTEK</h1>
         </div>
 
-        <p style="margin: 0.5rem 0 1rem; color: var(--text-dim, #92a1bd);">
+        <p class="tagline">
           Colección personal de herramientas web, minijuegos y utilidades de automatización.
         </p>
 
-        <button id="readmeBtn" onclick="toggleReadme()" class="btn-readme" style="cursor: pointer; padding: 8px 18px; font-size: 13px; background: var(--panel, #141e30); color: var(--text-dim, #92a1bd); border: 1px solid var(--line, #263450); border-radius: 999px; font-family: var(--font-mono, monospace); transition: all 0.2s ease;">
+        <button id="readmeBtn" type="button" class="btn-readme" onclick="toggleReadme()">
           📖 Ver README
         </button>
       </header>
 
-      <!-- Tarjeta desplegable del README sin botón de cerrar duplicado -->
-      <div id="readmeCard" class="card" style="display: none; margin-bottom: 2.5rem; border-color: var(--green, #00d084); width: 100%;">
-        <div class="card-header" style="border-bottom: 1px solid var(--line, #263450); padding-bottom: 12px; margin-bottom: 16px;">
-          <h2 class="card-title" style="color: var(--green, #00d084); margin: 0; font-size: 1.2rem;">📖 README.md</h2>
+      <!-- Tarjeta desplegable del README -->
+      <div id="readmeCard" class="card readme-card" hidden>
+        <div class="card-header readme-header">
+          <h2 class="card-title readme-title">📖 README.md</h2>
         </div>
-        <!-- Div adaptativo para HTML renderizado -->
-        <div id="readmeContent" class="readme-body" style="color: var(--text, #e7edf7); max-height: 520px; overflow-y: auto; padding-right: 10px;">
-          ⏳ Cargando contenido...
-        </div>
+        <div id="readmeContent" class="readme-body">⏳ Cargando contenido...</div>
       </div>
 
-      <!-- Buscador y Filtros -->
+      <!-- Buscador y filtros -->
       <div class="controls">
         <div class="search-box">
-          <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre...">
+          <input type="search" id="searchInput" placeholder="🔍 Buscar..." aria-label="Buscar herramientas">
         </div>
         <div class="filter-pills">
           <button class="pill active" data-filter="all">Todos</button>
@@ -58,6 +66,8 @@
       <div class="grid" id="toolsGrid"></div>
     </div>
 
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <footer>
       <div class="footer-content">
         <div class="footer-feedback">
@@ -65,9 +75,9 @@
             📥 Feedback
           </a>
         </div>
-      
+
         <p class="footer-copy">© XAVICO - Bibliotek</p>
-      
+
         <div class="footer-links">
           <a href="https://github.com/X4VICO" target="_blank" rel="noopener" aria-label="GitHub">
             <i class="fa-brands fa-github"></i>

@@ -63,7 +63,6 @@ body {
 /* Header */
 header {
   text-align: center;
-  margin-bottom: 3rem;
 }
 
 header h1 {
@@ -444,14 +443,135 @@ footer {
   text-decoration: underline;
 }
 
+/* Cabecera */
+header {
+  margin-bottom: 2.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.brand-logo {
+  height: 2.8rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand h1 {
+  margin: 0;
+}
+
+.tagline {
+  margin: 0.5rem 0 1rem;
+}
+
+/* Botón README */
+.btn-readme {
+  cursor: pointer;
+  padding: 8px 18px;
+  font-size: 13px;
+  background: var(--panel);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  transition: all 0.2s ease;
+}
+
 .btn-readme:hover {
-  border-color: var(--green) !important;
-  color: var(--green) !important;
+  border-color: var(--green);
+  color: var(--green);
 }
 
 .btn-readme.active {
-  background-color: var(--panel-hi) !important;
-  border-color: var(--green) !important;
-  color: var(--green) !important;
+  background-color: var(--panel-hi);
+  border-color: var(--green);
+  color: var(--green);
   box-shadow: 0 0 12px rgba(0, 208, 132, 0.25);
+}
+
+/* Tarjeta del README */
+.readme-card {
+  margin-bottom: 2.5rem;
+  border-color: var(--green);
+  width: 100%;
+}
+
+.readme-card:hover {
+  transform: none;
+}
+
+.readme-card[hidden] {
+  display: none;
+}
+
+.readme-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.readme-title {
+  color: var(--green);
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.readme-body {
+  color: var(--text);
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.readme-raw {
+  white-space: pre-wrap;
+}
+
+.error-box {
+  color: #f87171;
+  border: 1px dashed #f87171;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* Botón pequeño solo con icono (ver código) */
+.btn-icon {
+  flex: 0 0 auto;
+  padding: 0.65rem 0.9rem;
+}
+
+/* Aviso emergente */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 1rem);
+  max-width: calc(100% - 2rem);
+  background: var(--panel-hi);
+  color: var(--text);
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.toast-error {
+  border-color: var(--red);
 }

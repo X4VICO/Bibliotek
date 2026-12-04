@@ -360,3 +360,6 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Enlace de vuelta a la portada de Bibliotek */
+.back-bibliotek { display: block; width: fit-content; margin: 0 auto 1rem; text-decoration: none; }
