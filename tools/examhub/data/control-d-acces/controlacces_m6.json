@@ -6,6 +6,7 @@
   "orden": 15,
   "test": [
     {
+      "id": "q4lhwns",
       "enunciado": "¿Cuál es la fórmula correcta para calcular el riesgo según la metodología estudiada?",
       "opciones": [
         {
@@ -28,6 +29,7 @@
       "explicacion": ""
     },
     {
+      "id": "qmod7ss",
       "enunciado": "¿Qué estrategia de mitigación de riesgos consiste en trasladar la responsabilidad financiera del riesgo a un tercero, como una aseguradora?",
       "opciones": [
         {
@@ -50,6 +52,7 @@
       "explicacion": ""
     },
     {
+      "id": "q3g1vd5",
       "enunciado": "¿Cuándo es apropiado 'aceptar' un riesgo como estrategia de gestión?",
       "opciones": [
         {
@@ -72,6 +75,7 @@
       "explicacion": ""
     },
     {
+      "id": "q7yy6kv",
       "enunciado": "¿Qué es una vulnerabilidad de 'día cero' (zero-day)?",
       "opciones": [
         {
@@ -94,6 +98,7 @@
       "explicacion": ""
     },
     {
+      "id": "qz3jpeh",
       "enunciado": "¿Cuál es la diferencia entre una vulnerabilidad y un exploit?",
       "opciones": [
         {
@@ -116,6 +121,7 @@
       "explicacion": ""
     },
     {
+      "id": "qonkip8",
       "enunciado": "¿Qué es el análisis BIA (Business Impact Analysis) en la gestión de riesgos?",
       "opciones": [
         {
@@ -138,6 +144,7 @@
       "explicacion": ""
     },
     {
+      "id": "qui1yjo",
       "enunciado": "En el escenario de Zero Trust mal implementado estudiado, ¿cuál fue el vector de entrada inicial del atacante?",
       "opciones": [
         {
@@ -160,6 +167,7 @@
       "explicacion": ""
     },
     {
+      "id": "qlpzupi",
       "enunciado": "En el escenario de suplantación en un sistema federado SAML/OIDC, ¿qué técnica usó el atacante para obtener acceso a recursos de alto privilegio?",
       "opciones": [
         {
@@ -182,6 +190,7 @@
       "explicacion": ""
     },
     {
+      "id": "qhdztmj",
       "enunciado": "¿Cuál es el primer número de la OWASP TOP 10 (2025), que es directamente relevante para el Control de Accesos?",
       "opciones": [
         {
@@ -204,6 +213,7 @@
       "explicacion": ""
     },
     {
+      "id": "qi1l4vt",
       "enunciado": "¿Cuáles son las fases del hacking ético en el orden correcto?",
       "opciones": [
         {
@@ -226,6 +236,7 @@
       "explicacion": ""
     },
     {
+      "id": "q9tuys3",
       "enunciado": "¿Qué característica del factor 'motivación' ayuda a estimar la gravedad de una amenaza específica?",
       "opciones": [
         {
@@ -248,6 +259,7 @@
       "explicacion": ""
     },
     {
+      "id": "qpmodto",
       "enunciado": "Un control que actúa disuadiendo a posibles atacantes sin bloquear activamente el acceso se denomina:",
       "opciones": [
         {
@@ -270,6 +282,7 @@
       "explicacion": ""
     },
     {
+      "id": "qfyp4zg",
       "enunciado": "En el escenario de abuso de identidades en pipelines DevOps, ¿qué error de seguridad crítico permitió el compromiso total de la infraestructura?",
       "opciones": [
         {
@@ -292,6 +305,7 @@
       "explicacion": ""
     },
     {
+      "id": "q65i72t",
       "enunciado": "¿Por qué el escenario de compromiso OT/ICS es especialmente peligroso en infraestructuras críticas?",
       "opciones": [
         {
@@ -314,6 +328,7 @@
       "explicacion": ""
     },
     {
+      "id": "qbowyig",
       "enunciado": "¿Cuál de los siguientes es un ejemplo de vulnerabilidad de tipo 'operación/control'?",
       "opciones": [
         {
@@ -336,6 +351,7 @@
       "explicacion": ""
     },
     {
+      "id": "qo01kws",
       "enunciado": "¿Qué diferencia existe entre una evaluación de vulnerabilidades y un pentest?",
       "opciones": [
         {
@@ -358,6 +374,7 @@
       "explicacion": ""
     },
     {
+      "id": "qz7r77h",
       "enunciado": "El Mobile TOP 10 (2024) indica que el primer riesgo en aplicaciones móviles es:",
       "opciones": [
         {
@@ -380,6 +397,7 @@
       "explicacion": ""
     },
     {
+      "id": "q081rx0",
       "enunciado": "¿Cuál de las siguientes representa la mejor práctica en el proceso de respuesta ante incidentes?",
       "opciones": [
         {
@@ -402,6 +420,7 @@
       "explicacion": ""
     },
     {
+      "id": "q1lhjdc",
       "enunciado": "¿Por qué el análisis cualitativo de riesgos es útil aunque no sea tan preciso como el cuantitativo?",
       "opciones": [
         {
@@ -424,6 +443,7 @@
       "explicacion": ""
     },
     {
+      "id": "q1ta5zj",
       "enunciado": "¿Cuál es la lección principal del escenario de Zero Trust mal implementado en términos de gestión de riesgos?",
       "opciones": [
         {

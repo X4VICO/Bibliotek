@@ -24,18 +24,24 @@ normal, sin instalación, sin backend).
  ┃  ┗ 📂 js/
  ┃     ┣ hub.js                # Lógica del catálogo/selector
  ┃     ┣ quiz-engine.js        # Lógica de la sesión de examen
- ┃     ┗ storage.js            # Estadísticas en localStorage (aciertos/fallos)
+ ┃     ┣ crypto-lock.js        # Descifrado en el navegador (AES-GCM)
+ ┃     ┗ storage.js            # Progreso en localStorage (aciertos/fallos por id)
  ┣ 📂 data/                    # 🟢 TODO el banco de preguntas vive aquí
  ┃  ┣ manifest.json            # Índice autogenerado — NO editar a mano
  ┃  ┣ 📂 <asignatura-slug>/
  ┃  ┃  ┗ <tema>.json           # Un archivo = un tema
  ┃  ┗ ...
  ┣ 📂 scripts/
- ┃  ┣ build_manifest.py        # Escanea data/ y regenera manifest.json
- ┃  ┗ convert_legacy_py.py     # Migra temas .py antiguos (TEMA/TEST/REDACCION) a JSON
- ┗ 📂 .github/workflows/
-    ┗ build-manifest.yml       # Regenera el manifest solo al hacer push
+ ┃  ┣ build_manifest.py        # Asigna ids, valida data/ y regenera manifest.json
+ ┃  ┣ assign_ids.py            # Da un id estable a las preguntas que no lo tengan
+ ┃  ┣ encrypt_subject.py       # Cifra una asignatura con contraseña
+ ┃  ┗ decrypt_subject.py       # La descifra para editarla
+ ┗ cifradas.txt                # Asignaturas que deben ir SIEMPRE cifradas
 ```
+
+En la raíz de Bibliotek, `.github/workflows/check-cifrado.yml` comprueba en
+cada push que las asignaturas protegidas van cifradas y que
+`manifest.json` está al día.
 
 **Una única fuente de datos.** Toda la web lee los JSON de `/data`. Ya no
 existen `temas/` ni `biblioteca/` — su contenido quedó migrado a `/data`.
@@ -85,16 +91,15 @@ existen `temas/` ni `biblioteca/` — su contenido quedó migrado a `/data`.
     python3 scripts/build_manifest.py
     ```
 
-    (valida el JSON y te avisa si falta alguna clave o si una pregunta no
-    tiene ninguna opción correcta marcada)
+    Da un `id` a las preguntas nuevas, valida el JSON (te avisa si falta
+    alguna clave o si una pregunta no tiene ninguna opción correcta) y
+    regenera `data/manifest.json`.
 
 3. `git add`, `commit`, `push`. Listo — aparece solo en la web.
 
-    Si tienes activado el workflow de GitHub Actions incluido
-    (`.github/workflows/build-manifest.yml`), ni siquiera necesitas el paso
-    2: el manifest se regenera solo al hacer push. El script local sigue
-    siendo útil para comprobar en tu máquina que el JSON está bien antes de
-    subirlo.
+    Si se te olvida el paso 2, GitHub Actions marca el push en rojo
+    (`build_manifest.py --check`). No se regenera solo a propósito: un
+    commit automático del robot te daría conflictos en `dev`.
 
 ### Preguntas de "emparejar" (opcional, avanzado)
 
@@ -141,14 +146,29 @@ desde el menú del navegador para que se abra como una app.
 
 ---
 
+## 🎯 Cómo funciona una sesión
+
+- **Las opciones se barajan siempre**, para que la posición de la correcta
+  no dé pistas. El orden de las preguntas se elige en el hub (aleatorio o en orden).
+- **Sin repetidas:** si una pregunta aparece en varios temas (p. ej. un
+  examen final que repite preguntas de los módulos), solo sale una vez.
+- **Modo práctica:** corriges cada pregunta al momento y ves la explicación.
+- **Modo examen:** respondes sin saber si aciertas; al final, el informe
+  lista las falladas con la respuesta correcta y la explicación.
+- **Preguntas de "Mostrar respuesta"** (emparejar con imagen o tabla): tras
+  ver la solución dices si la sabías, y eso es lo que cuenta en tu progreso.
+
 ## 💾 Progreso y estadísticas
 
 Cada pregunta de test que respondes se guarda en el `localStorage` del
-navegador (aciertos/fallos, por pregunta). Con eso:
+navegador (aciertos/fallos, **por id de pregunta**: puedes reordenar o
+insertar preguntas en un tema sin desajustar el progreso). Con eso:
 
 - El catálogo te muestra qué temas tienes más falladas.
-- El botón **"Solo falladas anteriormente"** te arma una sesión solo con lo
-  que fallaste la última vez.
+- **"Todo lo fallado"** te arma una sesión solo con lo que fallaste la última vez.
+- **Exportar falladas** genera un `.txt` listo para pegar en una IA y que te
+  explique la teoría.
+- **Exportar / importar progreso** para pasarlo a otro navegador o equipo.
 - Es local al navegador — si cambias de dispositivo o borras datos del
   navegador, se pierde. No hay servidor ni cuentas de usuario.
 
@@ -165,7 +185,8 @@ las preguntas sin contraseña — ni viendo el código, ni bajando el JSON a
 mano. Se cifra con **AES-256-GCM**, con la clave derivada de tu contraseña
 mediante PBKDF2 (250 000 iteraciones). El descifrado ocurre en el propio
 navegador de quien la usa, con la API nativa `crypto.subtle` — la
-contraseña nunca sale del navegador ni se guarda en ningún sitio.
+contraseña nunca sale del navegador. Se recuerda en `sessionStorage` solo
+mientras la pestaña siga abierta, para no pedirla en cada sesión.
 
 Necesitas la librería `cryptography` solo para estos dos scripts (el resto
 del proyecto no tiene dependencias fuera de la librería estándar):
@@ -219,8 +240,8 @@ no teclearla en cada script de una misma sesión.
 
 | Script | Qué hace |
 |---|---|
-| `scripts/build_manifest.py` | Escanea `/data`, valida cada tema y genera `data/manifest.json` |
-| `scripts/convert_legacy_py.py` | Convierte archivos `.py` del formato antiguo (`TEMA`/`TEST`/`REDACCION`) a JSON |
+| `scripts/build_manifest.py` | Asigna ids que falten, valida cada tema y genera `data/manifest.json`. Con `--check` solo comprueba (CI) |
+| `scripts/assign_ids.py` | Da un `id` estable a las preguntas de test que no lo tengan (solo archivos en claro) |
 | `scripts/encrypt_subject.py` | Cifra con contraseña todos los temas de una asignatura (AES-256-GCM) |
 | `scripts/decrypt_subject.py` | Descifra temporalmente una asignatura para poder editar sus preguntas |
 
@@ -236,9 +257,10 @@ no teclearla en cada script de una misma sesión.
 | `tema_id` | string | sí | Identificador único del tema (usa el nombre del archivo, sin `.json`) |
 | `orden` | number | no | Orden dentro de la asignatura (por defecto 0) |
 | `test` | array | sí (puede ser `[]`) | Preguntas tipo test |
+| `test[].id` | string | lo pone el script | Id estable (`q` + 6 caracteres). Lo asigna `build_manifest.py`; no lo cambies |
 | `test[].enunciado` | string | sí | Texto de la pregunta |
 | `test[].opciones` | array | sí (o `tipo` de emparejar) | `{texto, correcta}` — 1 o más `correcta: true` |
-| `test[].explicacion` | string | no | Se muestra en modo práctica al corregir |
+| `test[].explicacion` | string | no | Se muestra en modo práctica al corregir y en el informe final |
 | `test[].tipo` | string | no | `matching_table` / `matching_image` para preguntas de emparejar |
 | `test[].tabla` | array | solo si `tipo: matching_table` | Filas `[clave, valor]` |
 | `test[].imagenes` | array | solo si `tipo: matching_image` (o como imagen normal de apoyo) | URLs de imagen |

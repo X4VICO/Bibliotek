@@ -1,13 +1,15 @@
-name: Comprobar cifrado de ExamHub
+name: Comprobaciones de ExamHub
 
 on:
   push:
   pull_request:
 
 jobs:
-  cifrado:
+  examhub:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Asignaturas protegidas cifradas
         run: sh scripts/check_cifrado.sh
+      - name: manifest.json al día y temas válidos
+        run: python3 tools/examhub/scripts/build_manifest.py --check

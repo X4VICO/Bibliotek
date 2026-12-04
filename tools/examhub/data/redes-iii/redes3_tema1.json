@@ -6,6 +6,7 @@
   "orden": 1,
   "test": [
     {
+      "id": "q7do056",
       "enunciado": "¿En qué capas del modelo OSI opera un firewall stateful inspection?",
       "opciones": [
         {
@@ -28,6 +29,7 @@
       "explicacion": ""
     },
     {
+      "id": "qojtz5y",
       "enunciado": "Un firewall stateful mantiene una tabla de estado. ¿Qué información contiene?",
       "opciones": [
         {
@@ -50,6 +52,7 @@
       "explicacion": ""
     },
     {
+      "id": "q9eif2v",
       "enunciado": "¿Cuál es la regla implícita que todo firewall aplica al final de su lista de reglas?",
       "opciones": [
         {
@@ -72,6 +75,7 @@
       "explicacion": ""
     },
     {
+      "id": "qyen8nl",
       "enunciado": "¿Por qué las reglas de un firewall deben ordenarse de más específica a más genérica?",
       "opciones": [
         {
@@ -94,6 +98,7 @@
       "explicacion": ""
     },
     {
+      "id": "qh36vec",
       "enunciado": "¿Qué tipo de firewall podría detectar un ataque de inyección SQL dentro de una petición HTTP válida?",
       "opciones": [
         {
@@ -116,6 +121,7 @@
       "explicacion": ""
     },
     {
+      "id": "qjtv8ad",
       "enunciado": "En una arquitectura DMZ con doble firewall, ¿qué zonas separa el firewall interno?",
       "opciones": [
         {
@@ -138,6 +144,7 @@
       "explicacion": ""
     },
     {
+      "id": "qp1774t",
       "enunciado": "¿Cuál de los siguientes servicios es típico desplegar en una DMZ?",
       "opciones": [
         {
@@ -160,6 +167,7 @@
       "explicacion": ""
     },
     {
+      "id": "q6axcgw",
       "enunciado": "¿Qué ventaja aporta usar firewalls de distinto fabricante en una arquitectura de doble firewall?",
       "opciones": [
         {
@@ -182,6 +190,7 @@
       "explicacion": ""
     },
     {
+      "id": "qbx8m23",
       "enunciado": "¿Qué protocolo usa un enlace troncal (trunk link) para identificar a qué VLAN pertenece cada trama?",
       "opciones": [
         {
@@ -204,6 +213,7 @@
       "explicacion": ""
     },
     {
+      "id": "qxm37e6",
       "enunciado": "¿Cuál es el principal beneficio de seguridad de segmentar la red con VLANs?",
       "opciones": [
         {
@@ -226,6 +236,7 @@
       "explicacion": ""
     },
     {
+      "id": "q9xlczr",
       "enunciado": "¿Qué ataque explota la ausencia de autenticación en ARP para comprometer una VLAN?",
       "opciones": [
         {
@@ -248,6 +259,7 @@
       "explicacion": ""
     },
     {
+      "id": "q8mzny0",
       "enunciado": "¿Qué función tiene el DHCP Snooping en la seguridad de una red con VLANs?",
       "opciones": [
         {
@@ -270,6 +282,7 @@
       "explicacion": ""
     },
     {
+      "id": "qf55no4",
       "enunciado": "¿Qué ocurre si un enlace troncal entre dos switches queda saturado?",
       "opciones": [
         {
@@ -292,6 +305,7 @@
       "explicacion": ""
     },
     {
+      "id": "q3tj8az",
       "enunciado": "¿Cuál es la diferencia entre una regla con acción deny y una con acción drop en un firewall?",
       "opciones": [
         {
@@ -314,6 +328,7 @@
       "explicacion": ""
     },
     {
+      "id": "qfxiw3w",
       "enunciado": "¿Cómo se mitiga el ataque de VLAN Hopping?",
       "opciones": [
         {
@@ -336,6 +351,7 @@
       "explicacion": ""
     },
     {
+      "id": "qnvqi1x",
       "enunciado": "¿Qué significa aplicar el principio de mínimo privilegio en el diseño de reglas de un firewall?",
       "opciones": [
         {
@@ -358,6 +374,7 @@
       "explicacion": ""
     },
     {
+      "id": "q7ct9fe",
       "enunciado": "Un servidor web en la DMZ es comprometido. ¿Qué impide al atacante acceder directamente a la LAN?",
       "opciones": [
         {
@@ -380,6 +397,7 @@
       "explicacion": ""
     },
     {
+      "id": "q7ns82j",
       "enunciado": "¿En qué se diferencia un packet filter de un stateful firewall ante un paquete TCP ACK sin sesión previa?",
       "opciones": [
         {
@@ -402,6 +420,7 @@
       "explicacion": ""
     },
     {
+      "id": "qg8nnnx",
       "enunciado": "¿Cuál de las siguientes es una buena práctica en la gestión continua de reglas de un firewall?",
       "opciones": [
         {
@@ -424,6 +443,7 @@
       "explicacion": ""
     },
     {
+      "id": "qk4vfim",
       "enunciado": "¿Qué capa del modelo OSI inspeccionan las ACLs aplicadas entre VLANs en un router o switch de capa 3?",
       "opciones": [
         {

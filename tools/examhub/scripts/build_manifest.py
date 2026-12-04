@@ -13,9 +13,11 @@ preguntas en /data. Si usas el workflow de GitHub Actions incluido
 push, así que en la práctica solo necesitas: crear el JSON, git push.
 
 Uso:
-    python scripts/build_manifest.py
+    python scripts/build_manifest.py           # asigna ids que falten y regenera
+    python scripts/build_manifest.py --check   # solo comprueba que está al día (CI)
 """
 import os
+import sys
 import json
 from datetime import datetime, timezone
 
@@ -27,6 +29,17 @@ REQUIRED_KEYS = ("asignatura", "asignatura_slug", "tema", "tema_id", "test", "re
 REQUIRED_KEYS_ENCRYPTED = ("asignatura", "asignatura_slug", "tema", "tema_id", "salt", "iv", "ciphertext")
 
 
+def ids_de(data):
+    """Lista de ids de las preguntas de test, o None si alguna no tiene."""
+    if data.get("encrypted"):
+        ids = data.get("test_ids")
+    else:
+        ids = [q.get("id") for q in data.get("test", [])]
+    if not ids or not all(ids):
+        return None
+    return ids
+
+
 def validar_tema(data, ruta):
     errores = []
     if data.get("encrypted"):
@@ -36,6 +49,9 @@ def validar_tema(data, ruta):
         for k in ("test_count", "redaccion_count"):
             if k not in data:
                 errores.append(f"falta la clave '{k}' (necesaria para mostrar el catálogo sin descifrar)")
+        ids = data.get("test_ids")
+        if ids is not None and len(ids) != data.get("test_count"):
+            errores.append("test_ids no coincide con test_count")
         return errores
     for k in REQUIRED_KEYS:
         if k not in data:
@@ -47,10 +63,19 @@ def validar_tema(data, ruta):
         correctas = sum(1 for o in p.get("opciones", []) if o.get("correcta"))
         if correctas == 0:
             errores.append(f"test[{i}] no tiene ninguna opción marcada como correcta")
+    ids = [q.get("id") for q in data.get("test", []) if q.get("id")]
+    if len(ids) != len(set(ids)):
+        errores.append("hay ids de pregunta repetidos en este tema")
     return errores
 
 
 def main():
+    check = "--check" in sys.argv
+    if not check:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from assign_ids import main as asignar_ids
+        asignar_ids()
+
     asignaturas = {}  # slug -> {"nombre":..., "temas":[...]}
     total_test = 0
     total_red = 0
@@ -90,7 +115,7 @@ def main():
                 n_test = len(data.get("test", []))
                 n_red = len(data.get("redaccion", []))
 
-            asignaturas[slug]["temas"].append({
+            tema = {
                 "tema_id": data["tema_id"],
                 "nombre": data["tema"],
                 "orden": data.get("orden", 0),
@@ -98,11 +123,16 @@ def main():
                 "test_count": n_test,
                 "redaccion_count": n_red,
                 "encrypted": bool(data.get("encrypted")),
-            })
+            }
+            ids = ids_de(data)
+            if ids:
+                tema["test_ids"] = ids
+            asignaturas[slug]["temas"].append(tema)
             total_test += n_test
             total_red += n_red
             archivos_procesados += 1
-            print(f"  [ok] {rel}  ({n_test} test, {n_red} redacción)")
+            if not check:
+                print(f"  [ok] {rel}  ({n_test} test, {n_red} redacción)")
 
     if hubo_errores:
         print("\nHay errores en algunos archivos de tema. Corrígelos antes de publicar.")
@@ -123,8 +153,25 @@ def main():
         },
     }
 
-    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+    if check:
+        try:
+            with open(MANIFEST_PATH, encoding="utf-8") as f:
+                actual = json.load(f)
+        except Exception:
+            actual = {}
+        actual.pop("generated_at", None)
+        esperado = dict(manifest)
+        esperado.pop("generated_at", None)
+        if actual != esperado or hubo_errores:
+            print("data/manifest.json NO está al día (o hay temas con errores).")
+            print("Ejecuta: python tools/examhub/scripts/build_manifest.py  y haz commit del resultado.")
+            sys.exit(1)
+        print("manifest.json al día.")
+        return
+
+    with open(MANIFEST_PATH, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     print(f"\nManifest generado: {len(lista_asignaturas)} asignatura(s), "
           f"{archivos_procesados} tema(s), {total_test} preguntas test, "

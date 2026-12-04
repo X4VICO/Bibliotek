@@ -58,8 +58,9 @@ def descifrar_archivo(ruta, password):
         "redaccion": payload["redaccion"],
     }
 
-    with open(ruta, "w", encoding="utf-8") as f:
+    with open(ruta, "w", encoding="utf-8", newline="\n") as f:
         json.dump(nueva, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     print(f"  [ok] {ruta} descifrado")
     return True

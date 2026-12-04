@@ -28,8 +28,10 @@
     return "hsl(" + hue + ", 65%, 62%)";
   }
 
-  function questionKey(file, tipo, idx) {
-    return file + "#" + tipo + idx;
+  // Clave de progreso de la pregunta idx de un tema (por id estable si el
+  // tema lo tiene, si no por posición). Ver ExamStorage.questionKey.
+  function questionKey(t, idx) {
+    return window.ExamStorage.questionKey(t.file, t.test_ids, idx);
   }
 
   // ---------- "Mis preguntas": asignatura virtual con los módulos subidos ----------
@@ -71,6 +73,8 @@
     .then(function (m) {
       manifest = m;
       baseAsignaturas = m.asignaturas;
+      // Progreso guardado por posición (versión antigua) -> por id estable
+      window.ExamStorage.migrateToIds(baseAsignaturas);
       rebuildAsignaturas();
       init();
     })
@@ -121,7 +125,7 @@
     var seen = 0,
       failed = 0;
     for (var i = 0; i < t.test_count; i++) {
-      var s = stats[questionKey(t.file, "t", i)];
+      var s = stats[questionKey(t, i)];
       if (s) {
         seen++;
         if (s.lastWrong) failed++;
@@ -425,6 +429,7 @@
       try {
         var data = await window.CryptoLock.decryptTema(encTema, pwd);
         lastPasswordRef.value = pwd; // reutilizar en el siguiente tema cifrado
+        window.ExamStorage.rememberPassword(pwd); // y durante esta pestaña
         return data;
       } catch (e) {
         console.error('[ExamHub] Fallo al descifrar "' + tf.tema + '" con la contraseña introducida:', e);
@@ -496,7 +501,7 @@
       a.temas.forEach(function (t) {
         var indices = [];
         for (var i = 0; i < t.test_count; i++) {
-          var s = stats[questionKey(t.file, "t", i)];
+          var s = stats[questionKey(t, i)];
           if (s && s.lastWrong) indices.push(i);
         }
         if (indices.length) {
@@ -523,7 +528,7 @@
       btn.textContent = "Generando…";
     }
 
-    var lastPassword = { value: null };
+    var lastPassword = { value: window.ExamStorage.rememberedPassword() };
     var blocks = [];
     var skippedTemas = [];
 

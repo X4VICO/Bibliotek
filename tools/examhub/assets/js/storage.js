@@ -209,7 +209,59 @@
     listCustomModules().forEach(function (m) { deleteCustomModule(m.tema_id); });
   }
 
+  // ---------- ids estables de pregunta ----------
+  // Antes la clave era `${file}#t${index}`; ahora, si el tema trae ids
+  // (manifest: test_ids), es `${file}#${id}`. Así reordenar o insertar
+  // preguntas en un tema no desajusta el progreso.
+
+  function questionKey(file, ids, idx) {
+    return file + "#" + (ids && ids[idx] ? ids[idx] : "t" + idx);
+  }
+
+  // Pasa el progreso guardado con la clave antigua (por posición) a la nueva
+  // (por id). Es idempotente: se puede llamar en cada carga sin coste.
+  function migrateToIds(asignaturas) {
+    var changed = false;
+    (asignaturas || []).forEach(function (a) {
+      (a.temas || []).forEach(function (t) {
+        if (!t.test_ids) return;
+        t.test_ids.forEach(function (id, i) {
+          var oldKey = t.file + "#t" + i;
+          var newKey = t.file + "#" + id;
+          if (stats[oldKey]) {
+            if (!stats[newKey]) stats[newKey] = stats[oldKey];
+            delete stats[oldKey];
+            changed = true;
+          }
+        });
+      });
+    });
+    if (changed) save(stats);
+    return changed;
+  }
+
+  // ---------- contraseña de temas cifrados (solo mientras la pestaña esté abierta) ----------
+  // sessionStorage se borra al cerrar la pestaña y no se comparte con otras.
+  var PWD_KEY = "examhub_session_password";
+
+  function rememberPassword(pwd) {
+    try { sessionStorage.setItem(PWD_KEY, pwd); } catch (e) { /* sin almacenamiento */ }
+  }
+
+  function rememberedPassword() {
+    try { return sessionStorage.getItem(PWD_KEY); } catch (e) { return null; }
+  }
+
+  function forgetPassword() {
+    try { sessionStorage.removeItem(PWD_KEY); } catch (e) { /* sin almacenamiento */ }
+  }
+
   global.ExamStorage = {
+    questionKey: questionKey,
+    migrateToIds: migrateToIds,
+    rememberPassword: rememberPassword,
+    rememberedPassword: rememberedPassword,
+    forgetPassword: forgetPassword,
     record: record,
     get: get,
     all: all,

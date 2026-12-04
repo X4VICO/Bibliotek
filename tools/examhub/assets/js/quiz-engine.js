@@ -14,6 +14,37 @@
     }
     return a;
   }
+  // Baraja las opciones de una pregunta de elección (single/multi) y
+  // recoloca los índices correctos. Devuelve una copia; no toca el original.
+  function shuffleOptions(q) {
+    if (q.tipo !== "single" && q.tipo !== "multi") return q;
+    var perm = shuffle(q.opciones.map(function (_, i) { return i; }));
+    var copy = Object.assign({}, q);
+    copy.opciones = perm.map(function (i) { return q.opciones[i]; });
+    copy.correct_indices = perm
+      .map(function (orig, nuevo) { return q.correct_indices.indexOf(orig) > -1 ? nuevo : -1; })
+      .filter(function (i) { return i > -1; });
+    return copy;
+  }
+
+  // Clave para detectar la misma pregunta repetida en varios temas (p. ej.
+  // un examen final que repite preguntas de los módulos). Incluye opciones e
+  // imágenes porque hay enunciados genéricos ("Consulte la ilustración...")
+  // que son preguntas distintas.
+  function normalizar(t) {
+    return String(t || "").replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function dedupeKey(q) {
+    return [
+      normalizar(q.enunciado),
+      q.opciones.map(normalizar).sort().join("|"),
+      (q.imagenes || []).join("|"),
+      JSON.stringify(q.tabla || []),
+    ].join("##");
+  }
+
+  function numAsc(a, b) { return a - b; }
+
   function shortCode(name) {
     var words = name.replace(/[()]/g, "").split(/\s+/).filter(Boolean);
     if (words.length === 1) return words[0].slice(0, 6).toUpperCase();
@@ -95,6 +126,19 @@
       startSession(files);
       return;
     }
+    // Si ya se desbloqueó en esta pestaña, se intenta primero sin preguntar.
+    var remembered = window.ExamStorage.rememberedPassword();
+    if (remembered && !resolveLocked.triedRemembered) {
+      resolveLocked.triedRemembered = true;
+      Promise.all(pending.map(function (f) {
+        return window.CryptoLock.decryptTema(f.data, remembered).then(function (d) {
+          f.data.test = d.test;
+          f.data.redaccion = d.redaccion;
+          f.data.encrypted = false;
+        }, function () { /* no vale para este tema: se pedirá */ });
+      })).then(function () { resolveLocked(files); });
+      return;
+    }
     var asignaturasBloqueadas = Array.from(new Set(pending.map(function (f) { return f.meta.asignatura; })));
     lockDesc.textContent =
       (asignaturasBloqueadas.length === 1 ? "«" + asignaturasBloqueadas[0] + "»" : "Algunos temas") +
@@ -124,6 +168,9 @@
       lockSubmitBtn.disabled = false;
       lockSubmitBtn.textContent = "Desbloquear";
 
+      if (siguientesPendientes.length < pending.length) {
+        window.ExamStorage.rememberPassword(password); // hasta cerrar la pestaña
+      }
       if (siguientesPendientes.length === 0) {
         lockModal.style.display = "none";
         startSession(files);
@@ -160,7 +207,7 @@
           .filter(function (i) { return i > -1; });
         var tipo = q.tipo === "matching_table" || q.tipo === "matching_image" ? q.tipo : correctIdx.length > 1 ? "multi" : "single";
         testPool.push({
-          qid: meta.file + "#t" + idx,
+          qid: meta.file + "#" + (q.id || "t" + idx),
           asignatura: meta.asignatura,
           asignatura_slug: meta.asignatura_slug,
           tema_nombre: meta.nombre,
@@ -195,6 +242,18 @@
         return s && s.lastWrong;
       });
     }
+
+    // Quita preguntas repetidas entre temas (se queda la primera)
+    var vistos = {};
+    testPool = testPool.filter(function (q) {
+      var k = dedupeKey(q);
+      if (vistos[k]) return false;
+      vistos[k] = true;
+      return true;
+    });
+
+    // Opciones siempre barajadas: la posición de la correcta no da pistas
+    testPool = testPool.map(shuffleOptions);
 
     if (config.order === "random") {
       testPool = shuffle(testPool);
@@ -492,17 +551,40 @@
     });
   }
 
-  function markAnsweredCorrectByReveal(q) {
-    if (!session.answers[q.qid]) {
-      session.answers[q.qid] = { selected: [], correct: true, skipped: false };
-      window.ExamStorage.record(q.qid, true);
-      updateTrail();
-    }
+  // Preguntas de "Mostrar respuesta": no se pueden corregir solas, así que
+  // tras ver la solución tú dices si la sabías. Antes contaban siempre como
+  // acierto e inflaban las estadísticas.
+  function markAnsweredCorrectByReveal(q, container) {
     locked = true;
+    elSkipBtn.style.display = "none";
+    var prev = session.answers[q.qid];
+    if (prev && !prev.skipped) {
+      finishReveal(q, prev.correct);
+      return;
+    }
+    elCheckBtn.disabled = true;
+    var box = document.createElement("div");
+    box.className = "self-assess";
+    box.innerHTML =
+      '<span>¿La sabías?</span>' +
+      '<button type="button" class="btn-secondary sa-yes">✓ Sí</button>' +
+      '<button type="button" class="btn-secondary sa-no">✗ No</button>';
+    (container || elMatchArea).appendChild(box);
+    function answer(ok) {
+      box.remove();
+      session.answers[q.qid] = { selected: [], correct: ok, skipped: false };
+      window.ExamStorage.record(q.qid, ok);
+      updateTrail();
+      finishReveal(q, ok);
+    }
+    box.querySelector(".sa-yes").addEventListener("click", function () { answer(true); });
+    box.querySelector(".sa-no").addEventListener("click", function () { answer(false); });
+  }
+
+  function finishReveal(q, ok) {
     elCheckBtn.disabled = false;
     elCheckBtn.textContent = session.index === session.total - 1 ? "Ver informe final" : "Siguiente pregunta";
-    elSkipBtn.style.display = "none";
-    showExplanation(q.explicacion, true);
+    showExplanation(q.explicacion, ok);
   }
 
   function renderMatchingImage(q) {
@@ -547,11 +629,12 @@
 
     // Si ya está corregida, mostramos directamente la revisión clara en vez
     // de reconstruir las fichas clicables.
-    if (answered && !answered.skipped && answered.pairing) {
+    if (answered && !answered.skipped && answered.pairing && session.mode !== "exam") {
       renderMatchReview(q, answered);
       currentMatch = null;
       return;
     }
+    if (!session.drafts[q.qid]) session.drafts[q.qid] = {};
 
     var defOrder;
     if (answered && answered.defOrder) {
@@ -565,7 +648,9 @@
       }
       defOrder = session.drafts[q.qid].defOrder;
     }
-    var draftPairing = (!answered && session.drafts[q.qid] && session.drafts[q.qid].pairing) || {};
+    // En examen, una pregunta ya respondida se vuelve a pintar con lo que
+    // emparejaste (bloqueada), sin decir si está bien.
+    var draftPairing = (answered && answered.pairing) || session.drafts[q.qid].pairing || {};
 
     // Texto de un elemento del pool de definiciones: índices < n son
     // definiciones reales; índices >= n son señuelos sin término.
@@ -780,8 +865,12 @@
     updateTrail();
     elMultiHint.textContent = "";
 
-    renderMatchReview(cm.q, answer);
     currentMatch = null;
+    if (session.mode === "exam") {
+      elMultiHint.textContent = "Respuesta guardada";
+    } else {
+      renderMatchReview(cm.q, answer);
+    }
 
     if (session.mode === "practice") showExplanation(cm.q.explicacion, allOk);
     elCheckBtn.textContent = session.index === session.total - 1 ? "Ver informe final" : "Siguiente pregunta";
@@ -877,14 +966,16 @@
 
   function evaluateAnswer(q) {
     locked = true;
-    var correctSet = q.correct_indices.slice().sort();
-    var selSet = currentSelection.slice().sort();
+    var correctSet = q.correct_indices.slice().sort(numAsc);
+    var selSet = currentSelection.slice().sort(numAsc);
     var ok = correctSet.length === selSet.length && correctSet.every(function (v, i) { return v === selSet[i]; });
 
     Array.prototype.forEach.call(elOptions.children, function (row) {
       var idx = parseInt(row.dataset.idx, 10);
       var isCorrect = q.correct_indices.indexOf(idx) > -1;
       var isSelected = currentSelection.indexOf(idx) > -1;
+      row.classList.add("locked");
+      if (session.mode === "exam") return; // en examen no se ve si es correcta hasta el final
       if (isCorrect && isSelected) row.classList.add("correct");
       else if (isCorrect && !isSelected) row.classList.add("missed");
       else if (!isCorrect && isSelected) row.classList.add("wrong");
@@ -896,6 +987,7 @@
     updateTrail();
 
     if (session.mode === "practice") showExplanation(q.explicacion, ok);
+    else elMultiHint.textContent = "Respuesta guardada";
     elCheckBtn.textContent = session.index === session.total - 1 ? "Ver informe final" : "Siguiente pregunta";
     elSkipBtn.style.display = "none";
   }
@@ -925,12 +1017,15 @@
         var isCorrect = item.q.correct_indices.indexOf(idx) > -1;
         var isSelected = a.selected.indexOf(idx) > -1;
         if (isSelected) row.classList.add("selected");
+        row.classList.add("locked");
+        if (session.mode === "exam") return;
         if (isCorrect && isSelected) row.classList.add("correct");
         else if (isCorrect && !isSelected) row.classList.add("missed");
         else if (!isCorrect && isSelected) row.classList.add("wrong");
         row.classList.add("locked");
       });
       if (session.mode === "practice") showExplanation(item.q.explicacion, a.correct);
+      else elMultiHint.textContent = "Respuesta guardada";
       elCheckBtn.textContent = session.index === session.total - 1 ? "Ver informe final" : "Siguiente pregunta";
     }
     elSkipBtn.style.display = "none";
@@ -1038,11 +1133,21 @@
       failedQs.forEach(function (q) {
         var item = document.createElement("div");
         item.className = "review-item";
+        var detalle = "";
+        if (q.tipo === "single" || q.tipo === "multi") {
+          detalle += '<span class="review-answer"><b>Correcta:</b> ' +
+            q.correct_indices.map(function (i) { return escapeHtml(q.opciones[i]); }).join(" · ") + "</span>";
+        }
+        if (q.explicacion) {
+          detalle += '<span class="review-expl">' + escapeHtml(q.explicacion) + "</span>";
+        }
         item.innerHTML =
-          '<span class="rmark">' + escapeHtml(q.tema_code) + "</span><span>" +
-          escapeHtml(q.enunciado.slice(0, 140)) + (q.enunciado.length > 140 ? "…" : "") + "</span>";
+          '<span class="rmark">' + escapeHtml(q.tema_code) + '</span><span class="review-body"><span>' +
+          escapeHtml(q.enunciado.slice(0, 140)) + (q.enunciado.length > 140 ? "…" : "") + "</span>" +
+          detalle + "</span>";
+        item.title = "Repetir esta pregunta";
         item.addEventListener("click", function () {
-          startSession(session.files, { testPool: [q], redPool: [] });
+          startSession(session.files, { testPool: [shuffleOptions(q)], redPool: [] });
         });
         reviewList.appendChild(item);
       });
@@ -1150,7 +1255,7 @@
 
   document.getElementById("retryFailedBtn").addEventListener("click", function () {
     if (lastFailedQs.length === 0) return;
-    startSession(session.files, { testPool: lastFailedQs, redPool: [] });
+    startSession(session.files, { testPool: shuffle(lastFailedQs).map(shuffleOptions), redPool: [] });
   });
   document.getElementById("restartBtn").addEventListener("click", function () {
     window.location.href = "index.html";

@@ -6,6 +6,7 @@
   "orden": 2,
   "test": [
     {
+      "id": "qjc18cv",
       "enunciado": "¿Cuál es la diferencia principal entre un ataque DoS y un DDoS?",
       "opciones": [
         {
@@ -28,6 +29,7 @@
       "explicacion": ""
     },
     {
+      "id": "qvrz8v0",
       "enunciado": "¿En qué capa del modelo OSI opera un ataque SYN Flood?",
       "opciones": [
         {
@@ -50,6 +52,7 @@
       "explicacion": ""
     },
     {
+      "id": "qk53cua",
       "enunciado": "En un SYN Flood, ¿qué ocurre con las IPs de origen de los paquetes SYN?",
       "opciones": [
         {
@@ -72,6 +75,7 @@
       "explicacion": ""
     },
     {
+      "id": "q9giiza",
       "enunciado": "¿Qué recurso del servidor queda agotado en un ataque SYN Flood?",
       "opciones": [
         {
@@ -94,6 +98,7 @@
       "explicacion": ""
     },
     {
+      "id": "qj9bsvo",
       "enunciado": "¿Cómo funciona la mitigación SYN Cookies?",
       "opciones": [
         {
@@ -116,6 +121,7 @@
       "explicacion": ""
     },
     {
+      "id": "q0jxdyv",
       "enunciado": "¿En qué capa opera un ataque ICMP Flood?",
       "opciones": [
         {
@@ -138,6 +144,7 @@
       "explicacion": ""
     },
     {
+      "id": "qnu229a",
       "enunciado": "¿Cuál de los siguientes es un síntoma típico de un ataque ICMP Flood en la red víctima?",
       "opciones": [
         {
@@ -160,6 +167,7 @@
       "explicacion": ""
     },
     {
+      "id": "qdjnz7r",
       "enunciado": "¿Por qué un HTTP Flood es más difícil de detectar que un SYN Flood?",
       "opciones": [
         {
@@ -182,6 +190,7 @@
       "explicacion": ""
     },
     {
+      "id": "qqyvwif",
       "enunciado": "¿Qué recursos agota principalmente un ataque HTTP Flood en el servidor víctima?",
       "opciones": [
         {
@@ -204,6 +213,7 @@
       "explicacion": ""
     },
     {
+      "id": "qcxsclf",
       "enunciado": "Un atacante lanza un HTTP Flood al endpoint /buscar?q= de una tienda online. ¿Por qué es especialmente devastador?",
       "opciones": [
         {
@@ -226,6 +236,7 @@
       "explicacion": ""
     },
     {
+      "id": "q0y7zwr",
       "enunciado": "¿Qué vulnerabilidad de diseño del protocolo ARP permite el ARP Spoofing?",
       "opciones": [
         {
@@ -248,6 +259,7 @@
       "explicacion": ""
     },
     {
+      "id": "qkwr8tf",
       "enunciado": "En un ataque de ARP Spoofing para hacer MitM, ¿a quién envía ARP Replies falsos el atacante?",
       "opciones": [
         {
@@ -270,6 +282,7 @@
       "explicacion": ""
     },
     {
+      "id": "q52ynqa",
       "enunciado": "¿Qué función de los switches gestionables valida los ARP Replies contra la tabla de DHCP Snooping?",
       "opciones": [
         {
@@ -292,6 +305,7 @@
       "explicacion": ""
     },
     {
+      "id": "qe3jkja",
       "enunciado": "¿Por qué el ARP Spoofing solo afecta a hosts dentro del mismo dominio de broadcast?",
       "opciones": [
         {
@@ -314,6 +328,7 @@
       "explicacion": ""
     },
     {
+      "id": "qzur6v3",
       "enunciado": "¿Cuál de las siguientes herramientas se usa en laboratorio para generar tráfico de ataque con control sobre cabeceras TCP/IP?",
       "opciones": [
         {
@@ -336,6 +351,7 @@
       "explicacion": ""
     },
     {
+      "id": "q5it25t",
       "enunciado": "¿Qué hace la herramienta arpwatch en el contexto de seguridad de red?",
       "opciones": [
         {
@@ -358,6 +374,7 @@
       "explicacion": ""
     },
     {
+      "id": "qpj8f1p",
       "enunciado": "¿En qué consiste el proceso de hardening de un sistema?",
       "opciones": [
         {
@@ -380,6 +397,7 @@
       "explicacion": ""
     },
     {
+      "id": "qgp1h99",
       "enunciado": "¿Cuál de las siguientes es una medida de hardening válida para un servidor web?",
       "opciones": [
         {
@@ -402,6 +420,7 @@
       "explicacion": ""
     },
     {
+      "id": "q25nmpe",
       "enunciado": "¿Para qué se usa tcpdump en el contexto de análisis de ataques?",
       "opciones": [
         {
@@ -424,6 +443,7 @@
       "explicacion": ""
     },
     {
+      "id": "q0kel9l",
       "enunciado": "Un atacante lanza un SYN Flood desde una sola máquina con IP real. ¿Qué contramedida lo mitigaría de forma más inmediata?",
       "opciones": [
         {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-08T17:05:20Z",
+  "generated_at": "2026-12-04T16:32:53Z",
   "asignaturas": [
     {
       "slug": "control-d-acces",
@@ -12,7 +12,29 @@
           "file": "data/control-d-acces/controlacces_m1.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "q7xw6gq",
+            "q8nopsa",
+            "q0trsix",
+            "qwgtc6n",
+            "qugen4r",
+            "qk1vnua",
+            "qt4kkhu",
+            "qycs06n",
+            "qhicl1t",
+            "qsrc0hk",
+            "qfetuzq",
+            "q6pstns",
+            "qoxnb0m",
+            "qqyldiz",
+            "qu596pn",
+            "qdk63te",
+            "qfna4s9",
+            "q7mukpt",
+            "qqauyv8",
+            "qu1dyyf"
+          ]
         },
         {
           "tema_id": "controlacces_m2",
@@ -21,7 +43,29 @@
           "file": "data/control-d-acces/controlacces_m2.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "qz7o5gl",
+            "q6f8ziw",
+            "qhygr3t",
+            "qk2abp8",
+            "q0t1pra",
+            "qx9ikr3",
+            "qyfvvnq",
+            "qjm25re",
+            "q41n7i3",
+            "qcaiics",
+            "qs8eczm",
+            "qjnt7d2",
+            "qewwcal",
+            "qggsxmb",
+            "q6hnect",
+            "qu3tf7b",
+            "qo8yxoa",
+            "qz6e2hs",
+            "qvi1456",
+            "qzju3sx"
+          ]
         },
         {
           "tema_id": "controlacces_m3",
@@ -30,7 +74,29 @@
           "file": "data/control-d-acces/controlacces_m3.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "qsn1eps",
+            "q31i14k",
+            "qboo69l",
+            "qdje2o2",
+            "q4q18hs",
+            "qy1vu3e",
+            "q1gzebq",
+            "qf61ycg",
+            "q1aq2r4",
+            "qz6z1vl",
+            "qnnoetb",
+            "qct9lmp",
+            "qv6xjdy",
+            "q8e7tyu",
+            "qquk04p",
+            "qlhrqfx",
+            "qtsu0aj",
+            "qp5dlm6",
+            "qbwb84x",
+            "q0bx9s3"
+          ]
         },
         {
           "tema_id": "controlacces_m4",
@@ -39,7 +105,29 @@
           "file": "data/control-d-acces/controlacces_m4.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "qs3sq0i",
+            "qjqsms8",
+            "qhbg7wn",
+            "qqjlen7",
+            "qs0d7ki",
+            "qfg9065",
+            "q81n815",
+            "q8xv6z5",
+            "qa36be2",
+            "qpkltvj",
+            "qhvj1a7",
+            "q64e4hh",
+            "qwgs27r",
+            "qt18eys",
+            "q39bbxr",
+            "qiwv15c",
+            "q9673hq",
+            "qwkn77g",
+            "qjfxcie",
+            "qvmw1cy"
+          ]
         },
         {
           "tema_id": "controlacces_m5",
@@ -48,7 +136,29 @@
           "file": "data/control-d-acces/controlacces_m5.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "qyh5d3t",
+            "qhzlctk",
+            "qx3008u",
+            "qfhh9pj",
+            "q7immxq",
+            "qaak5ny",
+            "q81uets",
+            "q2o8iwm",
+            "qkcv11b",
+            "qijgjzw",
+            "qprqhkb",
+            "qocpytg",
+            "qlan3xe",
+            "qinxo1k",
+            "qg054k6",
+            "q0hfzm3",
+            "q16ikq2",
+            "qve5i2v",
+            "q4y7x9i",
+            "qj1c9op"
+          ]
         },
         {
           "tema_id": "controlacces_m6",
@@ -57,7 +167,29 @@
           "file": "data/control-d-acces/controlacces_m6.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "q4lhwns",
+            "qmod7ss",
+            "q3g1vd5",
+            "q7yy6kv",
+            "qz3jpeh",
+            "qonkip8",
+            "qui1yjo",
+            "qlpzupi",
+            "qhdztmj",
+            "qi1l4vt",
+            "q9tuys3",
+            "qpmodto",
+            "qfyp4zg",
+            "q65i72t",
+            "qbowyig",
+            "qo01kws",
+            "qz7r77h",
+            "q081rx0",
+            "q1lhjdc",
+            "q1ta5zj"
+          ]
         }
       ]
     },
@@ -186,7 +318,29 @@
           "file": "data/redes-iii/redes3_tema1.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "q7do056",
+            "qojtz5y",
+            "q9eif2v",
+            "qyen8nl",
+            "qh36vec",
+            "qjtv8ad",
+            "qp1774t",
+            "q6axcgw",
+            "qbx8m23",
+            "qxm37e6",
+            "q9xlczr",
+            "q8mzny0",
+            "qf55no4",
+            "q3tj8az",
+            "qfxiw3w",
+            "qnvqi1x",
+            "q7ct9fe",
+            "q7ns82j",
+            "qg8nnnx",
+            "qk4vfim"
+          ]
         },
         {
           "tema_id": "redes3_tema2",
@@ -195,7 +349,29 @@
           "file": "data/redes-iii/redes3_tema2.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "qjc18cv",
+            "qvrz8v0",
+            "qk53cua",
+            "q9giiza",
+            "qj9bsvo",
+            "q0jxdyv",
+            "qnu229a",
+            "qdjnz7r",
+            "qqyvwif",
+            "qcxsclf",
+            "q0y7zwr",
+            "qkwr8tf",
+            "q52ynqa",
+            "qe3jkja",
+            "qzur6v3",
+            "q5it25t",
+            "qpj8f1p",
+            "qgp1h99",
+            "q25nmpe",
+            "q0kel9l"
+          ]
         },
         {
           "tema_id": "redes3_tema3",
@@ -204,7 +380,29 @@
           "file": "data/redes-iii/redes3_tema3.json",
           "test_count": 20,
           "redaccion_count": 4,
-          "encrypted": false
+          "encrypted": false,
+          "test_ids": [
+            "q9oa9ij",
+            "qbechs6",
+            "qd310ks",
+            "q5e2q39",
+            "qiidsr4",
+            "qofggy3",
+            "qp0nm7h",
+            "qcriqak",
+            "qmxvnct",
+            "q1itzsp",
+            "q42395y",
+            "qqxi3q6",
+            "q8jz4rr",
+            "qsbr1xr",
+            "qmt2mnp",
+            "qn95dgx",
+            "qyij0t8",
+            "qovy5mt",
+            "qqehvb9",
+            "qd0ufpp"
+          ]
         }
       ]
     }

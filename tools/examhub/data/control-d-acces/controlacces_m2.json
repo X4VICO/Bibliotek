@@ -6,6 +6,7 @@
   "orden": 11,
   "test": [
     {
+      "id": "qz7o5gl",
       "enunciado": "En el modelo DAC (Control de Acceso Discrecional), ¿quién decide los permisos de acceso a un recurso?",
       "opciones": [
         {
@@ -28,6 +29,7 @@
       "explicacion": ""
     },
     {
+      "id": "q6f8ziw",
       "enunciado": "¿Cuál es la principal desventaja del modelo DAC en organizaciones grandes?",
       "opciones": [
         {
@@ -50,6 +52,7 @@
       "explicacion": ""
     },
     {
+      "id": "qhygr3t",
       "enunciado": "¿En qué tipo de entorno es más adecuado el modelo MAC (Control de Acceso Obligatorio)?",
       "opciones": [
         {
@@ -72,6 +75,7 @@
       "explicacion": ""
     },
     {
+      "id": "qk2abp8",
       "enunciado": "En el modelo MAC, ¿qué mecanismo controla si un sujeto puede acceder a un objeto?",
       "opciones": [
         {
@@ -94,6 +98,7 @@
       "explicacion": ""
     },
     {
+      "id": "q0t1pra",
       "enunciado": "En el modelo RBAC, ¿cómo obtiene un usuario sus permisos de acceso?",
       "opciones": [
         {
@@ -116,6 +121,7 @@
       "explicacion": ""
     },
     {
+      "id": "qx9ikr3",
       "enunciado": "¿Qué ventaja principal aporta el modelo RBAC respecto a la administración de permisos?",
       "opciones": [
         {
@@ -138,6 +144,7 @@
       "explicacion": ""
     },
     {
+      "id": "qyfvvnq",
       "enunciado": "¿Qué es la Segregación de Funciones (SoD) en el contexto del RBAC?",
       "opciones": [
         {
@@ -160,6 +167,7 @@
       "explicacion": ""
     },
     {
+      "id": "qjm25re",
       "enunciado": "En el modelo ABAC, ¿qué tipo de información puede usarse para tomar una decisión de acceso?",
       "opciones": [
         {
@@ -182,6 +190,7 @@
       "explicacion": ""
     },
     {
+      "id": "q41n7i3",
       "enunciado": "¿Cuál es la principal ventaja del modelo ABAC respecto al RBAC?",
       "opciones": [
         {
@@ -204,6 +213,7 @@
       "explicacion": ""
     },
     {
+      "id": "qcaiics",
       "enunciado": "¿Cuál es la principal desventaja del modelo ABAC?",
       "opciones": [
         {
@@ -226,6 +236,7 @@
       "explicacion": ""
     },
     {
+      "id": "qs8eczm",
       "enunciado": "¿Cuál de los cuatro modelos ofrece la mayor seguridad en entornos donde la confidencialidad es crítica?",
       "opciones": [
         {
@@ -248,6 +259,7 @@
       "explicacion": ""
     },
     {
+      "id": "qjnt7d2",
       "enunciado": "¿Cuál de los cuatro modelos es más adecuado para un entorno empresarial mediano con estructura organizacional bien definida?",
       "opciones": [
         {
@@ -270,6 +282,7 @@
       "explicacion": ""
     },
     {
+      "id": "qewwcal",
       "enunciado": "El Principio de Mínimo Privilegio establece que:",
       "opciones": [
         {
@@ -292,6 +305,7 @@
       "explicacion": ""
     },
     {
+      "id": "qggsxmb",
       "enunciado": "¿Qué son las ACLs (Listas de Control de Acceso) en el contexto de la autorización?",
       "opciones": [
         {
@@ -314,6 +328,7 @@
       "explicacion": ""
     },
     {
+      "id": "q6hnect",
       "enunciado": "¿Cuál es el propósito principal de realizar revisiones periódicas de accesos?",
       "opciones": [
         {
@@ -336,6 +351,7 @@
       "explicacion": ""
     },
     {
+      "id": "qu3tf7b",
       "enunciado": "En términos de escalabilidad, ¿qué modelo escala peor cuando la organización crece significativamente en número de usuarios y recursos?",
       "opciones": [
         {
@@ -358,6 +374,7 @@
       "explicacion": ""
     },
     {
+      "id": "qo8yxoa",
       "enunciado": "Un sistema universitario permite el acceso a un examen solo si el usuario es estudiante matriculado en esa asignatura, accede desde la red del campus y durante el horario del examen. ¿Qué modelo de CA representa mejor este escenario?",
       "opciones": [
         {
@@ -380,6 +397,7 @@
       "explicacion": ""
     },
     {
+      "id": "qz6e2hs",
       "enunciado": "¿Qué normativa europea tiene un impacto directo en la necesidad de implementar controles de acceso robustos para proteger datos personales?",
       "opciones": [
         {
@@ -402,6 +420,7 @@
       "explicacion": ""
     },
     {
+      "id": "qvi1456",
       "enunciado": "La gestión de identidades (IdM) permite, entre otras cosas:",
       "opciones": [
         {
@@ -424,6 +443,7 @@
       "explicacion": ""
     },
     {
+      "id": "qzju3sx",
       "enunciado": "¿Qué diferencia fundamental existe entre el control de acceso físico y el lógico?",
       "opciones": [
         {

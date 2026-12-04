@@ -6,6 +6,7 @@
   "orden": 12,
   "test": [
     {
+      "id": "qsn1eps",
       "enunciado": "¿Cuál de los siguientes es un método de autenticación del tipo 'algo que el usuario sabe'?",
       "opciones": [
         {
@@ -28,6 +29,7 @@
       "explicacion": ""
     },
     {
+      "id": "q31i14k",
       "enunciado": "¿Cuál de los siguientes es un método de autenticación del tipo 'algo que el usuario tiene'?",
       "opciones": [
         {
@@ -50,6 +52,7 @@
       "explicacion": ""
     },
     {
+      "id": "qboo69l",
       "enunciado": "¿Cuál de los siguientes representa el factor 'algo que el usuario es'?",
       "opciones": [
         {
@@ -72,6 +75,7 @@
       "explicacion": ""
     },
     {
+      "id": "qdje2o2",
       "enunciado": "¿Cuál es la principal ventaja de las aplicaciones de autenticación móvil (TOTP) respecto a los tokens físicos?",
       "opciones": [
         {
@@ -94,6 +98,7 @@
       "explicacion": ""
     },
     {
+      "id": "q4q18hs",
       "enunciado": "¿Cuál es la vulnerabilidad más conocida de las aplicaciones de autenticación móvil?",
       "opciones": [
         {
@@ -116,6 +121,7 @@
       "explicacion": ""
     },
     {
+      "id": "qy1vu3e",
       "enunciado": "¿Qué ventaja de seguridad específica aportan los tokens físicos USB Key respecto a otros métodos de autenticación?",
       "opciones": [
         {
@@ -138,6 +144,7 @@
       "explicacion": ""
     },
     {
+      "id": "q1gzebq",
       "enunciado": "¿Cuál de los siguientes métodos biométricos ofrece los niveles más altos de seguridad y precisión?",
       "opciones": [
         {
@@ -160,6 +167,7 @@
       "explicacion": ""
     },
     {
+      "id": "qf61ycg",
       "enunciado": "¿Qué es un 'falso negativo' (FAR) en un sistema biométrico?",
       "opciones": [
         {
@@ -182,6 +190,7 @@
       "explicacion": ""
     },
     {
+      "id": "q1aq2r4",
       "enunciado": "¿Por qué los datos biométricos requieren una protección especial respecto a otros datos de autenticación?",
       "opciones": [
         {
@@ -204,6 +213,7 @@
       "explicacion": ""
     },
     {
+      "id": "qz6z1vl",
       "enunciado": "¿Cuántos factores de autenticación como mínimo requiere la MFA (Autenticación Multifactor)?",
       "opciones": [
         {
@@ -226,6 +236,7 @@
       "explicacion": ""
     },
     {
+      "id": "qnnoetb",
       "enunciado": "¿Por qué la MFA protege mejor contra el phishing que la autenticación solo con contraseña?",
       "opciones": [
         {
@@ -248,6 +259,7 @@
       "explicacion": ""
     },
     {
+      "id": "qct9lmp",
       "enunciado": "¿Cuál es el factor MFA 'algo que el usuario ubica'?",
       "opciones": [
         {
@@ -270,6 +282,7 @@
       "explicacion": ""
     },
     {
+      "id": "qv6xjdy",
       "enunciado": "En el SSO (Single Sign-On), ¿qué emite el sistema tras la autenticación inicial para que el usuario no tenga que volver a autenticarse?",
       "opciones": [
         {
@@ -292,6 +305,7 @@
       "explicacion": ""
     },
     {
+      "id": "q8e7tyu",
       "enunciado": "¿Cuál es el principal riesgo de seguridad del SSO?",
       "opciones": [
         {
@@ -314,6 +328,7 @@
       "explicacion": ""
     },
     {
+      "id": "qquk04p",
       "enunciado": "Para proteger los tokens de sesión en un sistema SSO, ¿cuál de las siguientes prácticas es correcta?",
       "opciones": [
         {
@@ -336,6 +351,7 @@
       "explicacion": ""
     },
     {
+      "id": "qlhrqfx",
       "enunciado": "¿Qué es el reconocimiento de venas de la mano como método biométrico y cuál es su principal ventaja?",
       "opciones": [
         {
@@ -358,6 +374,7 @@
       "explicacion": ""
     },
     {
+      "id": "qtsu0aj",
       "enunciado": "¿Qué implica el principio de 'limitación de almacenamiento' en el contexto de los datos biométricos?",
       "opciones": [
         {
@@ -380,6 +397,7 @@
       "explicacion": ""
     },
     {
+      "id": "qp5dlm6",
       "enunciado": "¿Qué norma relevante establece requisitos específicos para la autenticación en el acceso a datos de tarjetas de crédito?",
       "opciones": [
         {
@@ -402,6 +420,7 @@
       "explicacion": ""
     },
     {
+      "id": "qbwb84x",
       "enunciado": "¿Cuál de las siguientes afirmaciones sobre las preguntas de seguridad como método de autenticación es correcta?",
       "opciones": [
         {
@@ -424,6 +443,7 @@
       "explicacion": ""
     },
     {
+      "id": "q0bx9s3",
       "enunciado": "¿Cuál es la principal razón por la que la MFA mejora la cultura de seguridad de una organización?",
       "opciones": [
         {
