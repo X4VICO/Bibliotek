@@ -1,0 +1,384 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "3 · MPI",
+  "tema_id": "ecpsd_t3",
+  "orden": 30,
+  "test": [
+    {
+      "id": "quujxf5",
+      "enunciado": "¿Qué significa SPMD?",
+      "opciones": [
+        {
+          "texto": "Single Program, Multiple Data: el mismo programa en N procesos que se distinguen por su rank",
+          "correcta": true
+        },
+        {
+          "texto": "Shared Parallel Memory Distribution",
+          "correcta": false
+        },
+        {
+          "texto": "Un programa distinto para cada proceso",
+          "correcta": false
+        },
+        {
+          "texto": "Single Process, Multiple Directives",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se lanza con mpirun -np N y cada proceso decide qué hacer según su rank."
+    },
+    {
+      "id": "qxk18f1",
+      "enunciado": "¿Qué deben ser siempre la primera y la última llamada MPI de un programa?",
+      "opciones": [
+        {
+          "texto": "MPI_Init y MPI_Finalize",
+          "correcta": true
+        },
+        {
+          "texto": "MPI_Comm_rank y MPI_Comm_size",
+          "correcta": false
+        },
+        {
+          "texto": "MPI_Send y MPI_Recv",
+          "correcta": false
+        },
+        {
+          "texto": "MPI_Bcast y MPI_Gather",
+          "correcta": false
+        }
+      ],
+      "explicacion": "MPI_Init arranca el entorno y MPI_Finalize lo cierra."
+    },
+    {
+      "id": "q4ic8bn",
+      "enunciado": "¿Qué es MPI_COMM_WORLD?",
+      "opciones": [
+        {
+          "texto": "El comunicador que agrupa a todos los procesos lanzados",
+          "correcta": true
+        },
+        {
+          "texto": "El proceso root",
+          "correcta": false
+        },
+        {
+          "texto": "Una variable de entorno con el número de procesos",
+          "correcta": false
+        },
+        {
+          "texto": "El canal de salida estándar",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Un comunicador define qué procesos pueden comunicarse entre sí."
+    },
+    {
+      "id": "qb9zzta",
+      "enunciado": "¿Por qué las líneas impresas por los distintos ranks salen en un orden que cambia?",
+      "opciones": [
+        {
+          "texto": "Porque cada rank es un proceso independiente y mpirun no ordena la salida",
+          "correcta": true
+        },
+        {
+          "texto": "Porque MPI tiene un bug",
+          "correcta": false
+        },
+        {
+          "texto": "Porque falta MPI_Barrier siempre",
+          "correcta": false
+        },
+        {
+          "texto": "Porque el rank 0 imprime el último siempre",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para imponer un orden, todos tendrían que enviar al rank 0 y que él imprima en orden."
+    },
+    {
+      "id": "qs9hzdz",
+      "enunciado": "En el ejercicio del anillo con 4 procesos, cada uno suma su rank a t (que empieza en 0). ¿Qué valor final imprime el rank 0?",
+      "opciones": [
+        {
+          "texto": "4",
+          "correcta": false
+        },
+        {
+          "texto": "6",
+          "correcta": true
+        },
+        {
+          "texto": "10",
+          "correcta": false
+        },
+        {
+          "texto": "0",
+          "correcta": false
+        }
+      ],
+      "explicacion": "0 + 1 + 2 + 3 = 6."
+    },
+    {
+      "id": "qbfgr3z",
+      "enunciado": "En el anillo, ¿qué pasa si se ejecuta con un solo proceso y el rank 0 se envía a sí mismo con un MPI_Send bloqueante antes de su MPI_Recv?",
+      "opciones": [
+        {
+          "texto": "Puede quedarse en deadlock",
+          "correcta": true
+        },
+        {
+          "texto": "Funciona e imprime 0",
+          "correcta": false
+        },
+        {
+          "texto": "Imprime 1",
+          "correcta": false
+        },
+        {
+          "texto": "MPI crea un segundo proceso automáticamente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Hay que tratar size == 1 aparte. Si se envía a rank + 1 sin módulo, da error de rank inválido."
+    },
+    {
+      "id": "qhu8oig",
+      "enunciado": "¿Qué pasa si solo el rank 0 llama a MPI_Bcast?",
+      "opciones": [
+        {
+          "texto": "El programa se bloquea: las colectivas las deben llamar todos los procesos del comunicador",
+          "correcta": true
+        },
+        {
+          "texto": "Los demás reciben el dato igualmente",
+          "correcta": false
+        },
+        {
+          "texto": "El rank 0 recibe un error y sigue",
+          "correcta": false
+        },
+        {
+          "texto": "Se convierte en un MPI_Send",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es la regla de oro de las operaciones colectivas."
+    },
+    {
+      "id": "q2ykfi4",
+      "enunciado": "¿Por qué usar MPI_Bcast en lugar de un MPI_Send a cada proceso?",
+      "opciones": [
+        {
+          "texto": "Porque Bcast está optimizado (normalmente en árbol, unos log2 p pasos) y evita que el root sea un cuello de botella lineal",
+          "correcta": true
+        },
+        {
+          "texto": "Porque MPI_Send no admite enteros",
+          "correcta": false
+        },
+        {
+          "texto": "Porque Bcast no necesita comunicador",
+          "correcta": false
+        },
+        {
+          "texto": "No hay diferencia de rendimiento",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además el código es más corto y la librería lo adapta a la red."
+    },
+    {
+      "id": "q6xy2cj",
+      "enunciado": "Empareja cada operación colectiva con lo que hace",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "MPI_Bcast",
+          "Difunde el mismo dato del root a todos"
+        ],
+        [
+          "MPI_Scatter",
+          "Reparte trozos distintos de un array del root"
+        ],
+        [
+          "MPI_Gather",
+          "Recoge trozos de todos en el root, en orden de rank"
+        ],
+        [
+          "MPI_Reduce",
+          "Combina valores con una operación y deja el resultado en el root"
+        ],
+        [
+          "MPI_Allreduce",
+          "Combina valores y todos reciben el resultado"
+        ]
+      ],
+      "explicacion": "Reduce es el equivalente entre procesos del reduction de OpenMP."
+    },
+    {
+      "id": "qhjz1x9",
+      "enunciado": "Con 4 procesos y v = rank + 1, ¿qué devuelven MPI_SUM, MPI_MAX, MPI_MIN y MPI_PROD?",
+      "opciones": [
+        {
+          "texto": "10, 4, 1 y 24",
+          "correcta": true
+        },
+        {
+          "texto": "6, 3, 0 y 0",
+          "correcta": false
+        },
+        {
+          "texto": "10, 4, 0 y 24",
+          "correcta": false
+        },
+        {
+          "texto": "4, 4, 1 y 10",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los valores son 1, 2, 3 y 4: suma 10, máximo 4, mínimo 1 y producto 24."
+    },
+    {
+      "id": "q84p3j3",
+      "enunciado": "¿Cuándo usarías MPI_Allreduce en vez de MPI_Reduce?",
+      "opciones": [
+        {
+          "texto": "Cuando todos los procesos necesitan el resultado combinado para continuar",
+          "correcta": true
+        },
+        {
+          "texto": "Cuando solo el root lo necesita",
+          "correcta": false
+        },
+        {
+          "texto": "Cuando los datos son de tipo float",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca: Allreduce está obsoleto",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Allreduce no tiene parámetro de root."
+    },
+    {
+      "id": "qz7jdw0",
+      "enunciado": "Con MPI_Scatter de count = 2, un array 0..7 y 4 procesos, cada proceso suma su bloque. ¿Qué resultados recoge el Gather?",
+      "opciones": [
+        {
+          "texto": "1 5 9 13",
+          "correcta": true
+        },
+        {
+          "texto": "0 1 2 3",
+          "correcta": false
+        },
+        {
+          "texto": "1 2 3 4",
+          "correcta": false
+        },
+        {
+          "texto": "28 en todos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "P0 recibe {0,1}, P1 {2,3}, P2 {4,5} y P3 {6,7}. El tamaño del array debe ser count × procesos."
+    },
+    {
+      "id": "qpjaqio",
+      "enunciado": "¿Para qué sirven MPI_Scatterv y MPI_Gatherv?",
+      "opciones": [
+        {
+          "texto": "Para repartir bloques de tamaño desigual mediante los arrays counts y displs",
+          "correcta": true
+        },
+        {
+          "texto": "Para repartir datos cifrados",
+          "correcta": false
+        },
+        {
+          "texto": "Para hacer Scatter sin root",
+          "correcta": false
+        },
+        {
+          "texto": "Para enviar a un solo proceso",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Scatter y Gather exigen bloques iguales (N divisible entre p); las versiones v no."
+    },
+    {
+      "id": "qheebbq",
+      "enunciado": "¿Cuál es el patrón típico de un cálculo distribuido con MPI?",
+      "opciones": [
+        {
+          "texto": "Root prepara → Scatter → cada proceso calcula su parte → Gather → root tiene el resultado",
+          "correcta": true
+        },
+        {
+          "texto": "Gather → calcular → Scatter → Bcast",
+          "correcta": false
+        },
+        {
+          "texto": "Cada proceso lee el fichero completo y lo imprime",
+          "correcta": false
+        },
+        {
+          "texto": "Bcast → Reduce → Finalize → Init",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para un producto matriz-vector se añade un Bcast del vector x."
+    },
+    {
+      "id": "q9cd2pr",
+      "enunciado": "En la suma de matrices C = A + B repartida entre más procesos, el tiempo total no mejoraba. ¿Por qué?",
+      "opciones": [
+        {
+          "texto": "Porque la comunicación crece y la suma hace muy poco cálculo por dato movido",
+          "correcta": true
+        },
+        {
+          "texto": "Porque MPI no puede sumar matrices",
+          "correcta": false
+        },
+        {
+          "texto": "Porque había una condición de carrera",
+          "correcta": false
+        },
+        {
+          "texto": "Porque se usaba int",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El cálculo bajaba con p, pero la comunicación subía y acababa dominando."
+    },
+    {
+      "id": "qr2htqn",
+      "enunciado": "¿Por qué conviene repartir una matriz por filas y no elemento a elemento?",
+      "opciones": [
+        {
+          "texto": "Pocos mensajes grandes y contiguos: cada mensaje tiene un coste fijo de arranque y en C las filas ya están contiguas",
+          "correcta": true
+        },
+        {
+          "texto": "Porque MPI solo envía filas",
+          "correcta": false
+        },
+        {
+          "texto": "Porque las columnas no se pueden enviar",
+          "correcta": false
+        },
+        {
+          "texto": "Por legibilidad, sin efecto en el rendimiento",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además cada fila de C solo depende de las mismas filas de A y B."
+    }
+  ],
+  "redaccion": []
+}

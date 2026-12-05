@@ -1,0 +1,374 @@
+{
+  "asignatura": "Gobernanza, Regulación y Estándares",
+  "asignatura_slug": "gobernanza",
+  "tema": "1 · SGSI e implantación",
+  "tema_id": "gob_b1a",
+  "orden": 10,
+  "test": [
+    {
+      "id": "qyt01cp",
+      "enunciado": "¿Qué es un SGSI?",
+      "opciones": [
+        {
+          "texto": "El conjunto de políticas, procesos, procedimientos, personas y tecnologías coordinados para proteger la información",
+          "correcta": true
+        },
+        {
+          "texto": "Un antivirus corporativo",
+          "correcta": false
+        },
+        {
+          "texto": "Una ley europea de protección de datos",
+          "correcta": false
+        },
+        {
+          "texto": "Un tipo de firewall de nueva generación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Su objetivo es gestionar la seguridad de forma continua y organizada, alineada con el negocio."
+    },
+    {
+      "id": "qlobe8q",
+      "enunciado": "Empareja cada dimensión de la tríada CID con su objetivo",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Confidencialidad",
+          "Solo las personas autorizadas acceden a la información"
+        ],
+        [
+          "Integridad",
+          "La información es exacta y no se altera indebidamente"
+        ],
+        [
+          "Disponibilidad",
+          "La información está accesible cuando se necesita"
+        ]
+      ],
+      "explicacion": "Dimensiones adicionales: trazabilidad y autenticidad."
+    },
+    {
+      "id": "qxi6p9s",
+      "enunciado": "¿Qué norma internacional define los requisitos para implantar un SGSI y permite certificación externa?",
+      "opciones": [
+        {
+          "texto": "ISO/IEC 27001",
+          "correcta": true
+        },
+        {
+          "texto": "ISO 9001",
+          "correcta": false
+        },
+        {
+          "texto": "NIST CSF",
+          "correcta": false
+        },
+        {
+          "texto": "ITIL",
+          "correcta": false
+        }
+      ],
+      "explicacion": "ISO 9001 es de calidad; NIST CSF no es certificable; ITIL es gestión de servicios TI."
+    },
+    {
+      "id": "q2tx00s",
+      "enunciado": "Empareja cada fase del ciclo PDCA con su acción",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Planificar",
+          "Definir el alcance, analizar riesgos y establecer políticas"
+        ],
+        [
+          "Hacer",
+          "Implementar los controles y procedimientos"
+        ],
+        [
+          "Verificar",
+          "Monitorizar y medir el rendimiento del SGSI"
+        ],
+        [
+          "Actuar",
+          "Corregir y mejorar de forma continua"
+        ]
+      ],
+      "explicacion": "Es el ciclo de mejora continua en el que se basa el SGSI."
+    },
+    {
+      "id": "q18l79n",
+      "enunciado": "¿Cuáles son los tres pilares de la seguridad en un SGSI?",
+      "opciones": [
+        {
+          "texto": "Personas, procesos y tecnología",
+          "correcta": true
+        },
+        {
+          "texto": "Hardware, software y red",
+          "correcta": false
+        },
+        {
+          "texto": "Confidencialidad, integridad y disponibilidad",
+          "correcta": false
+        },
+        {
+          "texto": "Prevención, detección y respuesta",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La tecnología sin procesos ni personas concienciadas no garantiza la seguridad."
+    },
+    {
+      "id": "qkrn4yn",
+      "enunciado": "¿Cuál es un factor crítico de éxito de un SGSI? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Compromiso de la alta dirección",
+          "correcta": true
+        },
+        {
+          "texto": "Alineación con los objetivos del negocio",
+          "correcta": true
+        },
+        {
+          "texto": "Comprar la herramienta más cara",
+          "correcta": false
+        },
+        {
+          "texto": "Que lo gestione solo el departamento de TI",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También: cultura adecuada, formación, roles definidos y ver la seguridad como habilitador."
+    },
+    {
+      "id": "q3ak8vz",
+      "enunciado": "¿Cuál es el primer paso para implantar un SGSI?",
+      "opciones": [
+        {
+          "texto": "Evaluación inicial (diagnóstico del estado actual)",
+          "correcta": true
+        },
+        {
+          "texto": "Comprar la certificación",
+          "correcta": false
+        },
+        {
+          "texto": "Aplicar todos los controles del Anexo A",
+          "correcta": false
+        },
+        {
+          "texto": "Auditoría externa",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Después: definir el alcance, analizar riesgos, plan de implementación y ejecución con PDCA."
+    },
+    {
+      "id": "qj8gqpb",
+      "enunciado": "¿Qué inconveniente tiene el modelo de implantación centralizado?",
+      "opciones": [
+        {
+          "texto": "Rigidez ante necesidades locales y cuello de botella si el centro lo aprueba todo",
+          "correcta": true
+        },
+        {
+          "texto": "Falta de coherencia entre unidades",
+          "correcta": false
+        },
+        {
+          "texto": "Duplicidad de esfuerzos y costes",
+          "correcta": false
+        },
+        {
+          "texto": "No da visión global",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los otros inconvenientes son del modelo distribuido. El centralizado da coherencia, visión global y eficiencia."
+    },
+    {
+      "id": "qhbjcv0",
+      "enunciado": "¿Qué modelo de implantación se recomienda para una organización mediana (50–1000 empleados)?",
+      "opciones": [
+        {
+          "texto": "Híbrido, más central que distribuido",
+          "correcta": true
+        },
+        {
+          "texto": "Totalmente distribuido",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguno",
+          "correcta": false
+        },
+        {
+          "texto": "Centralizado puro sin excepciones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Pequeña: centralizado. Grande (>1000): distribuido parcial."
+    },
+    {
+      "id": "q0jqpv0",
+      "enunciado": "Un SOC global monitoriza incidentes y cada oficina tiene su IT Manager para incidencias menores. ¿Qué modelo es?",
+      "opciones": [
+        {
+          "texto": "Híbrido",
+          "correcta": true
+        },
+        {
+          "texto": "Centralizado",
+          "correcta": false
+        },
+        {
+          "texto": "Distribuido puro",
+          "correcta": false
+        },
+        {
+          "texto": "PDCA",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Política central y ejecución local."
+    },
+    {
+      "id": "q4aud6s",
+      "enunciado": "¿Qué diferencia hay entre un SGSI y un Plan de Continuidad de Negocio (BCP)?",
+      "opciones": [
+        {
+          "texto": "El SGSI busca prevenir incidentes y el BCP planifica cómo recuperarse de ellos",
+          "correcta": true
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "El BCP sustituye al SGSI",
+          "correcta": false
+        },
+        {
+          "texto": "El SGSI solo trata copias de seguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Comparten controles, como las copias de seguridad offline (protección contra ransomware y restauración)."
+    },
+    {
+      "id": "qqmfkqu",
+      "enunciado": "¿Qué significa GRC?",
+      "opciones": [
+        {
+          "texto": "Governance, Risk & Compliance (gobernanza, riesgo y cumplimiento)",
+          "correcta": true
+        },
+        {
+          "texto": "Gestión de Redes Corporativas",
+          "correcta": false
+        },
+        {
+          "texto": "General Regulation of Cybersecurity",
+          "correcta": false
+        },
+        {
+          "texto": "Guía de Respuesta a Crisis",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Integrarlo evita silos y permite un reporting único para varias normativas."
+    },
+    {
+      "id": "q7qvp57",
+      "enunciado": "Empareja cada nivel de implantación con sus actores",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Estratégico",
+          "Alta dirección: define políticas, objetivos y recursos"
+        ],
+        [
+          "Táctico",
+          "Mandos intermedios: plan de riesgos, procedimientos y métricas"
+        ],
+        [
+          "Operativo",
+          "Equipos de TI y usuarios: ejecutan controles y gestionan incidentes"
+        ]
+      ],
+      "explicacion": "Metáfora: el estratégico fija la cima, el táctico la ruta y el operativo da cada paso."
+    },
+    {
+      "id": "qfi7gfu",
+      "enunciado": "Empareja cada línea del modelo de las tres líneas de defensa",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "1ª línea",
+          "Propietarios de procesos y activos que ejecutan los controles"
+        ],
+        [
+          "2ª línea",
+          "Seguridad y riesgos: definen el marco y supervisan"
+        ],
+        [
+          "3ª línea",
+          "Auditoría interna: evalúa de forma independiente"
+        ]
+      ],
+      "explicacion": "Regulaciones como SOX o NIS2 fomentan este modelo al exigir independencia de auditoría."
+    },
+    {
+      "id": "q9odcsa",
+      "enunciado": "¿Quién lidera el SGSI, desarrolla las políticas y hace de enlace con la dirección?",
+      "opciones": [
+        {
+          "texto": "El CISO",
+          "correcta": true
+        },
+        {
+          "texto": "El DPO",
+          "correcta": false
+        },
+        {
+          "texto": "Los usuarios finales",
+          "correcta": false
+        },
+        {
+          "texto": "El auditor externo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El DPO supervisa la protección de datos personales con independencia."
+    },
+    {
+      "id": "qt9h23a",
+      "enunciado": "En el ENS, ¿qué controles corresponden al nivel alto? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Doble factor de autenticación (2FA)",
+          "correcta": true
+        },
+        {
+          "texto": "Auditorías externas y cifrado fuerte",
+          "correcta": true
+        },
+        {
+          "texto": "Solo contraseñas robustas",
+          "correcta": false
+        },
+        {
+          "texto": "Ningún control adicional",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Básico: contraseñas robustas y copias periódicas. Medio: controles adicionales y monitorización reforzada."
+    }
+  ],
+  "redaccion": []
+}

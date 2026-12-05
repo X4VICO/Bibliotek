@@ -1,0 +1,384 @@
+{
+  "asignatura": "Gobernanza, Regulación y Estándares",
+  "asignatura_slug": "gobernanza",
+  "tema": "2 · Marcos, gobierno y control del SGSI",
+  "tema_id": "gob_b1b",
+  "orden": 20,
+  "test": [
+    {
+      "id": "qkqpmfr",
+      "enunciado": "Empareja cada función del NIST CSF con su objetivo",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Identificar",
+          "Conocer activos, riesgos, amenazas y vulnerabilidades"
+        ],
+        [
+          "Proteger",
+          "Implantar salvaguardas para los servicios críticos"
+        ],
+        [
+          "Detectar",
+          "Identificar eventos de ciberseguridad"
+        ],
+        [
+          "Responder",
+          "Actuar ante incidentes"
+        ],
+        [
+          "Recuperar",
+          "Restaurar capacidades y mantener la resiliencia"
+        ]
+      ],
+      "explicacion": "El NIST CSF es voluntario, no certificable, y permite definir un perfil actual y uno objetivo."
+    },
+    {
+      "id": "qzfwy6p",
+      "enunciado": "¿Cuál de estos marcos NO es certificable?",
+      "opciones": [
+        {
+          "texto": "NIST Cybersecurity Framework",
+          "correcta": true
+        },
+        {
+          "texto": "ISO/IEC 27001",
+          "correcta": false
+        },
+        {
+          "texto": "ENS",
+          "correcta": false
+        },
+        {
+          "texto": "TISAX",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los CIS Controls tampoco son certificables: son guías prácticas."
+    },
+    {
+      "id": "qh59g91",
+      "enunciado": "¿Qué es COBIT 2019?",
+      "opciones": [
+        {
+          "texto": "Un marco de gobernanza y gestión de TI de ISACA, con hasta 40 objetivos",
+          "correcta": true
+        },
+        {
+          "texto": "Una ley europea de ciberseguridad",
+          "correcta": false
+        },
+        {
+          "texto": "Una metodología española de análisis de riesgos",
+          "correcta": false
+        },
+        {
+          "texto": "Un estándar de calidad farmacéutica",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Gobernanza (dirección): Evaluar, Dirigir, Monitorizar. Gestión (TI): Planificar, Construir, Ejecutar, Monitorizar."
+    },
+    {
+      "id": "qw17vp6",
+      "enunciado": "¿Cuántos controles esenciales tienen los CIS Controls?",
+      "opciones": [
+        {
+          "texto": "18",
+          "correcta": true
+        },
+        {
+          "texto": "14",
+          "correcta": false
+        },
+        {
+          "texto": "93",
+          "correcta": false
+        },
+        {
+          "texto": "40",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se agrupan en básicos, fundamentales y organizacionales."
+    },
+    {
+      "id": "qm6bisu",
+      "enunciado": "Empareja cada normativa con su ámbito",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "DORA",
+          "Resiliencia operativa digital del sector financiero"
+        ],
+        [
+          "TISAX",
+          "Seguridad de la información en la automoción"
+        ],
+        [
+          "GMP",
+          "Buenas prácticas de fabricación (farmacia, alimentación)"
+        ],
+        [
+          "NIS 2",
+          "Ciberseguridad de redes y sistemas de sectores esenciales en la UE"
+        ]
+      ],
+      "explicacion": "DORA obliga a gestionar riesgos TIC, notificar incidentes y hacer pruebas de resiliencia."
+    },
+    {
+      "id": "ql9qtmb",
+      "enunciado": "¿Qué novedad destacada introduce NIS 2?",
+      "opciones": [
+        {
+          "texto": "Responsabilidad directa de los altos directivos en ciberseguridad y sectores ampliados",
+          "correcta": true
+        },
+        {
+          "texto": "Elimina la notificación de incidentes",
+          "correcta": false
+        },
+        {
+          "texto": "Solo afecta a la automoción",
+          "correcta": false
+        },
+        {
+          "texto": "Sustituye al RGPD",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Refuerza obligaciones de gestión de riesgos, prevención, notificación y gobernanza."
+    },
+    {
+      "id": "q35s776",
+      "enunciado": "¿Qué es ITIL?",
+      "opciones": [
+        {
+          "texto": "Un conjunto de buenas prácticas para la gestión de servicios TI",
+          "correcta": true
+        },
+        {
+          "texto": "Un estándar de cifrado",
+          "correcta": false
+        },
+        {
+          "texto": "Una ley española",
+          "correcta": false
+        },
+        {
+          "texto": "Un marco exclusivo de ciberseguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "No se centra solo en seguridad, pero incluye gestión de incidentes, cambios y continuidad."
+    },
+    {
+      "id": "qaprx5n",
+      "enunciado": "¿Qué diferencia hay entre gobierno y gestión del SGSI?",
+      "opciones": [
+        {
+          "texto": "El gobierno trata estrategia, dirección y supervisión; la gestión, la implementación, las operaciones y los controles",
+          "correcta": true
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "La gestión la hace la alta dirección y el gobierno los técnicos",
+          "correcta": false
+        },
+        {
+          "texto": "El gobierno solo afecta a TI",
+          "correcta": false
+        }
+      ],
+      "explicacion": "COBIT también separa gobernanza (decidir y supervisar) y gestión (ejecutar)."
+    },
+    {
+      "id": "qdz2jil",
+      "enunciado": "¿Qué diferencia hay entre un KPI y un KRI?",
+      "opciones": [
+        {
+          "texto": "El KPI mide el rendimiento del SGSI; el KRI alerta sobre riesgos y tendencias",
+          "correcta": true
+        },
+        {
+          "texto": "Son sinónimos",
+          "correcta": false
+        },
+        {
+          "texto": "El KRI mide la satisfacción del cliente",
+          "correcta": false
+        },
+        {
+          "texto": "El KPI solo se usa en auditorías externas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplo KRI: vulnerabilidades críticas pendientes o dispositivos sin actualizar."
+    },
+    {
+      "id": "qsvfskm",
+      "enunciado": "¿Qué norma ofrece una guía para medir y monitorizar la seguridad del SGSI?",
+      "opciones": [
+        {
+          "texto": "ISO/IEC 27004",
+          "correcta": true
+        },
+        {
+          "texto": "ISO/IEC 27005",
+          "correcta": false
+        },
+        {
+          "texto": "ISO 9001",
+          "correcta": false
+        },
+        {
+          "texto": "ISO 14001",
+          "correcta": false
+        }
+      ],
+      "explicacion": "ISO 27005 trata la gestión de riesgos; ISO 27014, la gobernanza."
+    },
+    {
+      "id": "qj3rdir",
+      "enunciado": "\"Reducción del 20 % de incidentes críticos respecto al año anterior\" es un ejemplo de…",
+      "opciones": [
+        {
+          "texto": "KPR (resultado frente a objetivos)",
+          "correcta": true
+        },
+        {
+          "texto": "KPI (rendimiento del proceso)",
+          "correcta": false
+        },
+        {
+          "texto": "KRI",
+          "correcta": false
+        },
+        {
+          "texto": "No conformidad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El KPI mide cómo se hacen las cosas (p. ej. tiempo medio de respuesta); el KPR, qué se logra."
+    },
+    {
+      "id": "qb5yh5a",
+      "enunciado": "¿Qué diferencia hay entre una auditoría interna y una externa?",
+      "opciones": [
+        {
+          "texto": "La interna la hace personal propio independiente del área; la externa, entidades certificadoras para obtener o mantener la certificación",
+          "correcta": true
+        },
+        {
+          "texto": "La externa es voluntaria y la interna obligatoria por ley",
+          "correcta": false
+        },
+        {
+          "texto": "Solo la interna detecta no conformidades",
+          "correcta": false
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ambas identifican no conformidades y oportunidades de mejora."
+    },
+    {
+      "id": "qpbuqe3",
+      "enunciado": "¿Qué regula el Real Decreto 311/2022?",
+      "opciones": [
+        {
+          "texto": "El Esquema Nacional de Seguridad (ENS)",
+          "correcta": true
+        },
+        {
+          "texto": "El RGPD",
+          "correcta": false
+        },
+        {
+          "texto": "La directiva NIS 2",
+          "correcta": false
+        },
+        {
+          "texto": "La norma ISO 27001",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Establece principios mínimos para el sector público y sus proveedores, compatibles con ISO 27001."
+    },
+    {
+      "id": "q6jhevz",
+      "enunciado": "¿Quién publica las guías CCN-STIC?",
+      "opciones": [
+        {
+          "texto": "El Centro Criptológico Nacional",
+          "correcta": true
+        },
+        {
+          "texto": "ISACA",
+          "correcta": false
+        },
+        {
+          "texto": "La agencia europea ENISA",
+          "correcta": false
+        },
+        {
+          "texto": "El NIST",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo CCN-STIC-140 (auditorías), 817 (riesgos) y 805 (cloud)."
+    },
+    {
+      "id": "qyh5agf",
+      "enunciado": "¿Cuál es un error común al controlar un SGSI?",
+      "opciones": [
+        {
+          "texto": "Limitar la seguridad a lo técnico o preparar las auditorías en el último momento",
+          "correcta": true
+        },
+        {
+          "texto": "Revisar periódicamente la documentación",
+          "correcta": false
+        },
+        {
+          "texto": "Definir KPIs",
+          "correcta": false
+        },
+        {
+          "texto": "Implicar a la dirección",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El control es un proceso continuo: monitorización, auditoría, revisión y mejora."
+    },
+    {
+      "id": "qkxezka",
+      "enunciado": "Empareja cada fase de la gestión del cambio con lo que incluye",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Preparación",
+          "Definir el cambio, identificar stakeholders y comunicar con antelación"
+        ],
+        [
+          "Implementación",
+          "Ejecutar, formar, piloto y dar soporte"
+        ],
+        [
+          "Consolidación",
+          "Evaluar, recoger feedback, ajustar e institucionalizar"
+        ]
+      ],
+      "explicacion": "La resistencia puede ser activa (oposición) o pasiva (inercia)."
+    }
+  ],
+  "redaccion": []
+}

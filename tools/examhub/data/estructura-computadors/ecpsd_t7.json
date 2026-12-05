@@ -1,0 +1,384 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "7 · Naming, tiempo y orden",
+  "tema_id": "ecpsd_t7",
+  "orden": 70,
+  "test": [
+    {
+      "id": "qcylal7",
+      "enunciado": "¿Qué propiedades tiene un identificador en un sistema de nombres? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Se refiere como mucho a una entidad",
+          "correcta": true
+        },
+        {
+          "texto": "Cada entidad tiene como mucho un identificador",
+          "correcta": true
+        },
+        {
+          "texto": "No se reutiliza",
+          "correcta": true
+        },
+        {
+          "texto": "Contiene siempre la ubicación de la entidad",
+          "correcta": false
+        },
+        {
+          "texto": "Es fácil de leer para humanos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Un nombre amigable es para humanos; una dirección es el nombre de un punto de acceso."
+    },
+    {
+      "id": "q0d8kll",
+      "enunciado": "¿Por qué el broadcasting (como ARP) no sirve para resolver nombres planos en una WAN?",
+      "opciones": [
+        {
+          "texto": "Porque no escala: satura el ancho de banda y muchos hosts reciben peticiones que no pueden responder",
+          "correcta": true
+        },
+        {
+          "texto": "Porque necesita un servidor central",
+          "correcta": false
+        },
+        {
+          "texto": "Porque no funciona con IPv4",
+          "correcta": false
+        },
+        {
+          "texto": "Porque cifra los mensajes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Funciona bien en LAN pequeñas."
+    },
+    {
+      "id": "qi5dbqu",
+      "enunciado": "¿En qué consiste el enfoque home-based (como Mobile IP)?",
+      "opciones": [
+        {
+          "texto": "Una home location conoce la ubicación actual de la entidad móvil y el cliente la contacta primero",
+          "correcta": true
+        },
+        {
+          "texto": "La entidad deja punteros en cada lugar por el que pasa",
+          "correcta": false
+        },
+        {
+          "texto": "Se difunde la petición a todos los nodos",
+          "correcta": false
+        },
+        {
+          "texto": "Se usa un hash para repartir las claves",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La home es un punto crítico: si cae o la atacan, la entidad deja de ser localizable."
+    },
+    {
+      "id": "qh5twye",
+      "enunciado": "¿Qué diferencia hay entre la resolución iterativa y la recursiva?",
+      "opciones": [
+        {
+          "texto": "En la iterativa el resolver del cliente contacta con cada servidor; en la recursiva cada servidor delega al siguiente y la respuesta vuelve por la cadena",
+          "correcta": true
+        },
+        {
+          "texto": "La iterativa usa UDP y la recursiva TCP",
+          "correcta": false
+        },
+        {
+          "texto": "La recursiva carga menos a los servidores",
+          "correcta": false
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La iterativa carga menos a los servidores; la recursiva escala mejor geográficamente. Los servidores de la capa global solo admiten iterativa."
+    },
+    {
+      "id": "q3ugk5r",
+      "enunciado": "¿Qué ataque consiste en insertar respuestas falsas en la caché de un resolver DNS y cómo se protege?",
+      "opciones": [
+        {
+          "texto": "Cache poisoning; con DNSSEC y validación estricta del ID de consulta",
+          "correcta": true
+        },
+        {
+          "texto": "Spoofing de MAC; con VLAN",
+          "correcta": false
+        },
+        {
+          "texto": "Inyección LDAP; con LDAPS",
+          "correcta": false
+        },
+        {
+          "texto": "DDoS; con TTL infinito",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Un TTL demasiado largo mantiene información comprometida; uno demasiado corto facilita DDoS."
+    },
+    {
+      "id": "qq7h0hk",
+      "enunciado": "Empareja cada registro DNS con su contenido",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "A",
+          "Dirección IP de un host"
+        ],
+        [
+          "MX",
+          "Servidor de correo del dominio"
+        ],
+        [
+          "NS",
+          "Servidores de nombres autoritativos"
+        ],
+        [
+          "SOA",
+          "Información de la zona"
+        ]
+      ],
+      "explicacion": "Otros: CNAME, PTR, TXT, SRV…"
+    },
+    {
+      "id": "qzsoqwk",
+      "enunciado": "En LDAP, ¿qué es el DN (Distinguished Name)?",
+      "opciones": [
+        {
+          "texto": "La concatenación ordenada de RDN que identifica una entrada de forma única globalmente",
+          "correcta": true
+        },
+        {
+          "texto": "El nombre del servidor LDAP",
+          "correcta": false
+        },
+        {
+          "texto": "El atributo que identifica la entrada solo en su nivel",
+          "correcta": false
+        },
+        {
+          "texto": "La base de datos completa del directorio",
+          "correcta": false
+        }
+      ],
+      "explicacion": "RDN identifica la entrada en su nivel; el DIT es el árbol y el DIB el conjunto de entradas."
+    },
+    {
+      "id": "qs8qzxi",
+      "enunciado": "Para que dos relojes con deriva máxima ρ = 10⁻⁵ no se separen más de δ = 0,01 s, ¿cada cuánto hay que resincronizar?",
+      "opciones": [
+        {
+          "texto": "Antes de 500 s",
+          "correcta": true
+        },
+        {
+          "texto": "Antes de 1000 s",
+          "correcta": false
+        },
+        {
+          "texto": "Antes de 50 s",
+          "correcta": false
+        },
+        {
+          "texto": "Antes de 0,02 s",
+          "correcta": false
+        }
+      ],
+      "explicacion": "R < δ / (2ρ) = 0,01 / (2·10⁻⁵) = 500 s. El 2 aparece porque los relojes pueden derivar en sentidos opuestos."
+    },
+    {
+      "id": "qv6vbab",
+      "enunciado": "Algoritmo de Cristian: T1 = 12,000 s, T2 = 12,050 s y el servidor devuelve TS = 1000,200 s. ¿A qué hora se ajusta el cliente?",
+      "opciones": [
+        {
+          "texto": "1000,225 s",
+          "correcta": true
+        },
+        {
+          "texto": "1000,250 s",
+          "correcta": false
+        },
+        {
+          "texto": "1000,200 s",
+          "correcta": false
+        },
+        {
+          "texto": "1000,175 s",
+          "correcta": false
+        }
+      ],
+      "explicacion": "RTT = 0,05 s; TC = TS + RTT/2 = 1000,2 + 0,025. Supone latencia simétrica."
+    },
+    {
+      "id": "qac1sot",
+      "enunciado": "En el algoritmo de Berkeley, ¿qué envía el maestro a cada esclavo?",
+      "opciones": [
+        {
+          "texto": "El ajuste que debe aplicar (no la hora)",
+          "correcta": true
+        },
+        {
+          "texto": "La hora UTC exacta",
+          "correcta": false
+        },
+        {
+          "texto": "La media de todas las horas",
+          "correcta": false
+        },
+        {
+          "texto": "Nada: los esclavos calculan solos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El maestro calcula una media tolerante a fallos, descartando los relojes fuera de margen. Es sincronización interna, sin UTC."
+    },
+    {
+      "id": "q2q1st2",
+      "enunciado": "Berkeley: A = 100, B = 102, C = 150, D = 101 s, con margen de 7 s. ¿Qué ajuste recibe A?",
+      "opciones": [
+        {
+          "texto": "+1,0 s",
+          "correcta": true
+        },
+        {
+          "texto": "−1,0 s",
+          "correcta": false
+        },
+        {
+          "texto": "+13,25 s",
+          "correcta": false
+        },
+        {
+          "texto": "0 s",
+          "correcta": false
+        }
+      ],
+      "explicacion": "C se descarta por alejarse más de 7 s. Media de A, B y D = 101 → A +1, B −1, D 0."
+    },
+    {
+      "id": "qwtkih0",
+      "enunciado": "¿Por qué no conviene retrasar el reloj de golpe?",
+      "opciones": [
+        {
+          "texto": "Porque viola la monotonicidad: eventos futuros podrían parecer anteriores a pasados",
+          "correcta": true
+        },
+        {
+          "texto": "Porque se pierde la conexión NTP",
+          "correcta": false
+        },
+        {
+          "texto": "Porque los relojes de cristal no se pueden retrasar",
+          "correcta": false
+        },
+        {
+          "texto": "No hay ningún problema",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lo habitual es frenar o acelerar el reloj hasta alcanzar el ajuste."
+    },
+    {
+      "id": "qj0z2rw",
+      "enunciado": "Si C(a) < C(b) con relojes de Lamport, ¿qué se puede concluir?",
+      "opciones": [
+        {
+          "texto": "Que a → b siempre",
+          "correcta": false
+        },
+        {
+          "texto": "Nada seguro: a → b implica C(a) < C(b), pero no al revés",
+          "correcta": true
+        },
+        {
+          "texto": "Que a y b son concurrentes",
+          "correcta": false
+        },
+        {
+          "texto": "Que b → a",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para capturar la causalidad exacta hacen falta relojes vectoriales."
+    },
+    {
+      "id": "qjajis6",
+      "enunciado": "Con relojes de Lamport, un proceso con C = 1 recibe un mensaje con marca 4. ¿Qué valor toma su reloj?",
+      "opciones": [
+        {
+          "texto": "4",
+          "correcta": false
+        },
+        {
+          "texto": "5",
+          "correcta": true
+        },
+        {
+          "texto": "2",
+          "correcta": false
+        },
+        {
+          "texto": "1",
+          "correcta": false
+        }
+      ],
+      "explicacion": "C ← max(C, ts(m)) + 1 = max(1, 4) + 1 = 5."
+    },
+    {
+      "id": "qjws25z",
+      "enunciado": "Con relojes vectoriales, b = (2,0,0) y h = (1,1,2). ¿Qué relación hay?",
+      "opciones": [
+        {
+          "texto": "b → h",
+          "correcta": false
+        },
+        {
+          "texto": "h → b",
+          "correcta": false
+        },
+        {
+          "texto": "Son concurrentes (b ∥ h)",
+          "correcta": true
+        },
+        {
+          "texto": "Son el mismo evento",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ningún vector es ≤ que el otro en todas las componentes. Con vectoriales, a → b si y solo si VC(a) < VC(b)."
+    },
+    {
+      "id": "qvipy82",
+      "enunciado": "¿Cómo se consigue un orden total con relojes de Lamport?",
+      "opciones": [
+        {
+          "texto": "Desempatando con el identificador del proceso",
+          "correcta": true
+        },
+        {
+          "texto": "Usando la hora física",
+          "correcta": false
+        },
+        {
+          "texto": "Usando relojes vectoriales",
+          "correcta": false
+        },
+        {
+          "texto": "No se puede",
+          "correcta": false
+        }
+      ],
+      "explicacion": "(C(a), i) < (C(b), j) si C(a) < C(b), o si son iguales e i < j."
+    }
+  ],
+  "redaccion": []
+}

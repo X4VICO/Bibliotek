@@ -1,0 +1,451 @@
+{
+  "asignatura": "CTI",
+  "asignatura_slug": "cti",
+  "tema": "U1 · Fundamentos, riesgo y requisitos",
+  "tema_id": "cti_u1",
+  "orden": 10,
+  "test": [
+    {
+      "id": "qtewu8i",
+      "enunciado": "¿Cuál es la mejor definición de Cyber Threat Intelligence (CTI)?",
+      "opciones": [
+        {
+          "texto": "Un feed automatizado de IOCs que se carga en el firewall",
+          "correcta": false
+        },
+        {
+          "texto": "Un producto que predice con exactitud cuándo se producirá el próximo ataque",
+          "correcta": false
+        },
+        {
+          "texto": "Conocimiento procesado sobre adversarios que sirve para apoyar una decisión de defensa",
+          "correcta": true
+        },
+        {
+          "texto": "El inventario de vulnerabilidades de los activos de la organización",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La CTI es conocimiento sobre adversarios (quiénes son, cómo operan, qué buscan) procesado para informar decisiones. No es un simple feed de IOCs ni una predicción."
+    },
+    {
+      "id": "q2xjusr",
+      "enunciado": "Según la asignatura, ¿cómo se mide el valor de la CTI?",
+      "opciones": [
+        {
+          "texto": "Por el número de IOCs que se recogen al día",
+          "correcta": false
+        },
+        {
+          "texto": "Por la cantidad de fuentes consultadas",
+          "correcta": false
+        },
+        {
+          "texto": "Por las decisiones que informa en sus consumidores",
+          "correcta": true
+        },
+        {
+          "texto": "Por la rapidez con la que se publica el informe",
+          "correcta": false
+        }
+      ],
+      "explicacion": "«Su valor se mide por las decisiones que informa»: decisiones influidas, detecciones creadas y uso real por parte de los consumidores."
+    },
+    {
+      "id": "qqt7q2n",
+      "enunciado": "Una IP suelta es un dato. ¿Qué la convierte en inteligencia?",
+      "opciones": [
+        {
+          "texto": "Añadirla a una lista negra sin más",
+          "correcta": false
+        },
+        {
+          "texto": "Comprobar que responde a ping",
+          "correcta": false
+        },
+        {
+          "texto": "Contextualizarla (p. ej. aloja un C2 de Cobalt Strike usado contra banca) y emitir un juicio accionable para una decisión",
+          "correcta": true
+        },
+        {
+          "texto": "Guardarla en el SIEM con fecha",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Dato → información al añadir contexto → inteligencia cuando hay un juicio analítico accionable que reduce la incertidumbre de una decisión concreta."
+    },
+    {
+      "id": "qmzd5vi",
+      "enunciado": "¿Sobre qué fase del bucle OODA de John Boyd actúa principalmente la CTI?",
+      "opciones": [
+        {
+          "texto": "Observar",
+          "correcta": false
+        },
+        {
+          "texto": "Orientar",
+          "correcta": true
+        },
+        {
+          "texto": "Decidir",
+          "correcta": false
+        },
+        {
+          "texto": "Actuar",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La CTI aporta el contexto del adversario en la fase de Orientar, para que el defensor decida y actúe antes y mejor."
+    },
+    {
+      "id": "qgqdc34",
+      "enunciado": "¿Qué diferencia la threat-informed defense (MITRE) de la intelligence-driven defense (Lockheed Martin)?",
+      "opciones": [
+        {
+          "texto": "La threat-informed defense prioriza los controles según las TTPs que los adversarios reales usan",
+          "correcta": true
+        },
+        {
+          "texto": "La threat-informed defense se basa solo en IOCs atómicos",
+          "correcta": false
+        },
+        {
+          "texto": "La intelligence-driven defense ignora al adversario y se centra en el parche",
+          "correcta": false
+        },
+        {
+          "texto": "Son exactamente el mismo concepto con distinto nombre comercial",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Intelligence-driven defense: conocer al adversario para anticiparse (Hutchins et al.). Threat-informed defense: adaptar y priorizar controles según las TTPs observadas en atacantes reales."
+    },
+    {
+      "id": "quvv1ga",
+      "enunciado": "Empareja cada nivel de CTI con su consumidor típico",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Estratégico",
+          "CISO y alta dirección (meses a años)"
+        ],
+        [
+          "Operacional",
+          "Responsables de respuesta a incidentes y coordinación del SOC (semanas a meses)"
+        ],
+        [
+          "Táctico",
+          "Detection engineers y threat hunters (días a semanas)"
+        ],
+        [
+          "Técnico",
+          "SOC nivel 1 y sistemas automatizados (horas a días)"
+        ]
+      ],
+      "explicacion": "El nivel marca el consumidor, el horizonte temporal y la caducidad del producto."
+    },
+    {
+      "id": "qf6e47k",
+      "enunciado": "«Dominio malicioso: login-microsoft-verify[.]com». ¿A qué nivel de inteligencia pertenece este producto?",
+      "opciones": [
+        {
+          "texto": "Estratégico",
+          "correcta": false
+        },
+        {
+          "texto": "Operacional",
+          "correcta": false
+        },
+        {
+          "texto": "Táctico",
+          "correcta": false
+        },
+        {
+          "texto": "Técnico",
+          "correcta": true
+        }
+      ],
+      "explicacion": "Es un IOC atómico de caducidad rápida que consume el SOC N1 o un sistema automatizado: nivel técnico."
+    },
+    {
+      "id": "qyi95pb",
+      "enunciado": "«Este actor usa vishing al help desk para resetear credenciales». ¿Qué nivel de inteligencia es?",
+      "opciones": [
+        {
+          "texto": "Técnico",
+          "correcta": false
+        },
+        {
+          "texto": "Táctico",
+          "correcta": true
+        },
+        {
+          "texto": "Estratégico",
+          "correcta": false
+        },
+        {
+          "texto": "No es inteligencia, es un dato",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Describe un comportamiento (TTP) que los detection engineers y threat hunters pueden convertir en detecciones: nivel táctico."
+    },
+    {
+      "id": "qvcv4bg",
+      "enunciado": "¿Cuál es el orden correcto de las fases del ciclo de inteligencia?",
+      "opciones": [
+        {
+          "texto": "Dirección/requisitos → Recolección → Procesamiento → Análisis → Producción → Diseminación/feedback",
+          "correcta": true
+        },
+        {
+          "texto": "Recolección → Dirección → Análisis → Procesamiento → Diseminación → Producción",
+          "correcta": false
+        },
+        {
+          "texto": "Análisis → Recolección → Dirección → Producción → Procesamiento → Feedback",
+          "correcta": false
+        },
+        {
+          "texto": "Procesamiento → Recolección → Análisis → Dirección → Producción → Diseminación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El ciclo empieza por los requisitos (dirección), que condicionan el valor de todo el producto, y el feedback del consumidor vuelve al principio para afinarlos."
+    },
+    {
+      "id": "qboigug",
+      "enunciado": "¿Qué afirmación sobre el ciclo de inteligencia es correcta?",
+      "opciones": [
+        {
+          "texto": "Es estrictamente lineal: cada fase se hace una vez",
+          "correcta": false
+        },
+        {
+          "texto": "Es iterativo: el feedback del consumidor vuelve a los requisitos",
+          "correcta": true
+        },
+        {
+          "texto": "Empieza siempre por la recolección masiva de datos",
+          "correcta": false
+        },
+        {
+          "texto": "La diseminación es opcional si el análisis es bueno",
+          "correcta": false
+        }
+      ],
+      "explicacion": "No es lineal: se itera, y el feedback del consumidor afina los requisitos del siguiente ciclo."
+    },
+    {
+      "id": "q4wds0s",
+      "enunciado": "En el intelligence-driven risk, ¿qué tres factores se combinan? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Amenaza",
+          "correcta": true
+        },
+        {
+          "texto": "Vulnerabilidad",
+          "correcta": true
+        },
+        {
+          "texto": "Activo",
+          "correcta": true
+        },
+        {
+          "texto": "Presupuesto",
+          "correcta": false
+        },
+        {
+          "texto": "Cumplimiento normativo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Riesgo = amenaza × vulnerabilidad × activo. Si falta uno (una vulnerabilidad sin amenaza que la explote o sin activo que proteger) el riesgo real es bajo. La CTI aporta el factor amenaza."
+    },
+    {
+      "id": "qotakbg",
+      "enunciado": "En un diagrama bow-tie, ¿qué se coloca a la izquierda del evento temido?",
+      "opciones": [
+        {
+          "texto": "Las amenazas que pueden causarlo y las barreras preventivas",
+          "correcta": true
+        },
+        {
+          "texto": "Las consecuencias y las barreras de mitigación",
+          "correcta": false
+        },
+        {
+          "texto": "Los activos afectados ordenados por valor",
+          "correcta": false
+        },
+        {
+          "texto": "El plan de comunicación de crisis",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Izquierda: amenazas con barreras preventivas que las frenan antes del evento. Derecha: consecuencias con barreras de mitigación/respuesta."
+    },
+    {
+      "id": "qy7zcv1",
+      "enunciado": "¿Cuáles son las cinco fases de CTEM (Continuous Threat Exposure Management, Gartner)?",
+      "opciones": [
+        {
+          "texto": "Identify, Protect, Detect, Respond, Recover",
+          "correcta": false
+        },
+        {
+          "texto": "Scoping, Discovery, Prioritization, Validation, Mobilization",
+          "correcta": true
+        },
+        {
+          "texto": "Plan, Do, Check, Act, Improve",
+          "correcta": false
+        },
+        {
+          "texto": "Reconnaissance, Delivery, Exploitation, Installation, Actions",
+          "correcta": false
+        }
+      ],
+      "explicacion": "CTEM: scoping, discovery, prioritization, validation y mobilization. La CTI aporta el componente de amenaza a la priorización (threat-informed defense aplicada)."
+    },
+    {
+      "id": "qv99571",
+      "enunciado": "Ordena de MENOR a MAYOR esfuerzo de cambio para el adversario según la Pyramid of Pain",
+      "opciones": [
+        {
+          "texto": "TTPs → herramientas → dominios → IPs → hashes",
+          "correcta": false
+        },
+        {
+          "texto": "Hashes → IPs → dominios → artefactos → herramientas → TTPs",
+          "correcta": true
+        },
+        {
+          "texto": "IPs → hashes → TTPs → dominios → herramientas",
+          "correcta": false
+        },
+        {
+          "texto": "Dominios → hashes → IPs → TTPs → herramientas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Pyramid of Pain (David J. Bianco, 2013): en la base, hashes (trivial) e IPs (fácil); arriba, herramientas y sobre todo TTPs, que obligan al atacante a rehacer su operación."
+    },
+    {
+      "id": "q4pjihi",
+      "enunciado": "¿Por qué es peligroso un IOC sin fecha ni contexto?",
+      "opciones": [
+        {
+          "texto": "Porque no se puede cargar en el SIEM",
+          "correcta": false
+        },
+        {
+          "texto": "Porque los IOCs caducan: se puede acabar bloqueando algo que ya no es malicioso o confiar en algo obsoleto",
+          "correcta": true
+        },
+        {
+          "texto": "Porque incumple el RGPD",
+          "correcta": false
+        },
+        {
+          "texto": "Porque siempre es un falso positivo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Un IOC tiene ciclo de vida (se descubre, se comparte, se usa y caduca cuando el adversario lo cambia). Sin fecha ni contexto no se sabe si sigue siendo válido."
+    },
+    {
+      "id": "q3292v4",
+      "enunciado": "Una clave de registro, un mutex o un proceso que deja el malware son IOCs de tipo…",
+      "opciones": [
+        {
+          "texto": "De red",
+          "correcta": false
+        },
+        {
+          "texto": "De fichero",
+          "correcta": false
+        },
+        {
+          "texto": "De sistema (host)",
+          "correcta": true
+        },
+        {
+          "texto": "Estratégicos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Red: IP, dominio, URL de C2. Fichero: hash, nombre, ruta. Sistema: clave de registro, proceso, mutex."
+    },
+    {
+      "id": "qs5v9k9",
+      "enunciado": "Empareja cada métrica de priorización de vulnerabilidades con lo que mide",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "CVSS",
+          "Severidad técnica intrínseca del fallo"
+        ],
+        [
+          "EPSS",
+          "Probabilidad de explotación in the wild en los próximos 30 días"
+        ],
+        [
+          "KEV (CISA)",
+          "Evidencia fiable de explotación activa real"
+        ]
+      ],
+      "explicacion": "La priorización combina severidad (CVSS), probabilidad estadística (EPSS) y explotación confirmada (KEV)."
+    },
+    {
+      "id": "q0oegud",
+      "enunciado": "Ante una vulnerabilidad sin CVE ni parche disponible, ¿qué guía principalmente las mitigaciones?",
+      "opciones": [
+        {
+          "texto": "La puntuación CVSS",
+          "correcta": false
+        },
+        {
+          "texto": "El catálogo KEV",
+          "correcta": false
+        },
+        {
+          "texto": "La inteligencia sobre el actor que la explota (exploit intelligence)",
+          "correcta": true
+        },
+        {
+          "texto": "Nada: hay que esperar al parche",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sin CVE ni parche, las métricas habituales no existen; lo que orienta las mitigaciones es saber quién la explota y cómo."
+    },
+    {
+      "id": "q62mh8d",
+      "enunciado": "¿Qué son los PIR?",
+      "opciones": [
+        {
+          "texto": "Priority Intelligence Requirements: las necesidades prioritarias de inteligencia que guían la recolección",
+          "correcta": true
+        },
+        {
+          "texto": "Protocolos de Intercambio de Riesgos entre CERTs",
+          "correcta": false
+        },
+        {
+          "texto": "Paquetes de IOCs de prioridad alta",
+          "correcta": false
+        },
+        {
+          "texto": "Planes de Respuesta a Incidentes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La recolección se formaliza con PIR (requisitos prioritarios), RFI (peticiones de información) y EEI (elementos esenciales de información)."
+    }
+  ],
+  "redaccion": []
+}

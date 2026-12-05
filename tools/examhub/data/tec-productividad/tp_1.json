@@ -1,0 +1,363 @@
+{
+  "asignatura": "Tecnologías de la Productividad",
+  "asignatura_slug": "tec-productividad",
+  "tema": "1 · Productividad personal y comunicación",
+  "tema_id": "tp_1",
+  "orden": 10,
+  "test": [
+    {
+      "id": "q0zzi98",
+      "enunciado": "¿Cómo se define la productividad en términos generales?",
+      "opciones": [
+        {
+          "texto": "La relación entre lo producido y los recursos empleados para conseguirlo",
+          "correcta": true
+        },
+        {
+          "texto": "El número de horas trabajadas",
+          "correcta": false
+        },
+        {
+          "texto": "El dinero ganado en un mes",
+          "correcta": false
+        },
+        {
+          "texto": "La cantidad de reuniones realizadas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "P = total de productos o servicios / total de recursos utilizados."
+    },
+    {
+      "id": "qaac8h1",
+      "enunciado": "¿Qué es la productividad personal?",
+      "opciones": [
+        {
+          "texto": "La capacidad de organizar y administrar eficientemente el tiempo, la energía y los recursos para alcanzar las metas",
+          "correcta": true
+        },
+        {
+          "texto": "Trabajar más horas que los demás",
+          "correcta": false
+        },
+        {
+          "texto": "Hacer muchas tareas a la vez",
+          "correcta": false
+        },
+        {
+          "texto": "Usar muchas aplicaciones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Factores: tiempo, concentración, energía, motivación, equilibrio vida-trabajo y salud."
+    },
+    {
+      "id": "qvsijdj",
+      "enunciado": "¿Por qué el multitasking es un obstáculo para la productividad?",
+      "opciones": [
+        {
+          "texto": "Porque intentar hacer varias cosas a la vez reduce la eficiencia",
+          "correcta": true
+        },
+        {
+          "texto": "Porque es ilegal en muchas empresas",
+          "correcta": false
+        },
+        {
+          "texto": "Porque aumenta la concentración",
+          "correcta": false
+        },
+        {
+          "texto": "No es un obstáculo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Otros obstáculos: distracciones, procrastinación, desorganización, fatiga y frustración."
+    },
+    {
+      "id": "qw23sop",
+      "enunciado": "¿Qué es la procrastinación?",
+      "opciones": [
+        {
+          "texto": "Posponer tareas en favor de actividades menos importantes",
+          "correcta": true
+        },
+        {
+          "texto": "Dividir una tarea en partes pequeñas",
+          "correcta": false
+        },
+        {
+          "texto": "Trabajar en bloques de 25 minutos",
+          "correcta": false
+        },
+        {
+          "texto": "Priorizar lo urgente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Genera estrés. Se combate dividiendo tareas grandes en partes pequeñas."
+    },
+    {
+      "id": "qi4yt9k",
+      "enunciado": "Empareja cada técnica con su utilidad",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Matriz de Eisenhower",
+          "Priorizar según urgente e importante"
+        ],
+        [
+          "Método Pomodoro",
+          "Mantener la constancia con bloques de tiempo"
+        ],
+        [
+          "Objetivos SMART",
+          "Definir metas realistas y alcanzables"
+        ],
+        [
+          "Dividir y vencerás",
+          "Desglosar tareas grandes contra la procrastinación"
+        ]
+      ],
+      "explicacion": "También ayudan los descansos regulares y crear hábitos."
+    },
+    {
+      "id": "qaqsxdl",
+      "enunciado": "¿En qué se basa el enfoque de Stephen Covey para la efectividad personal?",
+      "opciones": [
+        {
+          "texto": "En la ética del carácter, con siete hábitos divididos en victoria privada y victoria pública",
+          "correcta": true
+        },
+        {
+          "texto": "En el método Pomodoro",
+          "correcta": false
+        },
+        {
+          "texto": "En el manifiesto ágil",
+          "correcta": false
+        },
+        {
+          "texto": "En la teoría X/Y",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es un enfoque integral de efectividad personal."
+    },
+    {
+      "id": "q2snjl9",
+      "enunciado": "En retórica, ¿qué representa el ethos?",
+      "opciones": [
+        {
+          "texto": "La credibilidad del orador",
+          "correcta": true
+        },
+        {
+          "texto": "La lógica de los argumentos",
+          "correcta": false
+        },
+        {
+          "texto": "La emoción de la audiencia",
+          "correcta": false
+        },
+        {
+          "texto": "El momento oportuno",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se construye apoyándose en expertos y datos difíciles de rebatir."
+    },
+    {
+      "id": "q1i3y5t",
+      "enunciado": "Empareja cada pilar de la retórica con su significado",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Ethos",
+          "Credibilidad"
+        ],
+        [
+          "Logos",
+          "Razón y argumentación lógica"
+        ],
+        [
+          "Pathos",
+          "Emoción y conexión con historias"
+        ],
+        [
+          "Kairos",
+          "Oportunidad: adaptarse al contexto"
+        ]
+      ],
+      "explicacion": "Logos sin pathos hace que el público desconecte; mucho ethos sin logos suena a vendehumos."
+    },
+    {
+      "id": "qzwh2wa",
+      "enunciado": "¿Cuál es la estructura tradicional de un discurso persuasivo?",
+      "opciones": [
+        {
+          "texto": "Problema → solución → propuesta de valor → llamada a la acción",
+          "correcta": true
+        },
+        {
+          "texto": "Saludo → chiste → despedida",
+          "correcta": false
+        },
+        {
+          "texto": "Datos → estadísticas → conclusión",
+          "correcta": false
+        },
+        {
+          "texto": "Conclusión → problema → solución",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El objetivo persuasivo es llevar al receptor a la acción."
+    },
+    {
+      "id": "q1yjvut",
+      "enunciado": "¿Qué caracteriza a un discurso académico?",
+      "opciones": [
+        {
+          "texto": "Transmitir conocimiento con rigor, datos y estadísticas",
+          "correcta": true
+        },
+        {
+          "texto": "Convencer al público para que compre algo",
+          "correcta": false
+        },
+        {
+          "texto": "Contar solo anécdotas personales",
+          "correcta": false
+        },
+        {
+          "texto": "Improvisar sin preparación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El persuasivo busca convencer y llevar a la acción."
+    },
+    {
+      "id": "qg2n3ur",
+      "enunciado": "¿Qué se recomienda al preparar una exposición? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Practicar grabándose o ante el espejo",
+          "correcta": true
+        },
+        {
+          "texto": "Usar una escaleta en lugar de memorizar",
+          "correcta": true
+        },
+        {
+          "texto": "Memorizar palabra por palabra",
+          "correcta": false
+        },
+        {
+          "texto": "No ensayar para sonar natural",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También trabajar la prosodia (variar el tono), la vocalización y el ritmo."
+    },
+    {
+      "id": "qkgteo6",
+      "enunciado": "Durante la exposición, ¿qué se recomienda en lugar de las muletillas?",
+      "opciones": [
+        {
+          "texto": "Hacer pausas",
+          "correcta": true
+        },
+        {
+          "texto": "Hablar más rápido",
+          "correcta": false
+        },
+        {
+          "texto": "Repetir \"eh\" para ganar tiempo",
+          "correcta": false
+        },
+        {
+          "texto": "Mirar al suelo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además: pies alineados con los hombros, sin balancearse, contacto visual y voz proyectada."
+    },
+    {
+      "id": "qow8uqr",
+      "enunciado": "¿Qué conviene hacer si te quedas en blanco?",
+      "opciones": [
+        {
+          "texto": "Recordar que solo tú conoces el discurso; se puede usar el humor y seguir",
+          "correcta": true
+        },
+        {
+          "texto": "Abandonar el escenario",
+          "correcta": false
+        },
+        {
+          "texto": "Pedir perdón repetidamente",
+          "correcta": false
+        },
+        {
+          "texto": "Leer las diapositivas enteras",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Equivocarse no importa: el público no sabe qué ibas a decir."
+    },
+    {
+      "id": "qfaz9rn",
+      "enunciado": "¿Qué se recomienda después de exponer?",
+      "opciones": [
+        {
+          "texto": "Quedarse en los aplausos y anotar en caliente las impresiones y el feedback",
+          "correcta": true
+        },
+        {
+          "texto": "Salir rápidamente del escenario",
+          "correcta": false
+        },
+        {
+          "texto": "No pensar más en ello",
+          "correcta": false
+        },
+        {
+          "texto": "Borrar la presentación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las notas en caliente sirven para mejorar la siguiente vez."
+    },
+    {
+      "id": "qkzmf1y",
+      "enunciado": "¿Qué factores influyen en la productividad personal? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Concentración",
+          "correcta": true
+        },
+        {
+          "texto": "Energía",
+          "correcta": true
+        },
+        {
+          "texto": "Estado y salud física",
+          "correcta": true
+        },
+        {
+          "texto": "El color de la oficina",
+          "correcta": false
+        },
+        {
+          "texto": "El número de aplicaciones instaladas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También tiempo, motivación, constancia y equilibrio vida-trabajo."
+    }
+  ],
+  "redaccion": []
+}

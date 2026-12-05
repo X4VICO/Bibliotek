@@ -1,0 +1,380 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "10 · Ficheros distribuidos, web y P2P",
+  "tema_id": "ecpsd_t10",
+  "orden": 100,
+  "test": [
+    {
+      "id": "qxs2vsx",
+      "enunciado": "¿Qué diferencia hay entre el modelo de acceso remoto y el de upload/download?",
+      "opciones": [
+        {
+          "texto": "En acceso remoto cada operación va al servidor (NFS); en upload/download se trabaja sobre una copia local y se suben los cambios (Coda)",
+          "correcta": true
+        },
+        {
+          "texto": "Son el mismo modelo",
+          "correcta": false
+        },
+        {
+          "texto": "El acceso remoto necesita mucho almacenamiento en el cliente",
+          "correcta": false
+        },
+        {
+          "texto": "Upload/download hace más fácil la consistencia",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Acceso remoto: open barato y operaciones caras. Upload/download: open caro y operaciones locales baratas."
+    },
+    {
+      "id": "qkvuxfp",
+      "enunciado": "¿Qué ventaja tiene un servidor de ficheros stateless?",
+      "opciones": [
+        {
+          "texto": "La recuperación tras un fallo es sencilla, porque cada petición lleva toda la información",
+          "correcta": true
+        },
+        {
+          "texto": "Permite más optimizaciones",
+          "correcta": false
+        },
+        {
+          "texto": "Gestiona los bloqueos de forma trivial",
+          "correcta": false
+        },
+        {
+          "texto": "Recuerda los open de cada cliente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las primeras versiones de NFS eran stateless; NFSv4 introduce estado (opens, locks, delegations)."
+    },
+    {
+      "id": "q3ql06u",
+      "enunciado": "¿Qué hace la capa VFS del sistema operativo?",
+      "opciones": [
+        {
+          "texto": "Ofrece una interfaz uniforme y redirige cada operación al sistema de ficheros local o al distribuido",
+          "correcta": true
+        },
+        {
+          "texto": "Cifra los ficheros remotos",
+          "correcta": false
+        },
+        {
+          "texto": "Replica los ficheros entre servidores",
+          "correcta": false
+        },
+        {
+          "texto": "Asigna file handles a los clientes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Así un programa usa open/read/write igual con ficheros locales o de NFS."
+    },
+    {
+      "id": "qwk0k3e",
+      "enunciado": "¿Qué significa la consistencia close-to-open de NFS?",
+      "opciones": [
+        {
+          "texto": "En close se vuelcan los cambios al servidor y en open se revalida con él",
+          "correcta": true
+        },
+        {
+          "texto": "Los ficheros se bloquean mientras están abiertos",
+          "correcta": false
+        },
+        {
+          "texto": "Los cambios se ven al instante en todos los clientes",
+          "correcta": false
+        },
+        {
+          "texto": "Solo se puede abrir un fichero si está cerrado en todos los clientes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es una semántica de sesión: los cambios se ven al cerrar."
+    },
+    {
+      "id": "qm0n8cj",
+      "enunciado": "¿Por qué un mismo fichero puede tener rutas distintas en clientes NFS distintos?",
+      "opciones": [
+        {
+          "texto": "Porque NFS no tiene espacio de nombres global: la ruta depende del punto de montaje de cada cliente",
+          "correcta": true
+        },
+        {
+          "texto": "Porque NFS cambia las rutas en cada reinicio",
+          "correcta": false
+        },
+        {
+          "texto": "Porque los file handles son aleatorios",
+          "correcta": false
+        },
+        {
+          "texto": "No puede ocurrir",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Coda, en cambio, tiene un espacio de nombres global: todos ven la misma ruta."
+    },
+    {
+      "id": "qbimgj7",
+      "enunciado": "¿Qué permite Coda que NFS no está pensado para hacer?",
+      "opciones": [
+        {
+          "texto": "Operación desconectada y reintegración posterior",
+          "correcta": true
+        },
+        {
+          "texto": "Acceso mediante RPC",
+          "correcta": false
+        },
+        {
+          "texto": "Caché en el cliente",
+          "correcta": false
+        },
+        {
+          "texto": "Ficheros como secuencias de bytes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Coda prioriza disponibilidad y resuelve los conflictos al reintegrar. VSG = grupo de servidores del volumen; AVSG = los accesibles en ese momento."
+    },
+    {
+      "id": "qlmnl8g",
+      "enunciado": "En un clúster web, ¿qué ventaja tiene el request routing one-way frente al two-way?",
+      "opciones": [
+        {
+          "texto": "La respuesta va directa del servidor al cliente, así que el switch soporta menos carga y escala mejor",
+          "correcta": true
+        },
+        {
+          "texto": "Es más seguro porque todo pasa por el switch",
+          "correcta": false
+        },
+        {
+          "texto": "Permite inspeccionar las cookies",
+          "correcta": false
+        },
+        {
+          "texto": "No tiene ninguna ventaja",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En two-way petición y respuesta pasan por el switch, que es punto único y cuello de botella."
+    },
+    {
+      "id": "q8n9myg",
+      "enunciado": "¿Qué diferencia hay entre dispatching content-blind (capa 4) y content-aware (capa 7)?",
+      "opciones": [
+        {
+          "texto": "Content-blind solo mira IP, puerto o conexión (rápido); content-aware analiza HTTP: URL, cabeceras, cookies (más preciso y costoso)",
+          "correcta": true
+        },
+        {
+          "texto": "Content-blind analiza el HTML",
+          "correcta": false
+        },
+        {
+          "texto": "Content-aware es más rápido",
+          "correcta": false
+        },
+        {
+          "texto": "Son iguales",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es un compromiso entre rendimiento e inteligencia."
+    },
+    {
+      "id": "qsv1kf1",
+      "enunciado": "Empareja cada estándar de servicios web con su papel",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "SOAP",
+          "Protocolo de comunicación"
+        ],
+        [
+          "XML",
+          "Representación de datos"
+        ],
+        [
+          "WSDL",
+          "Descripción del servicio"
+        ],
+        [
+          "UDDI",
+          "Directorio para descubrir servicios"
+        ]
+      ],
+      "explicacion": "UDDI guarda qué servicios existen, cómo acceder y su interfaz WSDL."
+    },
+    {
+      "id": "qe06zh2",
+      "enunciado": "¿Qué diferencia hay entre URL y URN?",
+      "opciones": [
+        {
+          "texto": "La URL indica dónde está el recurso y cómo acceder; la URN es un nombre lógico persistente independiente de la ubicación",
+          "correcta": true
+        },
+        {
+          "texto": "La URN indica el protocolo de acceso",
+          "correcta": false
+        },
+        {
+          "texto": "Son sinónimos",
+          "correcta": false
+        },
+        {
+          "texto": "La URL es persistente y la URN no",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ambas son tipos de URI."
+    },
+    {
+      "id": "qy2n5mk",
+      "enunciado": "¿Qué técnica de redirección de una CDN es transparente para el cliente pero depende del TTL?",
+      "opciones": [
+        {
+          "texto": "Redirección DNS",
+          "correcta": true
+        },
+        {
+          "texto": "Redirección HTTP 3xx",
+          "correcta": false
+        },
+        {
+          "texto": "URL rewriting",
+          "correcta": false
+        },
+        {
+          "texto": "Two-way routing",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El dominio se resuelve a un nodo cercano. Las CDN reducen latencia, mejoran disponibilidad y absorben picos y ataques."
+    },
+    {
+      "id": "q2kl3e8",
+      "enunciado": "¿Qué limitación tiene Napster?",
+      "opciones": [
+        {
+          "texto": "Su índice central es punto único de fallo y cuello de botella",
+          "correcta": true
+        },
+        {
+          "texto": "Las búsquedas son lentas por flooding",
+          "correcta": false
+        },
+        {
+          "texto": "No permite transferencias directas entre peers",
+          "correcta": false
+        },
+        {
+          "texto": "Usa una DHT difícil de mantener",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La búsqueda es rápida en el servidor central y la transferencia es directa entre peers."
+    },
+    {
+      "id": "qmlawgw",
+      "enunciado": "¿Cómo busca Gnutella y qué técnicas reducen su sobrecarga? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Expanding ring: empezar con TTL pequeño e ir aumentándolo",
+          "correcta": true
+        },
+        {
+          "texto": "Random walk: reenviar solo a uno o pocos vecinos aleatorios",
+          "correcta": true
+        },
+        {
+          "texto": "Consultar un índice central",
+          "correcta": false
+        },
+        {
+          "texto": "Usar la distancia XOR",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Gnutella busca por flooding con TTL, sin punto único de fallo pero con muchos mensajes."
+    },
+    {
+      "id": "qhgnhen",
+      "enunciado": "En Chord, ¿a qué nodo se asigna cada clave?",
+      "opciones": [
+        {
+          "texto": "A su sucesor en el anillo de identificadores",
+          "correcta": true
+        },
+        {
+          "texto": "Al nodo con menor carga",
+          "correcta": false
+        },
+        {
+          "texto": "Al nodo más cercano por distancia XOR",
+          "correcta": false
+        },
+        {
+          "texto": "Al super-peer de la zona",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Cada nodo tiene una finger table con atajos a nodos lejanos para acelerar las búsquedas."
+    },
+    {
+      "id": "q0qx9q1",
+      "enunciado": "¿Qué métrica de distancia usa Kademlia?",
+      "opciones": [
+        {
+          "texto": "XOR",
+          "correcta": true
+        },
+        {
+          "texto": "Euclídea",
+          "correcta": false
+        },
+        {
+          "texto": "Número de saltos",
+          "correcta": false
+        },
+        {
+          "texto": "Latencia de red",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Cada nodo mantiene k-buckets con contactos por rangos de distancia."
+    },
+    {
+      "id": "qmbmi6s",
+      "enunciado": "¿Por qué cada bloque de una blockchain incluye el hash del bloque anterior?",
+      "opciones": [
+        {
+          "texto": "Para garantizar la integridad y detectar cualquier modificación de la cadena",
+          "correcta": true
+        },
+        {
+          "texto": "Para acelerar las búsquedas",
+          "correcta": false
+        },
+        {
+          "texto": "Para repartir la carga entre nodos",
+          "correcta": false
+        },
+        {
+          "texto": "Para cifrar las transacciones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Blockchain es P2P orientado a consenso: todos mantienen la misma cadena y acuerdan su estado."
+    }
+  ],
+  "redaccion": []
+}

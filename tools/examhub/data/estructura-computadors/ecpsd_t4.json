@@ -1,0 +1,357 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "4 · CUDA y Go",
+  "tema_id": "ecpsd_t4",
+  "orden": 40,
+  "test": [
+    {
+      "id": "qwtltne",
+      "enunciado": "¿Qué indica el calificador __global__ en CUDA?",
+      "opciones": [
+        {
+          "texto": "Que la función es un kernel: se ejecuta en la GPU y se llama desde la CPU",
+          "correcta": true
+        },
+        {
+          "texto": "Que la variable es global a todos los hilos",
+          "correcta": false
+        },
+        {
+          "texto": "Que la función se ejecuta solo en la CPU",
+          "correcta": false
+        },
+        {
+          "texto": "Que la memoria es compartida entre bloques",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Un kernel lo ejecutan miles de hilos de la GPU a la vez."
+    },
+    {
+      "id": "qsmxts1",
+      "enunciado": "¿Cuántos hilos lanza hello<<<2,4>>>()?",
+      "opciones": [
+        {
+          "texto": "2",
+          "correcta": false
+        },
+        {
+          "texto": "4",
+          "correcta": false
+        },
+        {
+          "texto": "6",
+          "correcta": false
+        },
+        {
+          "texto": "8",
+          "correcta": true
+        }
+      ],
+      "explicacion": "<<<B, T>>> son B bloques con T hilos por bloque: 2 × 4 = 8."
+    },
+    {
+      "id": "qywoxat",
+      "enunciado": "¿Para qué sirve cudaDeviceSynchronize() tras lanzar el kernel?",
+      "opciones": [
+        {
+          "texto": "Para que la CPU espere a que la GPU termine (si no, el programa podría acabar antes de que salgan los printf)",
+          "correcta": true
+        },
+        {
+          "texto": "Para copiar los datos de la GPU a la CPU",
+          "correcta": false
+        },
+        {
+          "texto": "Para sincronizar los hilos de un mismo bloque",
+          "correcta": false
+        },
+        {
+          "texto": "Para reservar memoria en la GPU",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El lanzamiento del kernel es asíncrono respecto al host."
+    },
+    {
+      "id": "qd2rvs5",
+      "enunciado": "Grid 1D con blockDim.x = 4. ¿Qué índice global tiene el hilo con blockIdx.x = 2 y threadIdx.x = 3?",
+      "opciones": [
+        {
+          "texto": "5",
+          "correcta": false
+        },
+        {
+          "texto": "9",
+          "correcta": false
+        },
+        {
+          "texto": "11",
+          "correcta": true
+        },
+        {
+          "texto": "24",
+          "correcta": false
+        }
+      ],
+      "explicacion": "i = blockIdx.x × blockDim.x + threadIdx.x = 2 × 4 + 3 = 11."
+    },
+    {
+      "id": "qy3cgxm",
+      "enunciado": "¿Para qué sirve if (i < N) dentro del kernel?",
+      "opciones": [
+        {
+          "texto": "Para que los hilos sobrantes no accedan fuera de los vectores cuando hay más hilos que elementos",
+          "correcta": true
+        },
+        {
+          "texto": "Para repartir el trabajo entre bloques",
+          "correcta": false
+        },
+        {
+          "texto": "Para evitar condiciones de carrera",
+          "correcta": false
+        },
+        {
+          "texto": "Para sincronizar los hilos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El total de hilos (gridDim × blockDim) suele redondearse hacia arriba."
+    },
+    {
+      "id": "qbfbm25",
+      "enunciado": "¿Qué es un grid-stride loop?",
+      "opciones": [
+        {
+          "texto": "Un bucle en el que cada hilo procesa i, i + blockDim.x·gridDim.x, … para cubrir N mayor que el número de hilos",
+          "correcta": true
+        },
+        {
+          "texto": "Un bucle que recorre los bloques en orden",
+          "correcta": false
+        },
+        {
+          "texto": "Un bucle que copia memoria del host al device",
+          "correcta": false
+        },
+        {
+          "texto": "Una optimización que elimina el if (i < N)",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además, hilos consecutivos acceden a posiciones consecutivas: acceso coalescente."
+    },
+    {
+      "id": "qerkywq",
+      "enunciado": "¿Cuál es el orden típico de un programa CUDA?",
+      "opciones": [
+        {
+          "texto": "cudaMalloc → cudaMemcpy HostToDevice → lanzar kernel → cudaMemcpy DeviceToHost → cudaFree",
+          "correcta": true
+        },
+        {
+          "texto": "Lanzar kernel → cudaMalloc → cudaFree → cudaMemcpy",
+          "correcta": false
+        },
+        {
+          "texto": "cudaMemcpy DeviceToHost → cudaMalloc → kernel → cudaFree",
+          "correcta": false
+        },
+        {
+          "texto": "cudaFree → cudaMalloc → kernel → cudaMemcpy",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Prefijo h = memoria del host (CPU); d = memoria del device (GPU). cudaMallocManaged evita las copias explícitas."
+    },
+    {
+      "id": "q1c8u9i",
+      "enunciado": "Matriz 4×4 con bloques 2×2. Hilo blockIdx = (1,1), threadIdx = (1,0). ¿Cuál es su índice lineal?",
+      "opciones": [
+        {
+          "texto": "6",
+          "correcta": false
+        },
+        {
+          "texto": "9",
+          "correcta": false
+        },
+        {
+          "texto": "11",
+          "correcta": true
+        },
+        {
+          "texto": "14",
+          "correcta": false
+        }
+      ],
+      "explicacion": "row = blockIdx.y·blockDim.y + threadIdx.y = 1·2 + 0 = 2; col = blockIdx.x·blockDim.x + threadIdx.x = 1·2 + 1 = 3; idx = row·4 + col = 11."
+    },
+    {
+      "id": "qcgj4cj",
+      "enunciado": "¿Qué calcula (N + T − 1) / T al decidir el número de bloques?",
+      "opciones": [
+        {
+          "texto": "La división entera redondeando hacia arriba, para cubrir todos los elementos",
+          "correcta": true
+        },
+        {
+          "texto": "La media de hilos por bloque",
+          "correcta": false
+        },
+        {
+          "texto": "El número de hilos sobrantes",
+          "correcta": false
+        },
+        {
+          "texto": "El tamaño de la memoria compartida",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si N = 1000 y T = 256 salen 4 bloques (1024 hilos), y el if (i < N) descarta los 24 sobrantes."
+    },
+    {
+      "id": "q6h9k98",
+      "enunciado": "En Go, ¿qué imprime una función con defer A, defer B y después print C?",
+      "opciones": [
+        {
+          "texto": "C, B, A",
+          "correcta": true
+        },
+        {
+          "texto": "A, B, C",
+          "correcta": false
+        },
+        {
+          "texto": "C, A, B",
+          "correcta": false
+        },
+        {
+          "texto": "B, A, C",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los defer se ejecutan al salir de la función en orden LIFO (pila)."
+    },
+    {
+      "id": "qyui80a",
+      "enunciado": "En Go, ¿cómo se comprueba si una clave existe en un map?",
+      "opciones": [
+        {
+          "texto": "v, ok := m[k]; ok es false si no existe",
+          "correcta": true
+        },
+        {
+          "texto": "m.contains(k)",
+          "correcta": false
+        },
+        {
+          "texto": "if m[k] != nil",
+          "correcta": false
+        },
+        {
+          "texto": "Con try/catch",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si la clave no existe, v vale el cero del tipo."
+    },
+    {
+      "id": "qgwww2z",
+      "enunciado": "¿Cómo indica un tipo de Go que implementa una interfaz?",
+      "opciones": [
+        {
+          "texto": "No lo declara: basta con que tenga sus métodos (satisfacción implícita)",
+          "correcta": true
+        },
+        {
+          "texto": "Con la palabra implements",
+          "correcta": false
+        },
+        {
+          "texto": "Heredando de la interfaz",
+          "correcta": false
+        },
+        {
+          "texto": "Con una anotación @Interface",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, si Node tiene String() string, cumple Stringer y fmt.Println lo usa."
+    },
+    {
+      "id": "qtg4bj1",
+      "enunciado": "¿Por qué select con time.After es útil para implementar Raft?",
+      "opciones": [
+        {
+          "texto": "Permite esperar un mensaje (como el heartbeat del líder) y, si no llega a tiempo, disparar un timeout de elección",
+          "correcta": true
+        },
+        {
+          "texto": "Porque cifra los mensajes",
+          "correcta": false
+        },
+        {
+          "texto": "Porque ordena los mensajes por término",
+          "correcta": false
+        },
+        {
+          "texto": "Porque crea goroutines automáticamente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "select multiplexa varios canales a la vez, incluidos los temporizadores."
+    },
+    {
+      "id": "qqom06f",
+      "enunciado": "¿Cómo se evita una data race al incrementar un contador desde 100 goroutines?",
+      "opciones": [
+        {
+          "texto": "Protegiendo el incremento con un sync.Mutex (Lock/Unlock)",
+          "correcta": true
+        },
+        {
+          "texto": "Usando más goroutines",
+          "correcta": false
+        },
+        {
+          "texto": "Con defer",
+          "correcta": false
+        },
+        {
+          "texto": "Declarando el contador con :=",
+          "correcta": false
+        }
+      ],
+      "explicacion": "100 goroutines × 100 incrementos deben dar exactamente 10000."
+    },
+    {
+      "id": "qwtf7dj",
+      "enunciado": "Empareja cada herramienta de concurrencia de Go con su uso",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Goroutine",
+          "Hilo ligero gestionado por el runtime"
+        ],
+        [
+          "Canal",
+          "Tubería tipada para comunicar goroutines"
+        ],
+        [
+          "sync.WaitGroup",
+          "Esperar a que terminen varias goroutines"
+        ],
+        [
+          "context",
+          "Cancelación y plazos"
+        ]
+      ],
+      "explicacion": "Los errores en Go son valores (no hay excepciones para el flujo normal)."
+    }
+  ],
+  "redaccion": []
+}

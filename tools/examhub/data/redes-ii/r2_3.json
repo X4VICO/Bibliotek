@@ -1,0 +1,357 @@
+{
+  "asignatura": "Redes II",
+  "asignatura_slug": "redes-ii",
+  "tema": "3 · Ingeniería de tráfico, MPLS y QoS",
+  "tema_id": "r2_3",
+  "orden": 30,
+  "test": [
+    {
+      "id": "q0qnvtd",
+      "enunciado": "¿Qué servicio ofrece la capa de red de Internet?",
+      "opciones": [
+        {
+          "texto": "Mejor esfuerzo (best effort): no garantiza entrega, orden ni retardo",
+          "correcta": true
+        },
+        {
+          "texto": "Entrega garantizada con retardo limitado",
+          "correcta": false
+        },
+        {
+          "texto": "Ancho de banda mínimo garantizado",
+          "correcta": false
+        },
+        {
+          "texto": "Entrega en orden garantizada",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Pese a sus limitaciones, combinado con buen ancho de banda ha funcionado muy bien."
+    },
+    {
+      "id": "qwtbvcw",
+      "enunciado": "Empareja cada plano de un router con su función",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Plano de datos",
+          "Reenvía los paquetes de una interfaz a otra (hardware)"
+        ],
+        [
+          "Plano de control",
+          "Decide las rutas: el cerebro del dispositivo (CPU)"
+        ],
+        [
+          "Plano de gestión",
+          "Acceso, configuración y monitorización (SSH, SNMP)"
+        ]
+      ],
+      "explicacion": "SDN separa explícitamente el plano de control del de datos."
+    },
+    {
+      "id": "qbwh2dx",
+      "enunciado": "¿Qué diferencia hay entre routing y forwarding?",
+      "opciones": [
+        {
+          "texto": "Routing calcula las rutas (plano de control, software); forwarding mueve cada paquete a la interfaz de salida (plano de datos, hardware)",
+          "correcta": true
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "Forwarding calcula rutas y routing las ejecuta",
+          "correcta": false
+        },
+        {
+          "texto": "Routing solo existe en switches",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El forwarding ocurre en escalas de tiempo muy cortas."
+    },
+    {
+      "id": "qayrn37",
+      "enunciado": "¿Qué se hace en el header processing de cada paquete en un router?",
+      "opciones": [
+        {
+          "texto": "Decrementar el TTL y recalcular el checksum",
+          "correcta": true
+        },
+        {
+          "texto": "Cifrar el payload",
+          "correcta": false
+        },
+        {
+          "texto": "Cambiar la IP de destino",
+          "correcta": false
+        },
+        {
+          "texto": "Añadir una etiqueta VLAN",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Pasos: recibir, lookup, header processing, switching, buffering y transmitir."
+    },
+    {
+      "id": "qyxr0gm",
+      "enunciado": "Si varias rutas coinciden con el destino, ¿cuál usa el router?",
+      "opciones": [
+        {
+          "texto": "La de coincidencia más larga (longest prefix match)",
+          "correcta": true
+        },
+        {
+          "texto": "La primera de la tabla",
+          "correcta": false
+        },
+        {
+          "texto": "La de prefijo más corto",
+          "correcta": false
+        },
+        {
+          "texto": "Una al azar",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es la ruta más específica."
+    },
+    {
+      "id": "qcfab6o",
+      "enunciado": "¿En qué capa se suele situar MPLS?",
+      "opciones": [
+        {
+          "texto": "Capa 2.5, entre enlace de datos y red",
+          "correcta": true
+        },
+        {
+          "texto": "Capa 7",
+          "correcta": false
+        },
+        {
+          "texto": "Capa 1",
+          "correcta": false
+        },
+        {
+          "texto": "Capa 4",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Combina la velocidad del reenvío por etiquetas con la flexibilidad del enrutamiento IP."
+    },
+    {
+      "id": "q75vf1q",
+      "enunciado": "Empareja cada operación MPLS con lo que hace",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Push",
+          "El router de entrada añade la etiqueta"
+        ],
+        [
+          "Swap",
+          "Un router intermedio sustituye la etiqueta"
+        ],
+        [
+          "Pop",
+          "Se elimina la etiqueta"
+        ],
+        [
+          "PHP",
+          "El penúltimo router retira la etiqueta"
+        ]
+      ],
+      "explicacion": "Con Explicit NULL (etiqueta 0 en IPv4, 2 en IPv6) se mantiene la etiqueta hasta el final para preservar QoS."
+    },
+    {
+      "id": "qbliiy9",
+      "enunciado": "¿Qué protocolo distribuye las etiquetas MPLS apoyándose en el IGP?",
+      "opciones": [
+        {
+          "texto": "LDP (Label Distribution Protocol)",
+          "correcta": true
+        },
+        {
+          "texto": "CEF",
+          "correcta": false
+        },
+        {
+          "texto": "SNMP",
+          "correcta": false
+        },
+        {
+          "texto": "BGP",
+          "correcta": false
+        }
+      ],
+      "explicacion": "CEF es requisito previo: crea la FIB y las tablas de adyacencia."
+    },
+    {
+      "id": "qrgo8wd",
+      "enunciado": "¿Qué es la LFIB en MPLS?",
+      "opciones": [
+        {
+          "texto": "La tabla final de reenvío por etiquetas, creada combinando la FIB y la LIB",
+          "correcta": true
+        },
+        {
+          "texto": "La tabla con todas las asociaciones etiqueta-red locales y remotas",
+          "correcta": false
+        },
+        {
+          "texto": "Un protocolo de distribución de etiquetas",
+          "correcta": false
+        },
+        {
+          "texto": "La tabla de vecinos OSPF",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La LIB guarda todas las asociaciones etiqueta-red."
+    },
+    {
+      "id": "qfu6qj4",
+      "enunciado": "¿Qué hacen los routers intermedios (LSR) en un túnel MPLS?",
+      "opciones": [
+        {
+          "texto": "Conmutan los paquetes basándose solo en la etiqueta, sin analizar la cabecera IP",
+          "correcta": true
+        },
+        {
+          "texto": "Desencapsulan y analizan toda la cabecera IP",
+          "correcta": false
+        },
+        {
+          "texto": "Asignan la FEC",
+          "correcta": false
+        },
+        {
+          "texto": "Eliminan siempre la etiqueta",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El router de entrada (LER) asigna la etiqueta según la FEC."
+    },
+    {
+      "id": "q1o7w0r",
+      "enunciado": "¿Qué tipo de túnel MPLS usa RSVP para reservar recursos a lo largo del trayecto?",
+      "opciones": [
+        {
+          "texto": "RSVP-TE",
+          "correcta": true
+        },
+        {
+          "texto": "LSP simple",
+          "correcta": false
+        },
+        {
+          "texto": "GRE",
+          "correcta": false
+        },
+        {
+          "texto": "IPsec",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los túneles TE optimizan el uso de recursos y evitan congestión."
+    },
+    {
+      "id": "qxqlnzo",
+      "enunciado": "Empareja cada tipo de cola QoS con su funcionamiento",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "FIFO",
+          "Orden de llegada, sin prioridad"
+        ],
+        [
+          "PQ",
+          "El tráfico crítico se atiende primero"
+        ],
+        [
+          "WFQ",
+          "Asigna pesos a los flujos para equilibrarlos"
+        ],
+        [
+          "LLQ / CBWFQ",
+          "Colas garantizadas con prioridad estricta para voz o vídeo"
+        ]
+      ],
+      "explicacion": "Antes se clasifica el tráfico y se marca con DSCP o CoS."
+    },
+    {
+      "id": "qdniye3",
+      "enunciado": "¿Qué campo de la cabecera MPLS puede transportar información de QoS?",
+      "opciones": [
+        {
+          "texto": "EXP (Experimental)",
+          "correcta": true
+        },
+        {
+          "texto": "TTL",
+          "correcta": false
+        },
+        {
+          "texto": "FEC",
+          "correcta": false
+        },
+        {
+          "texto": "DSCP",
+          "correcta": false
+        }
+      ],
+      "explicacion": "DSCP es el marcado en la cabecera IP."
+    },
+    {
+      "id": "qwhnojr",
+      "enunciado": "¿Qué ventajas aporta la ingeniería de tráfico? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Repartir flujos por caminos alternativos para evitar saturación",
+          "correcta": true
+        },
+        {
+          "texto": "Rendimiento predecible que facilita los SLA",
+          "correcta": true
+        },
+        {
+          "texto": "Elimina la necesidad de routers",
+          "correcta": false
+        },
+        {
+          "texto": "Aumenta la capacidad física de los enlaces",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Mejora la calidad sin ampliar capacidad física y mantiene latencia, jitter y pérdida estables."
+    },
+    {
+      "id": "qypf7hs",
+      "enunciado": "¿Qué tecnologías usaban los ISP antes de MPLS por su conmutación de etiquetas en hardware?",
+      "opciones": [
+        {
+          "texto": "Frame Relay y ATM",
+          "correcta": true
+        },
+        {
+          "texto": "Wi-Fi y Bluetooth",
+          "correcta": false
+        },
+        {
+          "texto": "RIP y OSPF",
+          "correcta": false
+        },
+        {
+          "texto": "HTTP y FTP",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Usaban identificadores como VPI/VCI."
+    }
+  ],
+  "redaccion": []
+}

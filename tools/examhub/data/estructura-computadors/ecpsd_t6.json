@@ -1,0 +1,430 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "6 · Comunicación entre procesos (IPC)",
+  "tema_id": "ecpsd_t6",
+  "orden": 60,
+  "test": [
+    {
+      "id": "qczxiom",
+      "enunciado": "¿Qué es el desacoplamiento temporal en la comunicación?",
+      "opciones": [
+        {
+          "texto": "Que emisor y receptor no tienen que existir a la vez (como en el correo electrónico)",
+          "correcta": true
+        },
+        {
+          "texto": "Que el emisor no sabe a quién envía",
+          "correcta": false
+        },
+        {
+          "texto": "Que los mensajes llegan en orden",
+          "correcta": false
+        },
+        {
+          "texto": "Que el emisor se bloquea esperando la respuesta",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El desacoplamiento espacial es que el emisor no necesita conocer al receptor (publish-subscribe)."
+    },
+    {
+      "id": "q2eqq0m",
+      "enunciado": "Una comunicación en la que el mensaje se guarda en un servidor hasta poder entregarlo, aunque el receptor no esté activo, es…",
+      "opciones": [
+        {
+          "texto": "Persistente",
+          "correcta": true
+        },
+        {
+          "texto": "Transitoria",
+          "correcta": false
+        },
+        {
+          "texto": "Síncrona",
+          "correcta": false
+        },
+        {
+          "texto": "Continua",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Transitoria: el mensaje se descarta si no se puede entregar (sockets, RMI)."
+    },
+    {
+      "id": "qbdj4ud",
+      "enunciado": "¿Cuándo se desbloquea el cliente en la comunicación síncrona basada en respuesta (response-based)?",
+      "opciones": [
+        {
+          "texto": "Cuando el servidor envía la respuesta",
+          "correcta": true
+        },
+        {
+          "texto": "Cuando el middleware confirma que enviará la petición",
+          "correcta": false
+        },
+        {
+          "texto": "Cuando la petición llega al servidor",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca se bloquea",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es la habitual en RPC/RMI. Las otras variantes son basada en envío y basada en entrega."
+    },
+    {
+      "id": "quoj7uu",
+      "enunciado": "Empareja cada paradigma con un ejemplo",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Invocación remota",
+          "RPC, RMI"
+        ],
+        [
+          "Colas de mensajes",
+          "RabbitMQ, ActiveMQ"
+        ],
+        [
+          "Publicación-suscripción",
+          "Kafka"
+        ],
+        [
+          "Orientada a flujo",
+          "Streaming de audio y vídeo"
+        ]
+      ],
+      "explicacion": "Las colas son persistentes y asíncronas punto a punto; pub-sub es uno-a-muchos desacoplado en el espacio."
+    },
+    {
+      "id": "qwptfee",
+      "enunciado": "¿Qué hacen los stubs en RPC?",
+      "opciones": [
+        {
+          "texto": "Sustituyen localmente a la función remota y hacen el marshalling/unmarshalling de los parámetros",
+          "correcta": true
+        },
+        {
+          "texto": "Cifran la comunicación",
+          "correcta": false
+        },
+        {
+          "texto": "Localizan el servidor en el directorio",
+          "correcta": false
+        },
+        {
+          "texto": "Guardan los resultados para evitar duplicados",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El stub cliente empaqueta y envía; el stub servidor desempaqueta, llama a la función real y devuelve el resultado."
+    },
+    {
+      "id": "qtn0rs7",
+      "enunciado": "¿Qué es el binding dinámico en RPC?",
+      "opciones": [
+        {
+          "texto": "El cliente consulta un servicio de directorio (binder) para localizar el servidor y su endpoint",
+          "correcta": true
+        },
+        {
+          "texto": "La dirección del servidor se escribe a mano en el cliente",
+          "correcta": false
+        },
+        {
+          "texto": "El servidor busca a los clientes",
+          "correcta": false
+        },
+        {
+          "texto": "Cambiar de servidor en cada llamada",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El servidor registra su endpoint y el servicio en el directorio; el cliente busca y luego contacta."
+    },
+    {
+      "id": "qd1jevl",
+      "enunciado": "Al pasar parámetros por valor entre una máquina Intel y una SPARC, ¿qué problema aparece y cómo se resuelve?",
+      "opciones": [
+        {
+          "texto": "Distinto orden de bytes (little vs big endian); con una representación común como XDR",
+          "correcta": true
+        },
+        {
+          "texto": "Distinta velocidad de CPU; con timeouts",
+          "correcta": false
+        },
+        {
+          "texto": "Distinto sistema de ficheros; con NFS",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguno: el paso por valor siempre funciona",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También puede cambiar la codificación de caracteres (EBCDIC vs ASCII)."
+    },
+    {
+      "id": "qq0ur5l",
+      "enunciado": "¿Para qué sirve un IDL (Interface Definition Language)?",
+      "opciones": [
+        {
+          "texto": "Para definir los procedimientos y tipos de forma independiente del lenguaje y generar los stubs automáticamente",
+          "correcta": true
+        },
+        {
+          "texto": "Para cifrar los parámetros",
+          "correcta": false
+        },
+        {
+          "texto": "Para depurar las llamadas remotas",
+          "correcta": false
+        },
+        {
+          "texto": "Para medir la latencia",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplos: XDR en Sun RPC (con rpcgen) o WSDL en servicios web."
+    },
+    {
+      "id": "qc4ar9b",
+      "enunciado": "Empareja cada semántica de fiabilidad de RPC con su garantía",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Maybe",
+          "Una vez o ninguna, sin reintentos"
+        ],
+        [
+          "At-least-once",
+          "Al menos una vez, quizá varias"
+        ],
+        [
+          "At-most-once",
+          "Como máximo una vez"
+        ],
+        [
+          "Exactly-once",
+          "Exactamente una vez"
+        ]
+      ],
+      "explicacion": "Exactly-once es la más deseable y la más difícil de lograr."
+    },
+    {
+      "id": "qtapbsy",
+      "enunciado": "¿Qué semántica usarías para una transferencia bancaria?",
+      "opciones": [
+        {
+          "texto": "At-most-once, con reenvío, filtrado de duplicados y retransmisión de resultados guardados",
+          "correcta": true
+        },
+        {
+          "texto": "At-least-once, solo con reenvío de peticiones",
+          "correcta": false
+        },
+        {
+          "texto": "Maybe",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguna: las transferencias no usan RPC",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Una transferencia no es idempotente: ejecutarla dos veces cambia el resultado."
+    },
+    {
+      "id": "qyy540r",
+      "enunciado": "¿Por qué at-least-once solo es segura para operaciones idempotentes?",
+      "opciones": [
+        {
+          "texto": "Porque los reenvíos pueden ejecutar la operación varias veces y, si no es idempotente, el resultado cambia",
+          "correcta": true
+        },
+        {
+          "texto": "Porque no usa timeouts",
+          "correcta": false
+        },
+        {
+          "texto": "Porque solo funciona con lecturas cifradas",
+          "correcta": false
+        },
+        {
+          "texto": "Porque el servidor guarda estado",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Idempotente: repetirla da el mismo resultado (lecturas, asignar un valor total)."
+    },
+    {
+      "id": "qult486",
+      "enunciado": "¿Qué es una llamada huérfana?",
+      "opciones": [
+        {
+          "texto": "Una RPC que sigue ejecutándose en el servidor después de que el cliente haya caído",
+          "correcta": true
+        },
+        {
+          "texto": "Una petición que nunca llega al servidor",
+          "correcta": false
+        },
+        {
+          "texto": "Un stub sin servidor",
+          "correcta": false
+        },
+        {
+          "texto": "Una respuesta duplicada",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Consume recursos, puede mantener bloqueos y, si el cliente reinicia, podría recibir respuestas antiguas."
+    },
+    {
+      "id": "qit5pgj",
+      "enunciado": "Empareja cada método contra llamadas huérfanas con su funcionamiento",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Extermination",
+          "Al reiniciar, el cliente pide cancelar sus RPC antiguas"
+        ],
+        [
+          "Reincarnation",
+          "Épocas numeradas: se eliminan las RPC de épocas anteriores"
+        ],
+        [
+          "Gentle reincarnation",
+          "Solo se elimina una RPC si no se encuentra a su dueño"
+        ],
+        [
+          "Expiration",
+          "Cada RPC tiene un tiempo de vida que el cliente debe renovar"
+        ]
+      ],
+      "explicacion": "Ninguno es perfecto; se suelen combinar."
+    },
+    {
+      "id": "q4kq4es",
+      "enunciado": "En Java RMI, ¿cómo se pasan los objetos locales y los remotos?",
+      "opciones": [
+        {
+          "texto": "Los locales por valor (copia serializada) y los remotos por referencia (se envía el stub)",
+          "correcta": true
+        },
+        {
+          "texto": "Ambos por referencia",
+          "correcta": false
+        },
+        {
+          "texto": "Ambos por valor",
+          "correcta": false
+        },
+        {
+          "texto": "Los locales por referencia y los remotos por valor",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El proxy hace de stub del cliente y el skeleton de stub del servidor."
+    },
+    {
+      "id": "qxars5f",
+      "enunciado": "En publish-subscribe, una suscripción del tipo company == 'TELCO' and price < 100 es…",
+      "opciones": [
+        {
+          "texto": "Topic-based",
+          "correcta": false
+        },
+        {
+          "texto": "Content-based",
+          "correcta": true
+        },
+        {
+          "texto": "Type-based",
+          "correcta": false
+        },
+        {
+          "texto": "Event flooding",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Content-based es más expresiva; topic-based usa temas jerárquicos y type-based tipos de evento."
+    },
+    {
+      "id": "qb7uc31",
+      "enunciado": "¿Qué diferencia hay entre event flooding y subscription flooding?",
+      "opciones": [
+        {
+          "texto": "Event flooding envía cada evento a todos y filtra en el suscriptor; subscription flooding difunde las suscripciones y filtra en el publicador",
+          "correcta": true
+        },
+        {
+          "texto": "Son la misma estrategia",
+          "correcta": false
+        },
+        {
+          "texto": "Event flooding usa una DHT",
+          "correcta": false
+        },
+        {
+          "texto": "Subscription flooding no necesita memoria",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Event flooding es simple pero genera mucho tráfico; subscription flooding notifica rápido pero gasta memoria."
+    },
+    {
+      "id": "qqjigi7",
+      "enunciado": "En streams, ¿qué diferencia hay entre transmisión síncrona e isócrona?",
+      "opciones": [
+        {
+          "texto": "Síncrona solo garantiza un retardo máximo; isócrona garantiza retardo mínimo y máximo (jitter acotado)",
+          "correcta": true
+        },
+        {
+          "texto": "Isócrona no tiene límites de retardo",
+          "correcta": false
+        },
+        {
+          "texto": "Síncrona es la que usa el correo electrónico",
+          "correcta": false
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La isócrona es la necesaria en multimedia."
+    },
+    {
+      "id": "qmtwb23",
+      "enunciado": "¿Para qué sirve el interleaving en streams?",
+      "opciones": [
+        {
+          "texto": "Para que una pérdida afecte un poco a muchas muestras en vez de mucho a una, a costa de más retardo inicial",
+          "correcta": true
+        },
+        {
+          "texto": "Para cifrar el flujo",
+          "correcta": false
+        },
+        {
+          "texto": "Para reducir el ancho de banda",
+          "correcta": false
+        },
+        {
+          "texto": "Para retransmitir los paquetes perdidos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "FEC, en cambio, envía redundancia para reconstruir pérdidas sin retransmitir."
+    }
+  ],
+  "redaccion": []
+}

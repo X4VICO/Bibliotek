@@ -1,0 +1,384 @@
+{
+  "asignatura": "Gobernanza, Regulación y Estándares",
+  "asignatura_slug": "gobernanza",
+  "tema": "4 · Protección de datos personales",
+  "tema_id": "gob_b3",
+  "orden": 40,
+  "test": [
+    {
+      "id": "q0yms27",
+      "enunciado": "¿Cuándo entró en vigor (se empezó a aplicar) el RGPD?",
+      "opciones": [
+        {
+          "texto": "El 25 de mayo de 2018",
+          "correcta": true
+        },
+        {
+          "texto": "El 1 de enero de 2016",
+          "correcta": false
+        },
+        {
+          "texto": "El 25 de mayo de 2020",
+          "correcta": false
+        },
+        {
+          "texto": "El 6 de diciembre de 2018",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es el Reglamento (UE) 2016/679 y se aplica directamente en todos los Estados miembros."
+    },
+    {
+      "id": "qjetk8e",
+      "enunciado": "¿Cuál de estos NO es un dato personal según el RGPD?",
+      "opciones": [
+        {
+          "texto": "Los datos de una persona jurídica (empresa)",
+          "correcta": true
+        },
+        {
+          "texto": "La dirección IP de una persona",
+          "correcta": false
+        },
+        {
+          "texto": "El DNI",
+          "correcta": false
+        },
+        {
+          "texto": "El nombre y apellidos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También quedan fuera los datos anónimos o irreversiblemente pseudonimizados."
+    },
+    {
+      "id": "qpnrdu2",
+      "enunciado": "¿Cuáles son categorías especiales de datos? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Salud",
+          "correcta": true
+        },
+        {
+          "texto": "Datos biométricos",
+          "correcta": true
+        },
+        {
+          "texto": "Afiliación sindical",
+          "correcta": true
+        },
+        {
+          "texto": "Dirección de correo electrónico",
+          "correcta": false
+        },
+        {
+          "texto": "Número de teléfono",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También origen étnico, opiniones, genética y vida sexual. Requieren bases jurídicas y medidas reforzadas."
+    },
+    {
+      "id": "q2uhu7a",
+      "enunciado": "¿Cuál de estas NO es una base jurídica del tratamiento según el RGPD?",
+      "opciones": [
+        {
+          "texto": "El beneficio económico de la empresa",
+          "correcta": true
+        },
+        {
+          "texto": "El consentimiento",
+          "correcta": false
+        },
+        {
+          "texto": "La ejecución de un contrato",
+          "correcta": false
+        },
+        {
+          "texto": "El interés legítimo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las bases son: consentimiento, contrato, obligación legal, interés vital, interés público e interés legítimo."
+    },
+    {
+      "id": "qfphxjd",
+      "enunciado": "Empareja cada actor del RGPD con su papel",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Responsable del tratamiento",
+          "Determina los fines y medios del tratamiento"
+        ],
+        [
+          "Encargado del tratamiento",
+          "Trata los datos por cuenta del responsable bajo contrato"
+        ],
+        [
+          "DPD / DPO",
+          "Figura independiente que asesora y supervisa el cumplimiento"
+        ]
+      ],
+      "explicacion": "El DPD es obligatorio en administraciones públicas y tratamientos a gran escala."
+    },
+    {
+      "id": "qd7pin6",
+      "enunciado": "¿En qué plazo hay que notificar una violación de seguridad a la autoridad de control?",
+      "opciones": [
+        {
+          "texto": "72 horas",
+          "correcta": true
+        },
+        {
+          "texto": "24 horas",
+          "correcta": false
+        },
+        {
+          "texto": "1 mes",
+          "correcta": false
+        },
+        {
+          "texto": "15 días",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si es grave, también hay que informar a los afectados, y siempre documentar el incidente."
+    },
+    {
+      "id": "q2e2wh3",
+      "enunciado": "¿En qué plazo máximo debe responder el responsable al ejercicio de un derecho del interesado?",
+      "opciones": [
+        {
+          "texto": "Un mes, y de forma gratuita",
+          "correcta": true
+        },
+        {
+          "texto": "72 horas",
+          "correcta": false
+        },
+        {
+          "texto": "Tres meses",
+          "correcta": false
+        },
+        {
+          "texto": "Un año, con coste",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y no ser objeto de decisiones automatizadas."
+    },
+    {
+      "id": "q2fknhi",
+      "enunciado": "¿Qué edad mínima fija la LOPDGDD para consentir el tratamiento de datos?",
+      "opciones": [
+        {
+          "texto": "14 años",
+          "correcta": true
+        },
+        {
+          "texto": "16 años",
+          "correcta": false
+        },
+        {
+          "texto": "18 años",
+          "correcta": false
+        },
+        {
+          "texto": "13 años",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La LOPDGDD (LO 3/2018) también reconoce derechos digitales como la desconexión laboral."
+    },
+    {
+      "id": "qwd1n3x",
+      "enunciado": "¿Qué diferencia hay entre privacidad desde el diseño y por defecto?",
+      "opciones": [
+        {
+          "texto": "Por diseño: incorporar la privacidad desde la concepción del sistema; por defecto: la configuración estándar ofrece la máxima privacidad",
+          "correcta": true
+        },
+        {
+          "texto": "Son sinónimos",
+          "correcta": false
+        },
+        {
+          "texto": "Por defecto significa que el usuario debe activar la privacidad",
+          "correcta": false
+        },
+        {
+          "texto": "Por diseño solo afecta al diseño gráfico",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplo de privacidad por defecto: perfiles de una red social privados de entrada. Lo exige el art. 25 RGPD."
+    },
+    {
+      "id": "qnpodox",
+      "enunciado": "¿Cuándo es obligatoria una Evaluación de Impacto (AIPD/EIPD)?",
+      "opciones": [
+        {
+          "texto": "Antes de un tratamiento que pueda implicar un riesgo elevado (perfiles, datos sensibles masivos, vigilancia sistemática)",
+          "correcta": true
+        },
+        {
+          "texto": "Después de cada brecha de seguridad",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si lo pide el interesado",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca: es voluntaria",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si tras las medidas el riesgo sigue alto, hay consulta previa a la autoridad (art. 36)."
+    },
+    {
+      "id": "qqlarvh",
+      "enunciado": "¿Qué registro interno exige el artículo 30 del RGPD?",
+      "opciones": [
+        {
+          "texto": "El Registro de Actividades de Tratamiento (RAT)",
+          "correcta": true
+        },
+        {
+          "texto": "El registro de entradas y salidas de empleados",
+          "correcta": false
+        },
+        {
+          "texto": "El inventario de hardware",
+          "correcta": false
+        },
+        {
+          "texto": "El libro de reclamaciones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Incluye responsable y DPD, finalidades, categorías, destinatarios, transferencias, plazos y medidas."
+    },
+    {
+      "id": "qfjyedi",
+      "enunciado": "¿Qué norma amplía el SGSI hacia un Sistema de Gestión de la Privacidad (PIMS)?",
+      "opciones": [
+        {
+          "texto": "ISO/IEC 27701",
+          "correcta": true
+        },
+        {
+          "texto": "ISO/IEC 27005",
+          "correcta": false
+        },
+        {
+          "texto": "ISO/IEC 27004",
+          "correcta": false
+        },
+        {
+          "texto": "ISO 22301",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Define controles para responsables y encargados; su Anexo D mapea los controles con el RGPD."
+    },
+    {
+      "id": "q93kd89",
+      "enunciado": "¿Qué herramienta del CCN-CERT hace análisis de riesgos conforme a MAGERIT?",
+      "opciones": [
+        {
+          "texto": "PILAR",
+          "correcta": true
+        },
+        {
+          "texto": "Gestiona",
+          "correcta": false
+        },
+        {
+          "texto": "Facilita RGPD",
+          "correcta": false
+        },
+        {
+          "texto": "OneTrust",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Gestiona y Facilita RGPD son herramientas de la AEPD."
+    },
+    {
+      "id": "qw15hzm",
+      "enunciado": "¿Qué anuló la sentencia Schrems II (TJUE, 2020)?",
+      "opciones": [
+        {
+          "texto": "El Privacy Shield para transferencias a EE. UU.",
+          "correcta": true
+        },
+        {
+          "texto": "El RGPD",
+          "correcta": false
+        },
+        {
+          "texto": "Las cláusulas contractuales tipo",
+          "correcta": false
+        },
+        {
+          "texto": "El Safe Harbor",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Safe Harbor ya se había invalidado en 2015. Desde 2020 se usan SCCs con salvaguardas adicionales."
+    },
+    {
+      "id": "qkb8ynr",
+      "enunciado": "¿Qué mecanismos permiten transferir datos fuera de la UE? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Decisión de adecuación",
+          "correcta": true
+        },
+        {
+          "texto": "Cláusulas Contractuales Tipo (SCCs)",
+          "correcta": true
+        },
+        {
+          "texto": "Normas Corporativas Vinculantes (BCRs)",
+          "correcta": true
+        },
+        {
+          "texto": "Basta con que el proveedor sea grande",
+          "correcta": false
+        },
+        {
+          "texto": "Publicar un aviso en la web",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Existen además excepciones del art. 49 (consentimiento explícito, contrato, intereses vitales)."
+    },
+    {
+      "id": "qlwl9ze",
+      "enunciado": "Según el AI Act, ¿qué exige un sistema de IA de riesgo alto?",
+      "opciones": [
+        {
+          "texto": "Auditoría independiente y supervisión humana",
+          "correcta": true
+        },
+        {
+          "texto": "Solo transparencia básica",
+          "correcta": false
+        },
+        {
+          "texto": "Nada",
+          "correcta": false
+        },
+        {
+          "texto": "Está siempre prohibido",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los sistemas que causan daño grave o vigilancia masiva están prohibidos. El art. 22 RGPD ya regula decisiones automatizadas."
+    }
+  ],
+  "redaccion": []
+}

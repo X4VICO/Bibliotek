@@ -1,0 +1,355 @@
+{
+  "asignatura": "Tecnologías de la Productividad",
+  "asignatura_slug": "tec-productividad",
+  "tema": "2 · Metodologías ágiles y Scrum",
+  "tema_id": "tp_2",
+  "orden": 20,
+  "test": [
+    {
+      "id": "qkcauza",
+      "enunciado": "¿Cuándo y dónde se creó el Manifiesto Ágil?",
+      "opciones": [
+        {
+          "texto": "En febrero de 2001, en Snowbird (Utah), por 17 desarrolladores",
+          "correcta": true
+        },
+        {
+          "texto": "En 1990 en Toyota",
+          "correcta": false
+        },
+        {
+          "texto": "En 2010 en Silicon Valley",
+          "correcta": false
+        },
+        {
+          "texto": "En 1996 por el PMI",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Nació como reacción a la ineficacia de los procesos de desarrollo tradicionales."
+    },
+    {
+      "id": "qk3n9jd",
+      "enunciado": "¿Cuáles son valores del Manifiesto Ágil? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Individuos e interacciones sobre procesos y herramientas",
+          "correcta": true
+        },
+        {
+          "texto": "Responder al cambio por encima de seguir un plan",
+          "correcta": true
+        },
+        {
+          "texto": "Documentación extensiva sobre software funcionando",
+          "correcta": false
+        },
+        {
+          "texto": "Negociación del contrato sobre colaboración con el cliente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los cuatro: individuos e interacciones, software funcionando, colaboración con el cliente y respuesta al cambio."
+    },
+    {
+      "id": "qkumsi9",
+      "enunciado": "¿Qué diferencia hay entre Waterfall y Agile respecto al alcance?",
+      "opciones": [
+        {
+          "texto": "En Waterfall el alcance es fijo y tiempo y coste se estiman; en Agile tiempo y coste son fijos y el alcance es flexible",
+          "correcta": true
+        },
+        {
+          "texto": "En Agile el alcance es fijo",
+          "correcta": false
+        },
+        {
+          "texto": "Ambos fijan alcance, tiempo y coste",
+          "correcta": false
+        },
+        {
+          "texto": "Waterfall no tiene alcance",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Waterfall es lineal y entrega valor al final; Agile es iterativo con entregas frecuentes."
+    },
+    {
+      "id": "qwjnsef",
+      "enunciado": "¿Cuál es la medida principal del progreso según los principios ágiles?",
+      "opciones": [
+        {
+          "texto": "El software en funcionamiento",
+          "correcta": true
+        },
+        {
+          "texto": "El número de documentos entregados",
+          "correcta": false
+        },
+        {
+          "texto": "Las horas trabajadas",
+          "correcta": false
+        },
+        {
+          "texto": "El número de reuniones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Otros principios: entrega continua, comunicación cara a cara, ritmo sostenible y equipos autoorganizados."
+    },
+    {
+      "id": "qsvckte",
+      "enunciado": "¿Cuánto suele durar un Sprint de Scrum?",
+      "opciones": [
+        {
+          "texto": "Entre dos y cuatro semanas",
+          "correcta": true
+        },
+        {
+          "texto": "Un día",
+          "correcta": false
+        },
+        {
+          "texto": "Seis meses",
+          "correcta": false
+        },
+        {
+          "texto": "Un año",
+          "correcta": false
+        }
+      ],
+      "explicacion": "No se permiten cambios en el objetivo del Sprint mientras dura."
+    },
+    {
+      "id": "qbyt029",
+      "enunciado": "Empareja cada rol de Scrum con su responsabilidad",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Product Owner",
+          "Define funcionalidades, prioriza el backlog y responde del ROI"
+        ],
+        [
+          "ScrumMaster",
+          "Elimina impedimentos y protege al equipo"
+        ],
+        [
+          "Team",
+          "Equipo multifuncional y autoorganizado que hace el trabajo"
+        ]
+      ],
+      "explicacion": "El equipo suele tener de 5 a 9 personas y elige su trabajo, no se lo asignan."
+    },
+    {
+      "id": "qyoyte1",
+      "enunciado": "¿Qué es el Product Backlog?",
+      "opciones": [
+        {
+          "texto": "La lista priorizada de todos los requisitos del proyecto",
+          "correcta": true
+        },
+        {
+          "texto": "Las tareas del Sprint actual estimadas en horas",
+          "correcta": false
+        },
+        {
+          "texto": "El resultado funcional del Sprint",
+          "correcta": false
+        },
+        {
+          "texto": "Un gráfico del trabajo restante",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sprint Backlog: tareas del Sprint. Incremento: resultado funcional. Burndown: progreso."
+    },
+    {
+      "id": "qqsjh9x",
+      "enunciado": "¿Qué tres preguntas se responden en la Daily Scrum?",
+      "opciones": [
+        {
+          "texto": "¿Qué hice ayer? ¿Qué haré hoy? ¿Hay obstáculos?",
+          "correcta": true
+        },
+        {
+          "texto": "¿Cuánto cuesta? ¿Quién paga? ¿Cuándo acaba?",
+          "correcta": false
+        },
+        {
+          "texto": "¿Qué falló? ¿Quién tiene la culpa? ¿Cómo se castiga?",
+          "correcta": false
+        },
+        {
+          "texto": "¿Qué opina el cliente? ¿Qué opina el jefe? ¿Qué opina el equipo?",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Dura unos 15 minutos y se hace de pie."
+    },
+    {
+      "id": "qkqpxm1",
+      "enunciado": "Empareja cada reunión de Scrum con su propósito",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Sprint Planning",
+          "Seleccionar historias y comprometerse"
+        ],
+        [
+          "Daily Scrum",
+          "Sincronizarse cada día en 15 minutos"
+        ],
+        [
+          "Sprint Review",
+          "Demostrar el producto funcional a los stakeholders"
+        ],
+        [
+          "Sprint Retrospective",
+          "Analizar internamente cómo mejorar el proceso"
+        ]
+      ],
+      "explicacion": "En la retrospectiva se usa a menudo Start/Stop/Continue."
+    },
+    {
+      "id": "q3obuof",
+      "enunciado": "¿Qué gráfico se usa en Scrum para medir el trabajo restante?",
+      "opciones": [
+        {
+          "texto": "Burndown chart",
+          "correcta": true
+        },
+        {
+          "texto": "Diagrama de Gantt",
+          "correcta": false
+        },
+        {
+          "texto": "Matriz de Eisenhower",
+          "correcta": false
+        },
+        {
+          "texto": "Business Model Canvas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Muestra cómo disminuye el trabajo pendiente a lo largo del Sprint."
+    },
+    {
+      "id": "q86usx5",
+      "enunciado": "¿Qué metodología ágil se centra en la excelencia técnica con TDD y programación en pareja?",
+      "opciones": [
+        {
+          "texto": "Extreme Programming (XP)",
+          "correcta": true
+        },
+        {
+          "texto": "Kanban",
+          "correcta": false
+        },
+        {
+          "texto": "Waterfall",
+          "correcta": false
+        },
+        {
+          "texto": "Lean Manufacturing",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lean Software Development busca eliminar desperdicios y maximizar valor."
+    },
+    {
+      "id": "qhy4lpc",
+      "enunciado": "¿Cuál es el ciclo de TDD?",
+      "opciones": [
+        {
+          "texto": "Escribir una prueba que falla (red), escribir el código mínimo para que pase (green) y refactorizar",
+          "correcta": true
+        },
+        {
+          "texto": "Escribir todo el código y probar al final",
+          "correcta": false
+        },
+        {
+          "texto": "Refactorizar, escribir pruebas y luego código",
+          "correcta": false
+        },
+        {
+          "texto": "Documentar, programar y desplegar",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Test-Driven Development guía el diseño mediante pruebas."
+    },
+    {
+      "id": "qkdd7yo",
+      "enunciado": "¿Qué significa que el equipo de Scrum es autoorganizado?",
+      "opciones": [
+        {
+          "texto": "El propio equipo elige el trabajo y cómo hacerlo, en lugar de que se lo asignen",
+          "correcta": true
+        },
+        {
+          "texto": "Que no tiene ScrumMaster",
+          "correcta": false
+        },
+        {
+          "texto": "Que no tiene Product Owner",
+          "correcta": false
+        },
+        {
+          "texto": "Que cada miembro trabaja solo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además es multifuncional: reúne todas las capacidades necesarias."
+    },
+    {
+      "id": "q620hvk",
+      "enunciado": "¿Cómo se considera el cambio en las metodologías ágiles frente a Waterfall?",
+      "opciones": [
+        {
+          "texto": "Bienvenido en cualquier etapa; en Waterfall es costoso y difícil",
+          "correcta": true
+        },
+        {
+          "texto": "Prohibido en ambas",
+          "correcta": false
+        },
+        {
+          "texto": "Bienvenido solo en Waterfall",
+          "correcta": false
+        },
+        {
+          "texto": "Solo se permite al final del proyecto",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El cliente participa activamente en ágil y de forma limitada en Waterfall."
+    },
+    {
+      "id": "qvwxz8w",
+      "enunciado": "¿Quién decide las fechas de lanzamiento en Scrum?",
+      "opciones": [
+        {
+          "texto": "El Product Owner",
+          "correcta": true
+        },
+        {
+          "texto": "El ScrumMaster",
+          "correcta": false
+        },
+        {
+          "texto": "El equipo de desarrollo",
+          "correcta": false
+        },
+        {
+          "texto": "El cliente final sin consultar a nadie",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El PO también es responsable del ROI y de priorizar el backlog."
+    }
+  ],
+  "redaccion": []
+}

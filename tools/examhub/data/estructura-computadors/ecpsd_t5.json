@@ -1,0 +1,371 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "5 · Conceptos de sistemas distribuidos",
+  "tema_id": "ecpsd_t5",
+  "orden": 50,
+  "test": [
+    {
+      "id": "qvclecx",
+      "enunciado": "¿Cuál es la definición de sistema distribuido de Tanenbaum?",
+      "opciones": [
+        {
+          "texto": "Un conjunto de ordenadores independientes que se presentan al usuario como un único sistema coherente",
+          "correcta": true
+        },
+        {
+          "texto": "Un ordenador con varios núcleos que comparten memoria",
+          "correcta": false
+        },
+        {
+          "texto": "Una red de ordenadores que comparten un mismo reloj físico",
+          "correcta": false
+        },
+        {
+          "texto": "Un servidor central con muchos clientes ligeros",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sus componentes se comunican exclusivamente enviando mensajes."
+    },
+    {
+      "id": "q93j9bm",
+      "enunciado": "¿Cuáles son los tres objetivos principales de un sistema distribuido? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Compartir recursos",
+          "correcta": true
+        },
+        {
+          "texto": "Mejorar el rendimiento",
+          "correcta": true
+        },
+        {
+          "texto": "Ofrecer tolerancia a fallos",
+          "correcta": true
+        },
+        {
+          "texto": "Eliminar la red",
+          "correcta": false
+        },
+        {
+          "texto": "Usar un único reloj global",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para ello reparte recursos y servicios entre nodos que trabajan coordinados."
+    },
+    {
+      "id": "q24260g",
+      "enunciado": "¿Qué diferencia hay entre clock skew y clock drift?",
+      "opciones": [
+        {
+          "texto": "Skew es la diferencia de hora entre relojes; drift es la distinta velocidad a la que cuentan",
+          "correcta": true
+        },
+        {
+          "texto": "Son sinónimos",
+          "correcta": false
+        },
+        {
+          "texto": "Skew es un fallo de hardware y drift de software",
+          "correcta": false
+        },
+        {
+          "texto": "Drift solo ocurre en sistemas síncronos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se puede sincronizar dentro de un margen (NTP, PTP), pero a menudo importa más acordar el orden de los eventos."
+    },
+    {
+      "id": "qghnejb",
+      "enunciado": "¿Por qué en un sistema asíncrono es difícil detectar fallos?",
+      "opciones": [
+        {
+          "texto": "Porque no hay límites garantizados de tiempo: un nodo que no responde puede estar caído o solo ser lento",
+          "correcta": true
+        },
+        {
+          "texto": "Porque los nodos no tienen reloj",
+          "correcta": false
+        },
+        {
+          "texto": "Porque no se usan mensajes",
+          "correcta": false
+        },
+        {
+          "texto": "Porque los fallos son siempre bizantinos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En un sistema síncrono se conocen límites y los timeouts son fiables."
+    },
+    {
+      "id": "qb6h8tt",
+      "enunciado": "¿Qué es un fallo bizantino?",
+      "opciones": [
+        {
+          "texto": "Un nodo que se comporta de forma incorrecta o maliciosa",
+          "correcta": true
+        },
+        {
+          "texto": "La pérdida de un mensaje",
+          "correcta": false
+        },
+        {
+          "texto": "Que un nodo se detenga",
+          "correcta": false
+        },
+        {
+          "texto": "Un retraso en la red",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los otros tipos son el fallo de proceso y el de comunicación. Para los bizantinos hacen falta algoritmos BFT."
+    },
+    {
+      "id": "qlaqkzn",
+      "enunciado": "Empareja cada tipo de transparencia con lo que oculta",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "De localización",
+          "Dónde está físicamente el recurso"
+        ],
+        [
+          "De migración",
+          "Que el recurso o proceso se mueva"
+        ],
+        [
+          "De réplica",
+          "Que existan varias copias"
+        ],
+        [
+          "De fallo",
+          "Que se produzcan errores"
+        ],
+        [
+          "De concurrencia",
+          "Que varios usuarios accedan a la vez"
+        ]
+      ],
+      "explicacion": "La transparencia hace que el sistema se perciba como una única entidad."
+    },
+    {
+      "id": "q1gggd7",
+      "enunciado": "¿Qué solución se usa para afrontar la heterogeneidad de plataformas?",
+      "opciones": [
+        {
+          "texto": "Middleware que oculta las diferencias, además de virtualización y contenedores",
+          "correcta": true
+        },
+        {
+          "texto": "Obligar a todos los nodos a usar el mismo hardware",
+          "correcta": false
+        },
+        {
+          "texto": "Eliminar la red",
+          "correcta": false
+        },
+        {
+          "texto": "Usar siempre memoria compartida",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También protocolos e interfaces estándar (TCP/IP, HTTP, gRPC)."
+    },
+    {
+      "id": "q37s0mt",
+      "enunciado": "Añadir más CPU y memoria a un mismo servidor es escalabilidad…",
+      "opciones": [
+        {
+          "texto": "Horizontal",
+          "correcta": false
+        },
+        {
+          "texto": "Vertical",
+          "correcta": true
+        },
+        {
+          "texto": "Geográfica",
+          "correcta": false
+        },
+        {
+          "texto": "Administrativa",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Horizontal = más máquinas (clústeres, microservicios). Geográfica y administrativa son tipos de escalabilidad, no técnicas."
+    },
+    {
+      "id": "qjrwkl0",
+      "enunciado": "Empareja cada propiedad de la apertura con su significado",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Interoperabilidad",
+          "Componentes de distintos fabricantes colaboran"
+        ],
+        [
+          "Portabilidad",
+          "Un componente funciona sin cambios en otro sistema con las mismas interfaces"
+        ],
+        [
+          "Extensibilidad",
+          "Añadir o sustituir componentes sin afectar al resto"
+        ]
+      ],
+      "explicacion": "La clave es ofrecer servicios según interfaces estándar bien definidas."
+    },
+    {
+      "id": "q067cdx",
+      "enunciado": "¿Cuáles son técnicas de tolerancia a fallos? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Replicación",
+          "correcta": true
+        },
+        {
+          "texto": "Consenso tolerante a fallos (Paxos, Raft, BFT)",
+          "correcta": true
+        },
+        {
+          "texto": "Detección con heartbeats y timeouts",
+          "correcta": true
+        },
+        {
+          "texto": "Escalabilidad vertical",
+          "correcta": false
+        },
+        {
+          "texto": "Eliminar los logs",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También checkpointing y recuperación, y reconfiguración."
+    },
+    {
+      "id": "qg96v5b",
+      "enunciado": "Compara cliente-servidor y P2P en tolerancia a fallos.",
+      "opciones": [
+        {
+          "texto": "Cliente-servidor: baja (punto único de fallo); P2P: alta (los nodos se sustituyen)",
+          "correcta": true
+        },
+        {
+          "texto": "Ambas tienen alta tolerancia",
+          "correcta": false
+        },
+        {
+          "texto": "Cliente-servidor: alta; P2P: baja",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguna tolera fallos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En escalabilidad pasa lo mismo: cliente-servidor está limitado por el servidor y P2P escala con los nodos."
+    },
+    {
+      "id": "qhcugot",
+      "enunciado": "¿Qué es un ejemplo de arquitectura híbrida?",
+      "opciones": [
+        {
+          "texto": "Una CDN o un juego online con matchmaking central",
+          "correcta": true
+        },
+        {
+          "texto": "Una web tradicional con un único servidor",
+          "correcta": false
+        },
+        {
+          "texto": "BitTorrent sin trackers",
+          "correcta": false
+        },
+        {
+          "texto": "Un programa OpenMP",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Combina servidores centrales para funciones críticas con intercambio directo entre nodos."
+    },
+    {
+      "id": "q5ut456",
+      "enunciado": "¿Qué principio de seguridad se aplica para controlar amenazas internas en un sistema distribuido?",
+      "opciones": [
+        {
+          "texto": "Principio de menor privilegio",
+          "correcta": true
+        },
+        {
+          "texto": "Seguridad por oscuridad",
+          "correcta": false
+        },
+        {
+          "texto": "Confiar en todos los nodos internos",
+          "correcta": false
+        },
+        {
+          "texto": "Desactivar los logs",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además hay que cifrar en tránsito y reposo, autenticar y mantener logs no manipulables."
+    },
+    {
+      "id": "qrw5vml",
+      "enunciado": "¿Cuáles de estos son riesgos de red en un sistema distribuido? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Interceptación (sniffing)",
+          "correcta": true
+        },
+        {
+          "texto": "Manipulación (tampering)",
+          "correcta": true
+        },
+        {
+          "texto": "Suplantación (spoofing)",
+          "correcta": true
+        },
+        {
+          "texto": "Escalabilidad vertical",
+          "correcta": false
+        },
+        {
+          "texto": "Transparencia de réplica",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se mitigan con cifrado, integridad (hash y firmas) y autenticación."
+    },
+    {
+      "id": "q0chogg",
+      "enunciado": "¿Qué caracteriza a la memoria en un sistema distribuido?",
+      "opciones": [
+        {
+          "texto": "Cada nodo tiene su memoria privada y los demás no pueden acceder directamente",
+          "correcta": true
+        },
+        {
+          "texto": "Todos los nodos comparten la misma RAM",
+          "correcta": false
+        },
+        {
+          "texto": "La memoria se sincroniza sola en cada instrucción",
+          "correcta": false
+        },
+        {
+          "texto": "Solo existe memoria en el servidor central",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por eso la comunicación es por paso de mensajes."
+    }
+  ],
+  "redaccion": []
+}

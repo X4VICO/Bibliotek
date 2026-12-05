@@ -1,0 +1,357 @@
+{
+  "asignatura": "Redes II",
+  "asignatura_slug": "redes-ii",
+  "tema": "4 · Enrutamiento dinámico, SDN y NFV",
+  "tema_id": "r2_4",
+  "orden": 40,
+  "test": [
+    {
+      "id": "qbakrfb",
+      "enunciado": "¿Qué ventaja tiene el enrutamiento dinámico frente al estático?",
+      "opciones": [
+        {
+          "texto": "Escala, descubre redes nuevas y se recupera de fallos automáticamente",
+          "correcta": true
+        },
+        {
+          "texto": "Consume menos CPU y ancho de banda",
+          "correcta": false
+        },
+        {
+          "texto": "Es más seguro por definición",
+          "correcta": false
+        },
+        {
+          "texto": "No necesita configuración",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El estático es seguro y ligero, pero no escala ni se adapta a fallos."
+    },
+    {
+      "id": "q4eia61",
+      "enunciado": "¿Qué comando activa en RIP el soporte de VLSM y CIDR?",
+      "opciones": [
+        {
+          "texto": "version 2",
+          "correcta": true
+        },
+        {
+          "texto": "no auto-summary",
+          "correcta": false
+        },
+        {
+          "texto": "passive-interface",
+          "correcta": false
+        },
+        {
+          "texto": "default-information originate",
+          "correcta": false
+        }
+      ],
+      "explicacion": "RIPv2 envía la máscara de subred en sus actualizaciones; RIPv1 es con clase."
+    },
+    {
+      "id": "qqxmadm",
+      "enunciado": "¿Para qué sirve passive-interface en RIP?",
+      "opciones": [
+        {
+          "texto": "Evitar enviar actualizaciones por interfaces hacia usuarios, mejorando la seguridad y reduciendo tráfico",
+          "correcta": true
+        },
+        {
+          "texto": "Desactivar la interfaz",
+          "correcta": false
+        },
+        {
+          "texto": "Resumir redes en los límites de clase",
+          "correcta": false
+        },
+        {
+          "texto": "Anunciar la ruta por defecto",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para anunciar la ruta por defecto se usa default-information originate."
+    },
+    {
+      "id": "qqox06h",
+      "enunciado": "¿Por qué se recomienda no auto-summary en RIP?",
+      "opciones": [
+        {
+          "texto": "Porque el resumen automático en límites de clase puede causar problemas con subredes discontinuas",
+          "correcta": true
+        },
+        {
+          "texto": "Porque acelera la convergencia",
+          "correcta": false
+        },
+        {
+          "texto": "Porque cifra las actualizaciones",
+          "correcta": false
+        },
+        {
+          "texto": "Porque activa OSPF",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por defecto RIP resume en los límites de clase."
+    },
+    {
+      "id": "q3hasqy",
+      "enunciado": "¿Qué algoritmo usa OSPF para calcular rutas?",
+      "opciones": [
+        {
+          "texto": "SPF (Dijkstra)",
+          "correcta": true
+        },
+        {
+          "texto": "Bellman-Ford",
+          "correcta": false
+        },
+        {
+          "texto": "Vector ruta",
+          "correcta": false
+        },
+        {
+          "texto": "Round robin",
+          "correcta": false
+        }
+      ],
+      "explicacion": "OSPF es de estado de enlace y elige la ruta de menor coste acumulado."
+    },
+    {
+      "id": "q6x3bs4",
+      "enunciado": "En OSPF, ¿qué área es el backbone obligatorio?",
+      "opciones": [
+        {
+          "texto": "El área 0",
+          "correcta": true
+        },
+        {
+          "texto": "El área 1",
+          "correcta": false
+        },
+        {
+          "texto": "El área 255",
+          "correcta": false
+        },
+        {
+          "texto": "No hay backbone",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las áreas crean jerarquía y escalabilidad."
+    },
+    {
+      "id": "qs8x4pp",
+      "enunciado": "Empareja cada paquete OSPF con su función",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Hello",
+          "Descubrir vecinos y mantener adyacencias"
+        ],
+        [
+          "DBD",
+          "Resumen de la base de datos de estado de enlace"
+        ],
+        [
+          "LSR",
+          "Solicitar información detallada"
+        ],
+        [
+          "LSU",
+          "Enviar los LSA solicitados"
+        ],
+        [
+          "LSAck",
+          "Confirmar la recepción"
+        ]
+      ],
+      "explicacion": "Son los tipos 1 a 5."
+    },
+    {
+      "id": "qxanjdb",
+      "enunciado": "¿Cuál es el estado final de una adyacencia OSPF completa?",
+      "opciones": [
+        {
+          "texto": "Full",
+          "correcta": true
+        },
+        {
+          "texto": "Two-Way",
+          "correcta": false
+        },
+        {
+          "texto": "ExStart",
+          "correcta": false
+        },
+        {
+          "texto": "Loading",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Orden: Down, Init, Two-Way, ExStart, Exchange, Loading, Full."
+    },
+    {
+      "id": "qunlrnu",
+      "enunciado": "¿Para qué se eligen un DR y un BDR en OSPF?",
+      "opciones": [
+        {
+          "texto": "Para reducir el número de adyacencias y el tráfico en redes multiacceso como Ethernet",
+          "correcta": true
+        },
+        {
+          "texto": "Para cifrar los LSA",
+          "correcta": false
+        },
+        {
+          "texto": "Para conectar con BGP",
+          "correcta": false
+        },
+        {
+          "texto": "Para elegir el área 0",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La elección ocurre en el estado Two-Way."
+    },
+    {
+      "id": "q4sf1d7",
+      "enunciado": "¿Qué tipo de protocolo es BGP?",
+      "opciones": [
+        {
+          "texto": "Vector ruta (path vector), basado en políticas y atributos",
+          "correcta": true
+        },
+        {
+          "texto": "Estado de enlace",
+          "correcta": false
+        },
+        {
+          "texto": "Vector de distancia puro",
+          "correcta": false
+        },
+        {
+          "texto": "Protocolo de capa 2",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Interconecta sistemas autónomos: eBGP entre AS distintos, iBGP dentro del mismo AS."
+    },
+    {
+      "id": "q7k3j4c",
+      "enunciado": "Empareja cada atributo BGP con su función",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "AS-Path",
+          "Evita bucles"
+        ],
+        [
+          "Local Preference",
+          "Preferencia de salida dentro de un AS"
+        ],
+        [
+          "MED",
+          "Sugerencia de entrada a un AS vecino"
+        ]
+      ],
+      "explicacion": "BGP es vulnerable al BGP hijacking por la confianza implícita en los anuncios."
+    },
+    {
+      "id": "qamesyp",
+      "enunciado": "¿Cuál es el principio clave de SDN?",
+      "opciones": [
+        {
+          "texto": "Separar el plano de control (controlador centralizado) del plano de datos",
+          "correcta": true
+        },
+        {
+          "texto": "Virtualizar funciones de red en servidores",
+          "correcta": false
+        },
+        {
+          "texto": "Usar solo enrutamiento estático",
+          "correcta": false
+        },
+        {
+          "texto": "Eliminar los switches",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Virtualizar funciones de red es NFV; son complementarias."
+    },
+    {
+      "id": "qfzyyhn",
+      "enunciado": "En SDN, ¿qué API comunica el controlador con los dispositivos (por ejemplo, OpenFlow)?",
+      "opciones": [
+        {
+          "texto": "Southbound",
+          "correcta": true
+        },
+        {
+          "texto": "Northbound",
+          "correcta": false
+        },
+        {
+          "texto": "Eastbound",
+          "correcta": false
+        },
+        {
+          "texto": "REST pública",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La northbound es la interfaz para aplicaciones y servicios de red."
+    },
+    {
+      "id": "qmjo63g",
+      "enunciado": "Empareja cada componente de NFV (ETSI MANO) con su papel",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "VNF",
+          "Función de red virtualizada"
+        ],
+        [
+          "NFVI",
+          "Infraestructura física y capa de virtualización"
+        ],
+        [
+          "NFVO",
+          "Orquestador del ciclo de vida y los recursos"
+        ]
+      ],
+      "explicacion": "El NFVO interactúa con el VIM y el VNFM."
+    },
+    {
+      "id": "qu91evf",
+      "enunciado": "¿Qué es el service chaining en NFV?",
+      "opciones": [
+        {
+          "texto": "Encadenar lógicamente varias funciones de red por las que pasa el tráfico",
+          "correcta": true
+        },
+        {
+          "texto": "Conectar servidores en serie con cables",
+          "correcta": false
+        },
+        {
+          "texto": "Un protocolo de enrutamiento",
+          "correcta": false
+        },
+        {
+          "texto": "Una técnica de cifrado",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para acelerar el rendimiento se usan SR-IOV y DPDK."
+    }
+  ],
+  "redaccion": []
+}

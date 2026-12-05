@@ -1,0 +1,384 @@
+{
+  "asignatura": "CTI",
+  "asignatura_slug": "cti",
+  "tema": "U2 · Modelos de intrusión y MITRE ATT&CK",
+  "tema_id": "cti_u2",
+  "orden": 20,
+  "test": [
+    {
+      "id": "qw6hnlf",
+      "enunciado": "¿Cuántas fases tiene la Cyber Kill Chain de Lockheed Martin (2011)?",
+      "opciones": [
+        {
+          "texto": "5",
+          "correcta": false
+        },
+        {
+          "texto": "7",
+          "correcta": true
+        },
+        {
+          "texto": "14",
+          "correcta": false
+        },
+        {
+          "texto": "18",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command & Control y Actions on Objectives."
+    },
+    {
+      "id": "qv2qqmk",
+      "enunciado": "¿Cuál es el orden correcto de la Cyber Kill Chain?",
+      "opciones": [
+        {
+          "texto": "Reconnaissance → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on Objectives",
+          "correcta": true
+        },
+        {
+          "texto": "Delivery → Reconnaissance → Weaponization → Installation → Exploitation → C2 → Actions on Objectives",
+          "correcta": false
+        },
+        {
+          "texto": "Reconnaissance → Delivery → Weaponization → Exploitation → C2 → Installation → Actions on Objectives",
+          "correcta": false
+        },
+        {
+          "texto": "Weaponization → Reconnaissance → Exploitation → Delivery → Installation → Actions on Objectives → C2",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Primero se reconoce el objetivo, se prepara el arma, se entrega, se explota, se instala, se establece el C2 y se actúa sobre los objetivos."
+    },
+    {
+      "id": "qwxyurx",
+      "enunciado": "¿Cuál es la idea defensiva central de la Kill Chain?",
+      "opciones": [
+        {
+          "texto": "Hay que detener al atacante obligatoriamente en la fase de Delivery",
+          "correcta": false
+        },
+        {
+          "texto": "Cortar al atacante en cualquier fase rompe la cadena de intrusión",
+          "correcta": true
+        },
+        {
+          "texto": "Solo importa detectar la fase de Actions on Objectives",
+          "correcta": false
+        },
+        {
+          "texto": "Las fases pueden ignorarse si hay EDR",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Al ser secuencial, neutralizar cualquier eslabón impide que el ataque llegue a su objetivo."
+    },
+    {
+      "id": "q5b7c4j",
+      "enunciado": "Un correo de phishing con un adjunto malicioso llega al buzón de la víctima. ¿En qué fase de la Kill Chain estamos?",
+      "opciones": [
+        {
+          "texto": "Weaponization",
+          "correcta": false
+        },
+        {
+          "texto": "Delivery",
+          "correcta": true
+        },
+        {
+          "texto": "Exploitation",
+          "correcta": false
+        },
+        {
+          "texto": "Installation",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Delivery es la entrega del arma a la víctima (correo, web, USB…). Weaponization es la preparación previa del adjunto."
+    },
+    {
+      "id": "q613hkr",
+      "enunciado": "¿Qué limitación de la Kill Chain clásica resuelve la Unified Kill Chain (Paul Pols)?",
+      "opciones": [
+        {
+          "texto": "Modela mejor intrusiones basadas en identidad o sin malware, y lo que pasa tras el acceso inicial",
+          "correcta": true
+        },
+        {
+          "texto": "Reduce el modelo a solo 3 fases",
+          "correcta": false
+        },
+        {
+          "texto": "Elimina la fase de reconocimiento",
+          "correcta": false
+        },
+        {
+          "texto": "Sustituye las tácticas por IOCs",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La Kill Chain clásica está muy centrada en el perímetro y el malware. La UKC tiene 18 fases en tres bloques: In, Through y Out."
+    },
+    {
+      "id": "q9zkw0v",
+      "enunciado": "¿Cuáles son los tres bloques de la Unified Kill Chain?",
+      "opciones": [
+        {
+          "texto": "Before, During, After",
+          "correcta": false
+        },
+        {
+          "texto": "In, Through, Out",
+          "correcta": true
+        },
+        {
+          "texto": "Plan, Attack, Exfiltrate",
+          "correcta": false
+        },
+        {
+          "texto": "Recon, Exploit, Persist",
+          "correcta": false
+        }
+      ],
+      "explicacion": "In (entrar en la red), Through (moverse y escalar dentro) y Out (actuar sobre los objetivos: exfiltrar, impactar…)."
+    },
+    {
+      "id": "qn02t67",
+      "enunciado": "¿Cuáles son los cuatro vértices del Diamond Model? (elige 4)",
+      "opciones": [
+        {
+          "texto": "Adversary",
+          "correcta": true
+        },
+        {
+          "texto": "Capability",
+          "correcta": true
+        },
+        {
+          "texto": "Infrastructure",
+          "correcta": true
+        },
+        {
+          "texto": "Victim",
+          "correcta": true
+        },
+        {
+          "texto": "Vulnerability",
+          "correcta": false
+        },
+        {
+          "texto": "Timeline",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Diamond Model of Intrusion Analysis (Caltagirone, Pendergast y Betz, 2013): cada evento se describe con adversario, capacidad, infraestructura y víctima."
+    },
+    {
+      "id": "qr1ga40",
+      "enunciado": "En el Diamond Model, ¿qué es el pivoting?",
+      "opciones": [
+        {
+          "texto": "Cambiar de modelo de intrusión a mitad del análisis",
+          "correcta": false
+        },
+        {
+          "texto": "Partir de un vértice conocido para descubrir elementos relacionados en otros vértices",
+          "correcta": true
+        },
+        {
+          "texto": "Mover lateralmente dentro de la red de la víctima",
+          "correcta": false
+        },
+        {
+          "texto": "Rotar las IPs del C2",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, de una IP de infraestructura se pivota a otros dominios, malware (capacidad) o víctimas relacionadas, y así se agrupan eventos."
+    },
+    {
+      "id": "q2lg9i3",
+      "enunciado": "En el Diamond Model, un conjunto de eventos ordenados que describen el flujo de una intrusión se llama…",
+      "opciones": [
+        {
+          "texto": "Activity thread",
+          "correcta": true
+        },
+        {
+          "texto": "Activity group",
+          "correcta": false
+        },
+        {
+          "texto": "Kill chain layer",
+          "correcta": false
+        },
+        {
+          "texto": "Cluster de IOCs",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Activity thread: eventos encadenados de una intrusión. Activity group: agrupación de eventos/threads por similitud (p. ej. mismo adversario probable)."
+    },
+    {
+      "id": "qhbjleg",
+      "enunciado": "Empareja cada modelo con lo que aporta principalmente al análisis",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Cyber Kill Chain",
+          "La secuencia temporal de la intrusión"
+        ],
+        [
+          "Diamond Model",
+          "La relación entre adversario, capacidad, infraestructura y víctima"
+        ],
+        [
+          "MITRE ATT&CK",
+          "La taxonomía detallada del comportamiento adversario"
+        ]
+      ],
+      "explicacion": "Los tres modelos se complementan: secuencia (Kill Chain), relaciones (Diamond) y comportamiento detallado (ATT&CK)."
+    },
+    {
+      "id": "qyjfruz",
+      "enunciado": "En MITRE ATT&CK, ¿qué representa una táctica?",
+      "opciones": [
+        {
+          "texto": "El objetivo del adversario (el «porqué» de una acción)",
+          "correcta": true
+        },
+        {
+          "texto": "La herramienta concreta usada",
+          "correcta": false
+        },
+        {
+          "texto": "El hash del malware",
+          "correcta": false
+        },
+        {
+          "texto": "La implementación exacta observada en un incidente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Táctica = objetivo (p. ej. Persistence, Credential Access). Técnica/subtécnica = cómo lo consigue. Procedimiento = implementación concreta observada."
+    },
+    {
+      "id": "qzbdjpr",
+      "enunciado": "«Un grupo usa Mimikatz para volcar LSASS en un incidente concreto». En ATT&CK, eso es un…",
+      "opciones": [
+        {
+          "texto": "Táctica",
+          "correcta": false
+        },
+        {
+          "texto": "Técnica",
+          "correcta": false
+        },
+        {
+          "texto": "Procedimiento",
+          "correcta": true
+        },
+        {
+          "texto": "Mitigación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es la implementación específica observada (procedimiento) de la técnica OS Credential Dumping, dentro de la táctica Credential Access."
+    },
+    {
+      "id": "qiobeeg",
+      "enunciado": "¿Para qué se usa principalmente ATT&CK en un SOC?",
+      "opciones": [
+        {
+          "texto": "Para catalogar comportamientos de actores y convertirlos en detecciones y hunting",
+          "correcta": true
+        },
+        {
+          "texto": "Para puntuar la severidad de vulnerabilidades",
+          "correcta": false
+        },
+        {
+          "texto": "Para cifrar el tráfico entre sensores",
+          "correcta": false
+        },
+        {
+          "texto": "Para sustituir al SIEM",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es la referencia estándar para mapear TTPs de ransomware o grupos de amenaza y traducirlas en reglas de detección o hipótesis de hunting."
+    },
+    {
+      "id": "qfa10ul",
+      "enunciado": "¿Qué es una «layer» en ATT&CK Navigator?",
+      "opciones": [
+        {
+          "texto": "Un nivel de la Pyramid of Pain",
+          "correcta": false
+        },
+        {
+          "texto": "Una capa sobre la matriz con puntuaciones, colores y metadatos para técnicas",
+          "correcta": true
+        },
+        {
+          "texto": "Una subtécnica de evasión",
+          "correcta": false
+        },
+        {
+          "texto": "Un feed de IOCs exportado en STIX",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Navigator es la herramienta web de MITRE para visualizar la matriz; las layers permiten marcar técnicas (por actor, por cobertura…) y compararlas."
+    },
+    {
+      "id": "qipj483",
+      "enunciado": "¿En qué consiste un gap analysis con ATT&CK?",
+      "opciones": [
+        {
+          "texto": "Buscar huecos en la matriz que MITRE aún no ha documentado",
+          "correcta": false
+        },
+        {
+          "texto": "Contrastar las TTPs de un actor con la cobertura de detección propia para encontrar vacíos prioritarios",
+          "correcta": true
+        },
+        {
+          "texto": "Comparar dos versiones de la matriz",
+          "correcta": false
+        },
+        {
+          "texto": "Medir la latencia de los sensores de red",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se superpone la layer del actor con la de detecciones propias: lo que el actor usa y tú no detectas es el hueco a priorizar."
+    },
+    {
+      "id": "quwvx61",
+      "enunciado": "¿Por qué se dice que ATT&CK recoge comportamiento «comprobado»?",
+      "opciones": [
+        {
+          "texto": "Porque se basa en técnicas observadas en intrusiones reales y documentadas",
+          "correcta": true
+        },
+        {
+          "texto": "Porque cada técnica ha sido probada en laboratorio por MITRE",
+          "correcta": false
+        },
+        {
+          "texto": "Porque solo incluye técnicas con CVE asignado",
+          "correcta": false
+        },
+        {
+          "texto": "Porque lo valida el NIST cada año",
+          "correcta": false
+        }
+      ],
+      "explicacion": "ATT&CK es una base de conocimiento de TTPs vistas en el mundo real, con referencias a informes públicos."
+    }
+  ],
+  "redaccion": []
+}

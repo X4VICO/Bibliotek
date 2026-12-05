@@ -1,0 +1,359 @@
+{
+  "asignatura": "Tecnologías de la Productividad",
+  "asignatura_slug": "tec-productividad",
+  "tema": "3 · Kanban, el productor y nuevas formas de trabajo",
+  "tema_id": "tp_3",
+  "orden": 30,
+  "test": [
+    {
+      "id": "q7i9iuj",
+      "enunciado": "¿Dónde se originó Kanban?",
+      "opciones": [
+        {
+          "texto": "En Toyota, creado por Taiichi Ohno",
+          "correcta": true
+        },
+        {
+          "texto": "En el Manifiesto Ágil de 2001",
+          "correcta": false
+        },
+        {
+          "texto": "En Amazon",
+          "correcta": false
+        },
+        {
+          "texto": "En el PMI",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es una metodología de gestión visual del flujo de trabajo y mejora continua."
+    },
+    {
+      "id": "q2ve9td",
+      "enunciado": "¿Cuáles son principios fundamentales de Kanban? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Visualizar el trabajo en un tablero",
+          "correcta": true
+        },
+        {
+          "texto": "Sistema pull: tomar trabajo nuevo solo cuando hay capacidad",
+          "correcta": true
+        },
+        {
+          "texto": "Limitar el WIP (trabajo en curso)",
+          "correcta": true
+        },
+        {
+          "texto": "Sprints fijos de dos semanas",
+          "correcta": false
+        },
+        {
+          "texto": "Roles obligatorios de Product Owner y ScrumMaster",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Limitar el WIP evita la sobrecarga, muestra cuellos de botella y reduce el lead time."
+    },
+    {
+      "id": "quwygzh",
+      "enunciado": "¿Qué diferencia hay entre un sistema push y uno pull?",
+      "opciones": [
+        {
+          "texto": "En push se empuja el trabajo al equipo; en pull el equipo toma tareas cuando tiene capacidad",
+          "correcta": true
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "En pull el jefe asigna las tareas",
+          "correcta": false
+        },
+        {
+          "texto": "Push solo se usa en Kanban",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Kanban usa el sistema pull."
+    },
+    {
+      "id": "qa3d29f",
+      "enunciado": "Empareja cada cadencia de Kanban con su frecuencia y fin",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Replenishment Meeting",
+          "Semanal: decidir qué entra al flujo"
+        ],
+        [
+          "Daily Stand-up",
+          "Diaria: revisar bloqueos ante el tablero"
+        ],
+        [
+          "Service Delivery Review",
+          "Quincenal: calidad y métricas de flujo"
+        ],
+        [
+          "Operations Review",
+          "Mensual: rendimiento global del sistema"
+        ]
+      ],
+      "explicacion": "Las reuniones de Kanban buscan mantener el flujo."
+    },
+    {
+      "id": "qui5jhw",
+      "enunciado": "¿Qué métricas usa Kanban frente a la velocidad de Scrum?",
+      "opciones": [
+        {
+          "texto": "Lead time y cycle time",
+          "correcta": true
+        },
+        {
+          "texto": "Burndown y velocidad",
+          "correcta": false
+        },
+        {
+          "texto": "ROI y TIR",
+          "correcta": false
+        },
+        {
+          "texto": "KPI y KRI",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Kanban trabaja en flujo continuo; Scrum en iteraciones fijas."
+    },
+    {
+      "id": "qklvxla",
+      "enunciado": "¿Cuál de estas afirmaciones sobre Scrum y Kanban es correcta?",
+      "opciones": [
+        {
+          "texto": "En Kanban se permiten cambios en cualquier momento si hay capacidad; en Scrum no a mitad del Sprint",
+          "correcta": true
+        },
+        {
+          "texto": "Kanban exige roles prescritos",
+          "correcta": false
+        },
+        {
+          "texto": "El tablero de Kanban se reinicia tras cada Sprint",
+          "correcta": false
+        },
+        {
+          "texto": "Scrum trabaja en flujo continuo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El tablero Kanban es persistente; el de Scrum se reinicia en cada Sprint."
+    },
+    {
+      "id": "qxi2623",
+      "enunciado": "¿Qué es Scrumban?",
+      "opciones": [
+        {
+          "texto": "Un híbrido que usa iteraciones y reuniones de Scrum con la visualización, el pull y los límites de WIP de Kanban",
+          "correcta": true
+        },
+        {
+          "texto": "Una versión de Scrum sin Product Owner",
+          "correcta": false
+        },
+        {
+          "texto": "Un tipo de diagrama de Gantt",
+          "correcta": false
+        },
+        {
+          "texto": "Un sinónimo de Waterfall",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Combina lo mejor de ambos marcos."
+    },
+    {
+      "id": "qosbv6l",
+      "enunciado": "Empareja cada área del Triángulo del Talento (PMI) con su contenido",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Liderazgo",
+          "Motivación, comunicación y resolución de conflictos"
+        ],
+        [
+          "Gestión técnica de proyectos",
+          "Planificación, riesgos, cronogramas y alcance"
+        ],
+        [
+          "Gestión estratégica y de negocio",
+          "Visión de mercado y valor para el cliente"
+        ]
+      ],
+      "explicacion": "Un productor eficaz equilibra las tres."
+    },
+    {
+      "id": "qo6riaj",
+      "enunciado": "¿Qué hace el COO en la estructura ejecutiva?",
+      "opciones": [
+        {
+          "texto": "Se ocupa de las operaciones diarias y la eficiencia",
+          "correcta": true
+        },
+        {
+          "texto": "Define la visión y estrategia global",
+          "correcta": false
+        },
+        {
+          "texto": "Gestiona las finanzas y la rentabilidad",
+          "correcta": false
+        },
+        {
+          "texto": "Dirige la seguridad de la información",
+          "correcta": false
+        }
+      ],
+      "explicacion": "CEO: visión y estrategia. CFO: finanzas."
+    },
+    {
+      "id": "qlore75",
+      "enunciado": "¿Qué propone la regla de las dos pizzas de Amazon?",
+      "opciones": [
+        {
+          "texto": "Que un equipo sea tan pequeño que se pueda alimentar con dos pizzas (unas 5–10 personas)",
+          "correcta": true
+        },
+        {
+          "texto": "Que las reuniones incluyan comida",
+          "correcta": false
+        },
+        {
+          "texto": "Que haya dos equipos por proyecto",
+          "correcta": false
+        },
+        {
+          "texto": "Que se hagan dos entregas al mes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El número de Dunbar (unas 150 personas) es el límite de relaciones sociales estables."
+    },
+    {
+      "id": "qpyot55",
+      "enunciado": "Según Daniel Pink, ¿cuáles son los pilares de la motivación intrínseca?",
+      "opciones": [
+        {
+          "texto": "Autonomía, maestría y propósito",
+          "correcta": true
+        },
+        {
+          "texto": "Sueldo, horario y vacaciones",
+          "correcta": false
+        },
+        {
+          "texto": "Control, castigo y recompensa",
+          "correcta": false
+        },
+        {
+          "texto": "Higiene, seguridad y salario",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Herzberg distingue factores higiénicos (evitan insatisfacción) y motivacionales (generan satisfacción)."
+    },
+    {
+      "id": "qsgjez1",
+      "enunciado": "Según la teoría X/Y de McGregor, ¿qué supone la teoría Y?",
+      "opciones": [
+        {
+          "texto": "Que los empleados son automotivados y responsables, así que se les da autonomía",
+          "correcta": true
+        },
+        {
+          "texto": "Que los empleados son perezosos y requieren control estricto",
+          "correcta": false
+        },
+        {
+          "texto": "Que hay que pagar más para motivar",
+          "correcta": false
+        },
+        {
+          "texto": "Que los equipos deben tener dos pizzas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La teoría X supone empleados perezosos que necesitan control."
+    },
+    {
+      "id": "qqnc6jg",
+      "enunciado": "¿Qué es un MVP (Minimum Viable Product)?",
+      "opciones": [
+        {
+          "texto": "Una versión con las características mínimas para satisfacer a los primeros clientes y obtener feedback rápido",
+          "correcta": true
+        },
+        {
+          "texto": "El producto final completo",
+          "correcta": false
+        },
+        {
+          "texto": "El jugador más valioso del equipo",
+          "correcta": false
+        },
+        {
+          "texto": "Un documento de requisitos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Permite validar ideas con poco coste."
+    },
+    {
+      "id": "qrygtxd",
+      "enunciado": "¿Qué principio resume Zero Trust Architecture?",
+      "opciones": [
+        {
+          "texto": "Nunca confiar, siempre verificar",
+          "correcta": true
+        },
+        {
+          "texto": "Confiar en todo lo que está dentro del perímetro",
+          "correcta": false
+        },
+        {
+          "texto": "Bloquear todo el tráfico de Internet",
+          "correcta": false
+        },
+        {
+          "texto": "Confiar en los usuarios veteranos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "No se confía por defecto en ningún usuario o dispositivo, ni siquiera dentro de la red."
+    },
+    {
+      "id": "q8krlzu",
+      "enunciado": "¿Qué es la antifragilidad?",
+      "opciones": [
+        {
+          "texto": "La capacidad de un sistema de beneficiarse del desorden y los errores, saliendo reforzado",
+          "correcta": true
+        },
+        {
+          "texto": "Resistir sin cambiar",
+          "correcta": false
+        },
+        {
+          "texto": "Romperse ante cualquier error",
+          "correcta": false
+        },
+        {
+          "texto": "Un tipo de copia de seguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Va más allá de la robustez: el sistema mejora con el estrés."
+    }
+  ],
+  "redaccion": []
+}

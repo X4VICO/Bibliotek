@@ -1,0 +1,378 @@
+{
+  "asignatura": "Gobernanza, Regulación y Estándares",
+  "asignatura_slug": "gobernanza",
+  "tema": "3 · GRC y SGSI como instrumento de cumplimiento",
+  "tema_id": "gob_b2",
+  "orden": 30,
+  "test": [
+    {
+      "id": "qyn56uu",
+      "enunciado": "Empareja cada componente de GRC con su descripción",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Gobernanza",
+          "Cómo la organización dirige y controla sus actividades"
+        ],
+        [
+          "Gestión de riesgos",
+          "Identificar, evaluar y controlar riesgos"
+        ],
+        [
+          "Cumplimiento",
+          "Respetar leyes, regulaciones y políticas internas"
+        ]
+      ],
+      "explicacion": "El enfoque GRC evita gestionar la seguridad de forma aislada y reduce redundancias."
+    },
+    {
+      "id": "qcg0xr6",
+      "enunciado": "¿En qué norma se basa MAGERIT y quién la desarrolló?",
+      "opciones": [
+        {
+          "texto": "En ISO 31000; la Administración Pública española",
+          "correcta": true
+        },
+        {
+          "texto": "En ISO 9001; la Unión Europea",
+          "correcta": false
+        },
+        {
+          "texto": "En NIST CSF; el gobierno de EE. UU.",
+          "correcta": false
+        },
+        {
+          "texto": "En COBIT; ISACA",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Tiene tres libros: método, catálogo de elementos (activos, amenazas, salvaguardas) y técnicas."
+    },
+    {
+      "id": "qussisx",
+      "enunciado": "¿Qué contiene el Libro 2 de MAGERIT?",
+      "opciones": [
+        {
+          "texto": "El catálogo de activos, amenazas y salvaguardas",
+          "correcta": true
+        },
+        {
+          "texto": "El método de análisis y gestión de riesgos",
+          "correcta": false
+        },
+        {
+          "texto": "Las técnicas y guías de apoyo",
+          "correcta": false
+        },
+        {
+          "texto": "La lista de sanciones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Libro 1: método. Libro 3: técnicas."
+    },
+    {
+      "id": "q7v755j",
+      "enunciado": "¿Qué norma ofrece directrices para identificar, evaluar y tratar riesgos en el contexto de un SGSI?",
+      "opciones": [
+        {
+          "texto": "ISO/IEC 27005",
+          "correcta": true
+        },
+        {
+          "texto": "ISO/IEC 27004",
+          "correcta": false
+        },
+        {
+          "texto": "ISO/IEC 27014",
+          "correcta": false
+        },
+        {
+          "texto": "ISO 14001",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Complementa a ISO 27001, que exige un proceso de riesgos sistemático y documentado."
+    },
+    {
+      "id": "qepejm1",
+      "enunciado": "¿Cuál es la sanción máxima del RGPD?",
+      "opciones": [
+        {
+          "texto": "20 millones de euros o el 4 % del volumen de negocio anual global",
+          "correcta": true
+        },
+        {
+          "texto": "600 000 euros",
+          "correcta": false
+        },
+        {
+          "texto": "1 % de los beneficios",
+          "correcta": false
+        },
+        {
+          "texto": "10 millones de euros sin alternativa",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se aplica a cualquier organización que trate datos de residentes en la UE, esté donde esté."
+    },
+    {
+      "id": "qin8969",
+      "enunciado": "¿Qué principio del RGPD obliga a recoger solo los datos estrictamente necesarios?",
+      "opciones": [
+        {
+          "texto": "Minimización de datos",
+          "correcta": true
+        },
+        {
+          "texto": "Limitación de la finalidad",
+          "correcta": false
+        },
+        {
+          "texto": "Exactitud",
+          "correcta": false
+        },
+        {
+          "texto": "Responsabilidad proactiva",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Limitación de la finalidad: usar los datos solo para los fines declarados."
+    },
+    {
+      "id": "q47kam0",
+      "enunciado": "¿Qué exige el principio de responsabilidad proactiva (accountability, art. 5.2 RGPD)?",
+      "opciones": [
+        {
+          "texto": "Poder demostrar el cumplimiento, no solo cumplir",
+          "correcta": true
+        },
+        {
+          "texto": "Nombrar siempre un CISO",
+          "correcta": false
+        },
+        {
+          "texto": "Cifrar todos los datos",
+          "correcta": false
+        },
+        {
+          "texto": "Notificar cada tratamiento a la AEPD",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El SGSI organiza esa trazabilidad con registros, auditorías, políticas y evidencias."
+    },
+    {
+      "id": "qt3y8d7",
+      "enunciado": "¿Qué medidas recoge el artículo 32 del RGPD? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Pseudonimización y cifrado",
+          "correcta": true
+        },
+        {
+          "texto": "Capacidad de restaurar los servicios a tiempo tras un incidente",
+          "correcta": true
+        },
+        {
+          "texto": "Publicar los datos de los clientes",
+          "correcta": false
+        },
+        {
+          "texto": "Eliminar las copias de seguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También: garantizar CID y resiliencia, y evaluar regularmente la eficacia de las medidas."
+    },
+    {
+      "id": "qb867by",
+      "enunciado": "¿Qué relación hay entre el DPO y el CISO?",
+      "opciones": [
+        {
+          "texto": "El DPO vela por los derechos de protección de datos; el CISO aplica las medidas de seguridad que los garantizan",
+          "correcta": true
+        },
+        {
+          "texto": "Son el mismo cargo",
+          "correcta": false
+        },
+        {
+          "texto": "El CISO supervisa al DPO",
+          "correcta": false
+        },
+        {
+          "texto": "El DPO gestiona los firewalls",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El SGSI debe definir esa relación."
+    },
+    {
+      "id": "q72hv72",
+      "enunciado": "Empareja cada estándar con su ámbito",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "PCI-DSS",
+          "Seguridad de los datos de tarjetas de pago"
+        ],
+        [
+          "SOX",
+          "Controles internos sobre la información financiera (EE. UU.)"
+        ],
+        [
+          "RGPD",
+          "Protección de datos personales en la UE"
+        ],
+        [
+          "LSSI",
+          "Servicios digitales y comercio electrónico"
+        ]
+      ],
+      "explicacion": "Un enfoque GRC integrado armoniza estos requisitos y evita auditorías duplicadas."
+    },
+    {
+      "id": "qt1z8a6",
+      "enunciado": "Según el ENS, un sistema con alguna dimensión de nivel alto (como una historia clínica) se clasifica como…",
+      "opciones": [
+        {
+          "texto": "ALTO",
+          "correcta": true
+        },
+        {
+          "texto": "MEDIO",
+          "correcta": false
+        },
+        {
+          "texto": "BAJO",
+          "correcta": false
+        },
+        {
+          "texto": "Depende del número de usuarios",
+          "correcta": false
+        }
+      ],
+      "explicacion": "MEDIO: ninguna alta y alguna media. BAJO: todas bajas."
+    },
+    {
+      "id": "qn2hopa",
+      "enunciado": "¿Qué tipos de medidas define el ENS?",
+      "opciones": [
+        {
+          "texto": "Organizativas, operacionales y de protección",
+          "correcta": true
+        },
+        {
+          "texto": "Físicas, lógicas y legales",
+          "correcta": false
+        },
+        {
+          "texto": "Preventivas, detectivas y correctivas",
+          "correcta": false
+        },
+        {
+          "texto": "Técnicas y económicas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El proceso de selección equivale a la Declaración de Aplicabilidad (SoA) de ISO 27001."
+    },
+    {
+      "id": "qiow3ri",
+      "enunciado": "¿Qué guía CCN-STIC correlaciona medidas del ENS con controles de ISO 27001:2022?",
+      "opciones": [
+        {
+          "texto": "STIC-825",
+          "correcta": true
+        },
+        {
+          "texto": "STIC-801",
+          "correcta": false
+        },
+        {
+          "texto": "STIC-805",
+          "correcta": false
+        },
+        {
+          "texto": "STIC-140",
+          "correcta": false
+        }
+      ],
+      "explicacion": "STIC-801 define roles del ENS; STIC-805, metodología de riesgos compatible con MAGERIT."
+    },
+    {
+      "id": "qkte3u3",
+      "enunciado": "Según el artículo 20 de NIS2, ¿quién es responsable de las infracciones en gestión de riesgos?",
+      "opciones": [
+        {
+          "texto": "El órgano de dirección, que debe aprobar y supervisar las medidas",
+          "correcta": true
+        },
+        {
+          "texto": "Solo el CISO",
+          "correcta": false
+        },
+        {
+          "texto": "El proveedor de servicios TIC",
+          "correcta": false
+        },
+        {
+          "texto": "Nadie: NIS2 no prevé responsabilidades",
+          "correcta": false
+        }
+      ],
+      "explicacion": "NIS2 exige además notificar incidentes, seguridad en la cadena de suministro y MFA."
+    },
+    {
+      "id": "qkl468i",
+      "enunciado": "¿Qué exige DORA respecto a los proveedores TIC?",
+      "opciones": [
+        {
+          "texto": "Supervisarlos y diversificarlos con una estrategia multivendor",
+          "correcta": true
+        },
+        {
+          "texto": "Usar un único proveedor",
+          "correcta": false
+        },
+        {
+          "texto": "Nada: solo afecta a la propia entidad",
+          "correcta": false
+        },
+        {
+          "texto": "Externalizar toda la seguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "DORA (UE 2022/2554) es de aplicación directa al sector financiero."
+    },
+    {
+      "id": "qv9qjdr",
+      "enunciado": "¿Qué regula el reglamento EHDS?",
+      "opciones": [
+        {
+          "texto": "El intercambio seguro e interoperable de datos de salud en Europa",
+          "correcta": true
+        },
+        {
+          "texto": "La protección de infraestructuras críticas",
+          "correcta": false
+        },
+        {
+          "texto": "Los pagos con tarjeta",
+          "correcta": false
+        },
+        {
+          "texto": "La resiliencia del sector financiero",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Distingue uso primario (asistencia) y secundario (investigación con pseudonimización o anonimización)."
+    }
+  ],
+  "redaccion": []
+}

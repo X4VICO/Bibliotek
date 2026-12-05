@@ -1,0 +1,382 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "9 · Consistencia y replicación",
+  "tema_id": "ecpsd_t9",
+  "orden": 90,
+  "test": [
+    {
+      "id": "qar2234",
+      "enunciado": "¿Cuáles son las razones para replicar? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Disponibilidad",
+          "correcta": true
+        },
+        {
+          "texto": "Fiabilidad",
+          "correcta": true
+        },
+        {
+          "texto": "Rendimiento y escalabilidad",
+          "correcta": true
+        },
+        {
+          "texto": "Eliminar la necesidad de sincronizar",
+          "correcta": false
+        },
+        {
+          "texto": "Reducir el número de nodos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El precio es mantener las copias consistentes; por eso se suelen relajar las garantías."
+    },
+    {
+      "id": "qc61i93",
+      "enunciado": "¿Por qué la consistencia estricta no es implementable?",
+      "opciones": [
+        {
+          "texto": "Requiere propagación instantánea y un reloj global perfecto",
+          "correcta": true
+        },
+        {
+          "texto": "Porque necesita demasiada memoria",
+          "correcta": false
+        },
+        {
+          "texto": "Porque solo funciona con un nodo",
+          "correcta": false
+        },
+        {
+          "texto": "Sí es implementable con NTP",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es un modelo teórico: toda lectura devolvería la última escritura en tiempo real."
+    },
+    {
+      "id": "qdxihkp",
+      "enunciado": "¿Qué diferencia hay entre linealizabilidad y consistencia secuencial?",
+      "opciones": [
+        {
+          "texto": "Ambas imponen un orden global único, pero la linealizabilidad además respeta el tiempo real",
+          "correcta": true
+        },
+        {
+          "texto": "La secuencial respeta el tiempo real y la linealizabilidad no",
+          "correcta": false
+        },
+        {
+          "texto": "Son idénticas",
+          "correcta": false
+        },
+        {
+          "texto": "La linealizabilidad no tiene orden global",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En la secuencial puede haber retraso en la visibilidad mientras el orden sea único y coherente con cada proceso."
+    },
+    {
+      "id": "q4i3bmx",
+      "enunciado": "Empareja cada modelo de consistencia con el multicast que lo implementa",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Secuencial",
+          "Multicast total + FIFO"
+        ],
+        [
+          "Causal",
+          "Multicast causal"
+        ],
+        [
+          "FIFO",
+          "Multicast FIFO"
+        ]
+      ],
+      "explicacion": "En el modelo causal, las escrituras concurrentes pueden verse en órdenes distintos."
+    },
+    {
+      "id": "qozu5xe",
+      "enunciado": "¿Qué garantiza la consistencia eventual?",
+      "opciones": [
+        {
+          "texto": "Que, si dejan de llegar escrituras, todas las réplicas acabarán con el mismo valor",
+          "correcta": true
+        },
+        {
+          "texto": "Que toda lectura devuelve el último valor escrito",
+          "correcta": false
+        },
+        {
+          "texto": "Que nunca hay conflictos",
+          "correcta": false
+        },
+        {
+          "texto": "Que todas las réplicas están siempre sincronizadas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplos: DNS, Dynamo, Dropbox. Los conflictos se resuelven con último timestamp, merge, relojes vectoriales o CRDTs."
+    },
+    {
+      "id": "qsbwfne",
+      "enunciado": "¿En qué se basan los modelos relajados (weak, release, entry)?",
+      "opciones": [
+        {
+          "texto": "En sincronizar solo en puntos concretos (acquire/release al entrar o salir de secciones críticas)",
+          "correcta": true
+        },
+        {
+          "texto": "En propagar cada escritura al instante",
+          "correcta": false
+        },
+        {
+          "texto": "En no sincronizar nunca",
+          "correcta": false
+        },
+        {
+          "texto": "En tener un único servidor",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se propaga solo el estado final, no cada valor intermedio: menos tráfico."
+    },
+    {
+      "id": "q9z5xwp",
+      "enunciado": "Empareja cada modelo centrado en el cliente con su garantía",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Read your writes",
+          "Tras escribir, no leo una versión más antigua"
+        ],
+        [
+          "Monotonic reads",
+          "Mis lecturas nunca retroceden"
+        ],
+        [
+          "Monotonic writes",
+          "Mis escrituras se aplican en el orden en que las hice"
+        ],
+        [
+          "Writes follow reads",
+          "Lo que escribo respeta lo que leí antes"
+        ]
+      ],
+      "explicacion": "Se implementan guardando por cliente un read set y un write set."
+    },
+    {
+      "id": "qtvx243",
+      "enunciado": "Un cliente escribe x = 1 en la réplica A y luego lee x en la réplica B, que aún tiene 0. ¿Qué modelo exige que lea 1?",
+      "opciones": [
+        {
+          "texto": "Read your writes",
+          "correcta": true
+        },
+        {
+          "texto": "Monotonic writes",
+          "correcta": false
+        },
+        {
+          "texto": "Consistencia eventual",
+          "correcta": false
+        },
+        {
+          "texto": "FIFO",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La réplica B debe consultar el write set y actualizarse antes de servir la lectura."
+    },
+    {
+      "id": "q134mjv",
+      "enunciado": "¿Qué es un lease en la propagación de actualizaciones?",
+      "opciones": [
+        {
+          "texto": "Un periodo durante el que el servidor hace push al cliente; al caducar, el cliente pasa a pull",
+          "correcta": true
+        },
+        {
+          "texto": "Un bloqueo exclusivo sobre un fichero",
+          "correcta": false
+        },
+        {
+          "texto": "Una copia permanente de los datos",
+          "correcta": false
+        },
+        {
+          "texto": "Un tipo de multicast",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los leases adaptativos ajustan la duración según la antigüedad del objeto, la frecuencia de acceso y la carga del servidor."
+    },
+    {
+      "id": "qgubdl7",
+      "enunciado": "¿Cuándo es preferible pull a push?",
+      "opciones": [
+        {
+          "texto": "Cuando las lecturas son esporádicas o la frescura no es crítica",
+          "correcta": true
+        },
+        {
+          "texto": "Cuando las lecturas son muy frecuentes",
+          "correcta": false
+        },
+        {
+          "texto": "Cuando el servidor conoce todas las copias",
+          "correcta": false
+        },
+        {
+          "texto": "Siempre",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Push encaja con lecturas frecuentes y necesidad de frescura; pull deja al servidor sin estado."
+    },
+    {
+      "id": "q97kc9n",
+      "enunciado": "En el protocolo remote-write (primary-backup), ¿dónde van las escrituras?",
+      "opciones": [
+        {
+          "texto": "Todas al primario, que las ordena y propaga a las secundarias",
+          "correcta": true
+        },
+        {
+          "texto": "A cualquier réplica",
+          "correcta": false
+        },
+        {
+          "texto": "A la réplica más cercana al cliente",
+          "correcta": false
+        },
+        {
+          "texto": "A todas a la vez sin coordinación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Facilita la consistencia secuencial; si las lecturas también van al primario, se obtiene linealizabilidad."
+    },
+    {
+      "id": "q0xa7df",
+      "enunciado": "Con N réplicas y quórum, ¿qué condiciones deben cumplirse?",
+      "opciones": [
+        {
+          "texto": "NR + NW > N y NW > N/2",
+          "correcta": true
+        },
+        {
+          "texto": "NR + NW < N",
+          "correcta": false
+        },
+        {
+          "texto": "NR = NW = 1",
+          "correcta": false
+        },
+        {
+          "texto": "NW < N/2",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La primera hace que cualquier lectura se solape con cualquier escritura; la segunda, que dos escrituras se solapen siempre."
+    },
+    {
+      "id": "qvcxuel",
+      "enunciado": "Con N = 5 réplicas, ¿cuál de estas configuraciones de quórum es válida?",
+      "opciones": [
+        {
+          "texto": "NR = 2, NW = 4",
+          "correcta": true
+        },
+        {
+          "texto": "NR = 1, NW = 3",
+          "correcta": false
+        },
+        {
+          "texto": "NR = 2, NW = 2",
+          "correcta": false
+        },
+        {
+          "texto": "NR = 3, NW = 2",
+          "correcta": false
+        }
+      ],
+      "explicacion": "2 + 4 = 6 > 5 y 4 > 2,5. En las otras falla alguna de las dos condiciones."
+    },
+    {
+      "id": "q8tlnlq",
+      "enunciado": "¿Qué es ROWA?",
+      "opciones": [
+        {
+          "texto": "Read One, Write All: NR = 1 y NW = N",
+          "correcta": true
+        },
+        {
+          "texto": "Un modelo de consistencia relajada",
+          "correcta": false
+        },
+        {
+          "texto": "Un algoritmo de elección de líder",
+          "correcta": false
+        },
+        {
+          "texto": "Una política de caché del navegador",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lecturas rápidas, pero una escritura falla si alguna réplica no está accesible."
+    },
+    {
+      "id": "q267ytc",
+      "enunciado": "¿Cuántos procesos hacen falta en un grupo plano para tolerar K fallos bizantinos?",
+      "opciones": [
+        {
+          "texto": "K + 1",
+          "correcta": false
+        },
+        {
+          "texto": "2K + 1",
+          "correcta": true
+        },
+        {
+          "texto": "3K",
+          "correcta": false
+        },
+        {
+          "texto": "K",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para K fallos por crash bastan K + 1. Los grupos jerárquicos no toleran fallos bizantinos."
+    },
+    {
+      "id": "qg37go4",
+      "enunciado": "¿Cuál es la tendencia actual en sistemas a gran escala según el tema?",
+      "opciones": [
+        {
+          "texto": "Consistencia eventual para escalar, manteniendo garantías centradas en el cliente",
+          "correcta": true
+        },
+        {
+          "texto": "Consistencia estricta en todos los nodos",
+          "correcta": false
+        },
+        {
+          "texto": "Evitar la replicación",
+          "correcta": false
+        },
+        {
+          "texto": "Un único servidor primario global",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se busca equilibrio entre disponibilidad y consistencia."
+    }
+  ],
+  "redaccion": []
+}

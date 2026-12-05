@@ -1,0 +1,390 @@
+{
+  "asignatura": "Seguridad en bases de datos",
+  "asignatura_slug": "seguridad-bases-de-datos",
+  "tema": "1 · Introducción, OWASP y amenazas",
+  "tema_id": "sbd_t1",
+  "orden": 10,
+  "test": [
+    {
+      "id": "qxp6g1w",
+      "enunciado": "Empareja cada principio de la tríada CIA con un mecanismo típico",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Confidencialidad",
+          "Cifrado y control de autorización"
+        ],
+        [
+          "Integridad",
+          "Hashing, firmas digitales y checksums"
+        ],
+        [
+          "Disponibilidad",
+          "Redundancia, backups y protección DDoS"
+        ]
+      ],
+      "explicacion": "Confidencialidad: solo acceden los autorizados. Integridad: los datos no se alteran sin autorización. Disponibilidad: accesibles cuando se necesitan."
+    },
+    {
+      "id": "qulgyi0",
+      "enunciado": "¿Cuál de estas medidas es de seguridad PASIVA?",
+      "opciones": [
+        {
+          "texto": "Firewall",
+          "correcta": false
+        },
+        {
+          "texto": "Contraseñas robustas",
+          "correcta": false
+        },
+        {
+          "texto": "Copias de seguridad",
+          "correcta": true
+        },
+        {
+          "texto": "Control de accesos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La seguridad activa evita el daño; la pasiva minimiza los efectos tras un incidente y permite recuperarse (backups, SAI, extintores…)."
+    },
+    {
+      "id": "q746be5",
+      "enunciado": "¿Cuál es el orden de preferencia en el tratamiento del riesgo visto en clase?",
+      "opciones": [
+        {
+          "texto": "Evitar → mitigar o transferir → aceptar",
+          "correcta": true
+        },
+        {
+          "texto": "Aceptar → transferir → evitar",
+          "correcta": false
+        },
+        {
+          "texto": "Mitigar → aceptar → evitar",
+          "correcta": false
+        },
+        {
+          "texto": "Transferir → evitar → aceptar",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Primero se intenta evitar; si no se puede, se mitiga o se transfiere a un tercero; si nada es viable, se acepta."
+    },
+    {
+      "id": "qxxi4n7",
+      "enunciado": "Unos documentos internos aparecen indexados en Google. ¿Qué dimensión se ve afectada?",
+      "opciones": [
+        {
+          "texto": "Confidencialidad",
+          "correcta": true
+        },
+        {
+          "texto": "Integridad",
+          "correcta": false
+        },
+        {
+          "texto": "Disponibilidad",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguna, es información pública",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es un incidente de descubrimiento de información: datos que no debían ser públicos quedan expuestos."
+    },
+    {
+      "id": "qdxuwkt",
+      "enunciado": "En Google Dorks, ¿qué diferencia hay entre filetype y ext?",
+      "opciones": [
+        {
+          "texto": "filetype es semántico (tipo de fichero) y ext sintáctico (la extensión de la URL)",
+          "correcta": true
+        },
+        {
+          "texto": "Son sinónimos exactos",
+          "correcta": false
+        },
+        {
+          "texto": "ext busca dentro del texto y filetype en el título",
+          "correcta": false
+        },
+        {
+          "texto": "filetype solo funciona con PDF",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplos: filetype:pdf confidencial, ext:sql contraseña."
+    },
+    {
+      "id": "qrmry1w",
+      "enunciado": "¿Qué es OWASP?",
+      "opciones": [
+        {
+          "texto": "Una empresa que vende firewalls de aplicación web",
+          "correcta": false
+        },
+        {
+          "texto": "Una fundación sin ánimo de lucro que publica recursos abiertos sobre seguridad del software",
+          "correcta": true
+        },
+        {
+          "texto": "Un organismo gubernamental que certifica bases de datos",
+          "correcta": false
+        },
+        {
+          "texto": "Un estándar ISO de gestión de riesgos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Open Worldwide Application Security Project (2001): neutral, gratuito y comunitario. Proyectos: Top 10, Cheat Sheet Series, ASVS, Juice Shop."
+    },
+    {
+      "id": "qr2197a",
+      "enunciado": "¿Qué es OWASP Juice Shop?",
+      "opciones": [
+        {
+          "texto": "Una lista de los 10 riesgos más críticos",
+          "correcta": false
+        },
+        {
+          "texto": "Una aplicación vulnerable a propósito para practicar de forma legal",
+          "correcta": true
+        },
+        {
+          "texto": "Una guía de verificación de requisitos",
+          "correcta": false
+        },
+        {
+          "texto": "Un escáner comercial de vulnerabilidades",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El Top 10 es la lista de riesgos, ASVS los requisitos de verificación y Juice Shop la app vulnerable para practicar."
+    },
+    {
+      "id": "qi2rjql",
+      "enunciado": "Empareja cada SGBD con su puerto TCP por defecto",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "MySQL / MariaDB",
+          "3306"
+        ],
+        [
+          "Microsoft SQL Server",
+          "1433"
+        ],
+        [
+          "Oracle Database",
+          "1521"
+        ],
+        [
+          "PostgreSQL",
+          "5432"
+        ],
+        [
+          "MongoDB",
+          "27017"
+        ]
+      ],
+      "explicacion": "Estos puertos nunca deben estar accesibles desde Internet; Shodan y Censys los rastrean constantemente."
+    },
+    {
+      "id": "ql8f9ea",
+      "enunciado": "¿Cuál es la regla básica para reducir la superficie de exposición?",
+      "opciones": [
+        {
+          "texto": "Lo que no es necesario no debe estar expuesto",
+          "correcta": true
+        },
+        {
+          "texto": "Exponer todo pero con contraseña",
+          "correcta": false
+        },
+        {
+          "texto": "Cambiar los puertos por defecto y ya está",
+          "correcta": false
+        },
+        {
+          "texto": "Instalar siempre la última versión",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El bastionado busca reducir al mínimo los puntos de entrada: red, aplicaciones, cuentas, backups, servidor y personas."
+    },
+    {
+      "id": "q6o541x",
+      "enunciado": "¿Cuál es el orden de las fases de un ataque a una base de datos visto en clase?",
+      "opciones": [
+        {
+          "texto": "Explorar → Acceso → Escalada → Extracción → Ocultación",
+          "correcta": true
+        },
+        {
+          "texto": "Acceso → Explorar → Extracción → Escalada → Ocultación",
+          "correcta": false
+        },
+        {
+          "texto": "Escalada → Acceso → Explorar → Ocultación → Extracción",
+          "correcta": false
+        },
+        {
+          "texto": "Explorar → Extracción → Acceso → Ocultación → Escalada",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se buscan servidores y puertos, se entra por credenciales o vulnerabilidad, se escalan privilegios, se roban datos y se borran rastros."
+    },
+    {
+      "id": "qblwi2m",
+      "enunciado": "En el OWASP Top 10 de 2021 y 2025, ¿qué riesgo ocupa la posición A01?",
+      "opciones": [
+        {
+          "texto": "Inyección",
+          "correcta": false
+        },
+        {
+          "texto": "Pérdida de control de acceso",
+          "correcta": true
+        },
+        {
+          "texto": "Fallos criptográficos",
+          "correcta": false
+        },
+        {
+          "texto": "Configuración incorrecta",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Broken Access Control es A01 en ambas versiones. Inyección baja a A05 en 2025."
+    },
+    {
+      "id": "qy1h7ur",
+      "enunciado": "Una aplicación se conecta a la BBDD con la cuenta root. ¿Qué riesgo del Top 10 ilustra y cómo se corrige?",
+      "opciones": [
+        {
+          "texto": "Control de acceso: crear un usuario propio con solo los privilegios necesarios",
+          "correcta": true
+        },
+        {
+          "texto": "Inyección: usar consultas parametrizadas",
+          "correcta": false
+        },
+        {
+          "texto": "Criptografía: activar TLS",
+          "correcta": false
+        },
+        {
+          "texto": "Registro: activar el general_log",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Principio de mínimo privilegio: CREATE USER 'app_tienda'@'localhost' y GRANT SELECT, INSERT, UPDATE solo sobre su base de datos."
+    },
+    {
+      "id": "qf5uqwi",
+      "enunciado": "Con la consulta SELECT * FROM usuarios WHERE usuario='$u' AND clave='$c', un atacante escribe admin' -- como usuario. ¿Qué ocurre?",
+      "opciones": [
+        {
+          "texto": "Todo lo que sigue a -- queda comentado y se entra como admin sin comprobar la contraseña",
+          "correcta": true
+        },
+        {
+          "texto": "MySQL devuelve un error de sintaxis y no entra",
+          "correcta": false
+        },
+        {
+          "texto": "Se borra la tabla usuarios",
+          "correcta": false
+        },
+        {
+          "texto": "Solo funciona si la contraseña está vacía",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es inyección SQL clásica. Defensa: consultas parametrizadas y validación de entradas."
+    },
+    {
+      "id": "qtk5pxe",
+      "enunciado": "¿Qué lecciones del caso Heartland Payment Systems (2009) se vieron en clase? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Falta de validación de entradas que permitió inyección SQL",
+          "correcta": true
+        },
+        {
+          "texto": "Ausencia de cifrado en tránsito: sniffers capturaron tarjetas en claro",
+          "correcta": true
+        },
+        {
+          "texto": "Uso de credenciales robadas para escalar privilegios",
+          "correcta": true
+        },
+        {
+          "texto": "Un ataque DDoS que tumbó sus servidores",
+          "correcta": false
+        },
+        {
+          "texto": "Un fallo de hardware en el CPD",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Muchos incidentes empiezan por algo tan básico como una inyección SQL o una credencial débil."
+    },
+    {
+      "id": "q9brsbh",
+      "enunciado": "¿Qué capas incluye la defensa en profundidad aplicada a una BBDD? (elige 4)",
+      "opciones": [
+        {
+          "texto": "Red (cortafuegos, puertos cerrados)",
+          "correcta": true
+        },
+        {
+          "texto": "Servidor (bastionado y parches)",
+          "correcta": true
+        },
+        {
+          "texto": "Acceso (usuarios, roles, mínimo privilegio)",
+          "correcta": true
+        },
+        {
+          "texto": "Datos (cifrado, enmascaramiento, copias)",
+          "correcta": true
+        },
+        {
+          "texto": "Un único firewall perimetral bien configurado",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Son varias capas y ninguna basta por sí sola."
+    },
+    {
+      "id": "qbx736n",
+      "enunciado": "En una base de datos en la nube, ¿cómo se reparte la responsabilidad de seguridad?",
+      "opciones": [
+        {
+          "texto": "Toda la tiene el proveedor",
+          "correcta": false
+        },
+        {
+          "texto": "Toda la tiene el cliente",
+          "correcta": false
+        },
+        {
+          "texto": "Es compartida: el proveedor gestiona la infraestructura y el cliente su configuración y datos",
+          "correcta": true
+        },
+        {
+          "texto": "No hay responsabilidad porque está cifrado por defecto",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Riesgo típico en la nube: dejar una BD pública por un error de configuración del cliente."
+    }
+  ],
+  "redaccion": []
+}

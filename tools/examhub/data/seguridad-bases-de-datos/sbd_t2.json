@@ -1,0 +1,382 @@
+{
+  "asignatura": "Seguridad en bases de datos",
+  "asignatura_slug": "seguridad-bases-de-datos",
+  "tema": "2 · Vistas",
+  "tema_id": "sbd_t2",
+  "orden": 20,
+  "test": [
+    {
+      "id": "qnfdnpu",
+      "enunciado": "¿Qué es una vista en SQL?",
+      "opciones": [
+        {
+          "texto": "Una tabla virtual: una consulta SELECT guardada con nombre que no almacena datos propios",
+          "correcta": true
+        },
+        {
+          "texto": "Una copia física de una tabla que se actualiza cada noche",
+          "correcta": false
+        },
+        {
+          "texto": "Un índice que acelera las consultas",
+          "correcta": false
+        },
+        {
+          "texto": "Un usuario con permisos de solo lectura",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sus filas se generan dinámicamente a partir de las tablas que referencia. Aporta independencia lógica."
+    },
+    {
+      "id": "qzwlzey",
+      "enunciado": "¿Para qué dos cosas se usan principalmente las vistas? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Seguridad: limitar qué filas o columnas ve cada usuario",
+          "correcta": true
+        },
+        {
+          "texto": "Simplificar consultas complejas y reutilizarlas",
+          "correcta": true
+        },
+        {
+          "texto": "Hacer copias de seguridad",
+          "correcta": false
+        },
+        {
+          "texto": "Cifrar columnas sensibles",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, una vista sin la columna de sueldo, o una vista que guarda un SELECT con varios JOIN."
+    },
+    {
+      "id": "q107l79",
+      "enunciado": "Con CREATE VIEW clientebarna AS SELECT * FROM clientes WHERE poblacion='barcelona'; (sin CHECK OPTION) se ejecuta INSERT INTO clientebarna VALUES (null,'bezoya','Madrid'). ¿Qué pasa?",
+      "opciones": [
+        {
+          "texto": "Se inserta en la tabla clientes, pero no aparece en la vista",
+          "correcta": true
+        },
+        {
+          "texto": "Da error porque no cumple el WHERE",
+          "correcta": false
+        },
+        {
+          "texto": "Se inserta solo en la vista",
+          "correcta": false
+        },
+        {
+          "texto": "No pasa nada: las vistas son de solo lectura",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La vista no guarda datos: el INSERT va a la tabla. Sin CHECK OPTION no se comprueba el WHERE."
+    },
+    {
+      "id": "q69lttd",
+      "enunciado": "¿Qué hace WITH CHECK OPTION?",
+      "opciones": [
+        {
+          "texto": "Obliga a que toda fila insertada o modificada a través de la vista cumpla su WHERE",
+          "correcta": true
+        },
+        {
+          "texto": "Comprueba la sintaxis de la vista al crearla",
+          "correcta": false
+        },
+        {
+          "texto": "Impide hacer SELECT sobre la vista sin permisos",
+          "correcta": false
+        },
+        {
+          "texto": "Crea un índice sobre la vista",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si la fila no cumple la condición se produce el error 1369 (CHECK OPTION failed)."
+    },
+    {
+      "id": "qr1kpaj",
+      "enunciado": "¿Qué diferencia hay entre WITH CASCADED CHECK OPTION y WITH LOCAL CHECK OPTION?",
+      "opciones": [
+        {
+          "texto": "CASCADED comprueba también las condiciones de las vistas subyacentes; LOCAL solo la de esta vista",
+          "correcta": true
+        },
+        {
+          "texto": "LOCAL comprueba todas las vistas y CASCADED solo la actual",
+          "correcta": false
+        },
+        {
+          "texto": "Son idénticas en MySQL",
+          "correcta": false
+        },
+        {
+          "texto": "CASCADED borra en cascada las filas relacionadas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "CASCADED es el valor por defecto."
+    },
+    {
+      "id": "qtntyc5",
+      "enunciado": "¿Cuáles de estos elementos hacen que una vista NO sea actualizable? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Funciones de agregación (SUM, COUNT, AVG…)",
+          "correcta": true
+        },
+        {
+          "texto": "DISTINCT",
+          "correcta": true
+        },
+        {
+          "texto": "GROUP BY o HAVING",
+          "correcta": true
+        },
+        {
+          "texto": "Un WHERE sencillo sobre una columna",
+          "correcta": false
+        },
+        {
+          "texto": "Seleccionar un subconjunto de columnas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También UNION, ciertos JOIN, ALGORITHM = TEMPTABLE o solo valores literales. Hace falta correspondencia 1:1 entre filas de la vista y de la tabla."
+    },
+    {
+      "id": "q9259xb",
+      "enunciado": "La vista emp_resumen tiene la columna sueldo_emp/12 AS sueldo_mensual. ¿Qué se puede actualizar a través de ella?",
+      "opciones": [
+        {
+          "texto": "nom_emp sí; sueldo_mensual no, porque es una columna derivada (expresión)",
+          "correcta": true
+        },
+        {
+          "texto": "Ambas columnas",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguna: tener una expresión hace la vista no actualizable entera",
+          "correcta": false
+        },
+        {
+          "texto": "Solo sueldo_mensual",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las columnas calculadas no tienen correspondencia directa con una columna de la tabla."
+    },
+    {
+      "id": "q23r37x",
+      "enunciado": "¿Qué requisito adicional hace falta para poder hacer INSERT a través de una vista actualizable?",
+      "opciones": [
+        {
+          "texto": "Que incluya todas las columnas de la tabla base sin valor por defecto (NOT NULL sin DEFAULT)",
+          "correcta": true
+        },
+        {
+          "texto": "Que la vista tenga CHECK OPTION",
+          "correcta": false
+        },
+        {
+          "texto": "Que la vista use ALGORITHM = TEMPTABLE",
+          "correcta": false
+        },
+        {
+          "texto": "Que el usuario tenga permiso sobre la tabla base",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si falta una columna NOT NULL sin DEFAULT aparece el error 1423 (underlying table doesn't have default value)."
+    },
+    {
+      "id": "qwu043o",
+      "enunciado": "Sobre una vista con JOIN de dos tablas, un UPDATE que modifica columnas de ambas tablas a la vez…",
+      "opciones": [
+        {
+          "texto": "Falla con el error 1393 (no se puede modificar más de una tabla base)",
+          "correcta": true
+        },
+        {
+          "texto": "Funciona y modifica las dos",
+          "correcta": false
+        },
+        {
+          "texto": "Funciona solo con CHECK OPTION",
+          "correcta": false
+        },
+        {
+          "texto": "Borra las filas relacionadas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En una join view se puede modificar columnas de una sola tabla por sentencia. Un DELETE sobre la join view falla con el error 1395."
+    },
+    {
+      "id": "qqk9l1h",
+      "enunciado": "¿Soporta MySQL vistas materializadas de forma nativa?",
+      "opciones": [
+        {
+          "texto": "Sí, con CREATE MATERIALIZED VIEW",
+          "correcta": false
+        },
+        {
+          "texto": "No; sí lo hacen PostgreSQL, Oracle o SQL Server (vistas indexadas)",
+          "correcta": true
+        },
+        {
+          "texto": "Solo con el motor MyISAM",
+          "correcta": false
+        },
+        {
+          "texto": "Solo a partir de MySQL 5.5",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Una vista materializada almacena físicamente el resultado: más rendimiento a cambio de tener que mantenerla sincronizada."
+    },
+    {
+      "id": "qxyoajn",
+      "enunciado": "¿Qué permite el privilegio SHOW VIEW?",
+      "opciones": [
+        {
+          "texto": "Ver la definición de la vista (SHOW CREATE VIEW), no sus datos",
+          "correcta": true
+        },
+        {
+          "texto": "Ver los datos de la vista",
+          "correcta": false
+        },
+        {
+          "texto": "Crear vistas nuevas",
+          "correcta": false
+        },
+        {
+          "texto": "Modificar la vista",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para leer los datos hace falta SELECT. Sin SHOW VIEW, SHOW CREATE VIEW da el error 1142."
+    },
+    {
+      "id": "qo4xneu",
+      "enunciado": "¿Cuál es el patrón de seguridad recomendado con vistas?",
+      "opciones": [
+        {
+          "texto": "No dar permisos sobre las tablas, solo SELECT (u otros) sobre vistas que muestran lo permitido",
+          "correcta": true
+        },
+        {
+          "texto": "Dar SELECT sobre todas las tablas y confiar en las vistas",
+          "correcta": false
+        },
+        {
+          "texto": "Crear una vista por cada columna",
+          "correcta": false
+        },
+        {
+          "texto": "Dar permisos de administrador a quien use vistas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, v_emp_publica sin la columna de sueldo y GRANT SELECT solo sobre esa vista."
+    },
+    {
+      "id": "qqhccgm",
+      "enunciado": "Con SQL SECURITY DEFINER (valor por defecto), ¿qué permisos se comprueban sobre las tablas subyacentes?",
+      "opciones": [
+        {
+          "texto": "Los del creador (definidor) de la vista",
+          "correcta": true
+        },
+        {
+          "texto": "Los del usuario que consulta",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguno",
+          "correcta": false
+        },
+        {
+          "texto": "Los de root siempre",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por eso basta con SELECT sobre la vista: se exponen datos filtrados sin dar acceso a la tabla. Con INVOKER se comprueban los permisos del usuario que consulta."
+    },
+    {
+      "id": "qoa5xb9",
+      "enunciado": "Una vista con SQL SECURITY INVOKER da error de permisos a un usuario. Si le das SELECT sobre la tabla base para arreglarlo…",
+      "opciones": [
+        {
+          "texto": "Funciona, pero rompe el objetivo de seguridad: ahora puede leer la tabla completa",
+          "correcta": true
+        },
+        {
+          "texto": "Sigue fallando",
+          "correcta": false
+        },
+        {
+          "texto": "Es la solución correcta y segura",
+          "correcta": false
+        },
+        {
+          "texto": "Se convierte en DEFINER automáticamente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si se quiere exponer solo parte de la tabla, lo adecuado es DEFINER."
+    },
+    {
+      "id": "qng3rtg",
+      "enunciado": "Se ejecuta DROP USER sobre el usuario que definió una vista DEFINER. ¿Qué ocurre al consultarla?",
+      "opciones": [
+        {
+          "texto": "Falla con el error 1449: el definidor no existe",
+          "correcta": true
+        },
+        {
+          "texto": "Funciona con los permisos de root",
+          "correcta": false
+        },
+        {
+          "texto": "Se borra la vista automáticamente",
+          "correcta": false
+        },
+        {
+          "texto": "Pasa a ser INVOKER",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La vista queda «huérfana». Solución: ALTER VIEW … DEFINER = otro_usuario o recrearla."
+    },
+    {
+      "id": "qeahwzm",
+      "enunciado": "Insertas a través de una vista un empleado con cod_dept = 99, que no existe en departamentos. ¿Qué pasa?",
+      "opciones": [
+        {
+          "texto": "Falla por la clave foránea (error 1452): las restricciones de la tabla siguen aplicando",
+          "correcta": true
+        },
+        {
+          "texto": "Se inserta porque la vista ignora las restricciones",
+          "correcta": false
+        },
+        {
+          "texto": "Se crea el departamento 99",
+          "correcta": false
+        },
+        {
+          "texto": "Se inserta con cod_dept NULL",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La vista no salta las restricciones de integridad de la tabla base."
+    }
+  ],
+  "redaccion": []
+}
