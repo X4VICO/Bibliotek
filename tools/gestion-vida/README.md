@@ -17,6 +17,10 @@ Suite de apps estáticas (sin backend, sin cuentas) para llevar el control de co
 3. Trabaja normalmente: añadir, editar y borrar se autoguarda en el navegador al instante.
 4. Pulsa **💾 Guardar** cuando quieras dejarlo escrito en el archivo de verdad (como Ctrl+S). Si nunca has abierto un archivo, "Guardar" te pedirá dónde crear uno ("Guardar como").
 
+## Copia de seguridad completa
+
+En el hub, **💾 Descargar copia completa** baja un único `.xlsx` con las hojas de las cuatro apps a partir de lo que tienen guardado en este navegador. Para recuperarlo, ábrelo desde cualquier app con **📂 Abrir archivo**: cada una lee solo su hoja. Conviene hacerla de vez en cuando, porque si se borran los datos del navegador (limpieza, otro perfil…) lo que no esté en un Excel se pierde.
+
 ## Barra de archivo, botón a botón
 
 - **📄 badge de estado**: nombre del archivo activo y si hay cambios sin guardar (`sin guardar` / `guardado`), o el aviso de reconexión si otra app dejó un archivo vinculado.
@@ -89,6 +93,11 @@ Hoja **"Vida Laboral"** (una fila = una experiencia):
 
 `Fecha final` vacía significa "en curso" (tu empleo actual). La duración de cada experiencia y el total de tu trayectoria se calculan siempre en la app a partir de las fechas — no se guarda como columna, así se evita que quede desactualizada o rota (tu Excel original tenía un `#NUM!` en el puesto sin fecha fin, por calcularla con fórmula).
 
+## Fechas e importes al importar
+
+- Las fechas se aceptan como fecha real de Excel, `aaaa-mm-dd`, `dd/mm/aaaa` o `dd/mm/aa` (siempre **día/mes**, nunca mes/día). La app trabaja en hora local, así que "hoy" es tu día aunque sea de madrugada.
+- Los importes pueden venir como número o como texto: `48`, `48,5 €`, `1.234,56` o `1,234.56`.
+
 ## Ver el CSV "bonito" en Excel
 
 Si exportas en `.csv` en vez de `.xlsx`:
@@ -102,4 +111,15 @@ Si puedes, mejor usa siempre `.xlsx`: ya viene con las hojas separadas y las fec
 
 ## Sobre esta suite
 
-Las cuatro apps comparten exactamente el mismo patrón: Abrir/Guardar/Guardar como en `.xlsx`, fusión de hojas para poder compartir un único Excel entre todas, reconexión automática de archivo entre apps, y autoguardado en `localStorage` mientras trabajas. Todo el código común vive en `assets/js/shared/` (`storage.js`, `io.js`, `filehandle.js`, `template.js`) — si en el futuro se añade una quinta app, reutiliza estos mismos módulos.
+Las cuatro apps comparten exactamente el mismo patrón: Abrir/Guardar/Guardar como en `.xlsx`, fusión de hojas para poder compartir un único Excel entre todas, reconexión automática de archivo entre apps, y autoguardado en `localStorage` mientras trabajas. Todo el código común vive en `assets/js/shared/` — si en el futuro se añade una quinta app, reutiliza estos mismos módulos:
+
+| Módulo | Qué hace |
+|---|---|
+| `storage.js` | Guardado en `localStorage` (`GV_STORE`) |
+| `ui.js` | Helpers comunes: escapado HTML, fechas en hora local, formato de dinero, avisos y ventanas |
+| `io.js` | Leer y escribir Excel/CSV (`GV_IO`), con la conversión de fechas e importes |
+| `sheets.js` | Cómo se escribe cada app en hojas de Excel (`GV_SHEETS`); lo usa también la copia completa |
+| `filehandle.js` | Abrir/guardar sobre el mismo archivo (File System Access API) y reconexión entre apps |
+| `template.js` | Plantilla Excel en blanco |
+
+Librerías externas, con versión fija y comprobación de integridad (SRI): SheetJS 0.20.3 (desde su CDN oficial), Chart.js 4.4.4 y marked 15.0.12.

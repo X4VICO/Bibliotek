@@ -12,7 +12,8 @@
   ];
   let CATEGORIES = DEFAULT_CATEGORIES.map(c=>({...c}));
   const catById = id => CATEGORIES.find(c=>c.id===id) || CATEGORIES[CATEGORIES.length-1];
-  const todayIdx = (new Date().getDay() + 6) % 7; // Lunes=0
+  function currentDayIdx(){ return (new Date().getDay() + 6) % 7; } // Lunes=0
+  let todayIdx = currentDayIdx(); // se actualiza si la pestaña sigue abierta al pasar la medianoche
 
   const LS_SETTINGS = 'planner-semanal:settings';
   const LS_EVENTS = 'planner-semanal:events';
@@ -31,7 +32,13 @@
   const overlay = document.getElementById('overlay');
   const chipsEl = document.getElementById('chips');
   const titleInput = document.getElementById('titleInput');
-  const cardRange = document.getElementById('cardRange');
+  const evDay = document.getElementById('evDay');
+  const evStart = document.getElementById('evStart');
+  const evEnd = document.getElementById('evEnd');
+  const repeatRow = document.getElementById('repeatRow');
+  const repeatDays = document.getElementById('repeatDays');
+  const blockError = document.getElementById('blockError');
+  const hiddenNote = document.getElementById('hiddenNote');
   const cardTitle = document.getElementById('cardTitle');
   const deleteBtn = document.getElementById('deleteBtn');
   const settingsOverlay = document.getElementById('settingsOverlay');
@@ -45,6 +52,44 @@
   const importInput = document.getElementById('importInput');
 
   function pad(n){return n.toString().padStart(2,'0');}
+  // Los colores acaban dentro de atributos style: solo se aceptan #rrggbb.
+  function safeColor(c, fallback){
+    return /^#[0-9a-f]{6}$/i.test(String(c||'')) ? String(c) : (fallback || '#8890A0');
+  }
+  function newEventId(){
+    return 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+  }
+  // Bloques del mismo día que se solapan con [start, end) (sin contar ignoreId).
+  function overlapsOn(day, start, end, ignoreId){
+    return events.some(e=> e.day===day && e.id!==ignoreId && e.start < end && start < e.end);
+  }
+  // Valida bloques que vienen de fuera (archivo importado o localStorage).
+  function sanitizeEvents(list){
+    const catIds = new Set(CATEGORIES.map(c=>c.id));
+    const seen = new Set();
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(ev=>{
+      if(!ev || typeof ev !== 'object') return;
+      const day = Number(ev.day), start = Number(ev.start), end = Number(ev.end);
+      if(!Number.isInteger(day) || day < 0 || day > 6) return;
+      if(!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > 1440 || end <= start) return;
+      if(start % STEP || end % STEP) return;
+      const title = String(ev.title == null ? '' : ev.title).trim().slice(0, 40);
+      if(!title) return;
+      let id = (typeof ev.id === 'string' && ev.id) ? ev.id.slice(0, 64) : newEventId();
+      if(seen.has(id)) id = newEventId();
+      seen.add(id);
+      out.push({id, day, start, end, title, category: catIds.has(ev.category) ? ev.category : 'otro'});
+    });
+    return out;
+  }
+  function validSettings(s){
+    return s && Number.isInteger(s.start) && Number.isInteger(s.end) && s.start >= 0 && s.end <= 24 && s.end > s.start;
+  }
+  // Bloques que no caben (total o parcialmente) en un rango de horas.
+  function outsideRange(start, end){
+    return events.filter(ev=> ev.start < start*60 || ev.end > end*60).length;
+  }
   function timeLabel(mins){
     const h = Math.floor(mins/60), m = mins%60;
     return pad(h)+':'+pad(m);
@@ -102,13 +147,14 @@
     statusEl.textContent = 'cargando…';
     try{
       const raw = localStorage.getItem(LS_SETTINGS);
-      if(raw) settings = JSON.parse(raw);
+      const s = raw ? JSON.parse(raw) : null;
+      if(validSettings(s)) settings = {start:s.start, end:s.end};
     }catch(e){}
+    loadCategories();
     try{
       const raw = localStorage.getItem(LS_EVENTS);
-      events = raw ? JSON.parse(raw) : [];
+      events = sanitizeEvents(raw ? JSON.parse(raw) : []);
     }catch(e){ events = []; }
-    loadCategories();
     showClock();
     buildGrid();
     render();
@@ -136,14 +182,16 @@
     const result = [];
     const seen = new Set();
     saved.forEach(c=>{
-      if(!c || !c.id || seen.has(c.id)) return;
-      const def = DEFAULT_CATEGORIES.find(d=>d.id===c.id);
+      if(!c || !c.id || seen.has(String(c.id))) return;
+      const id = String(c.id).slice(0, 40);
+      const def = DEFAULT_CATEGORIES.find(d=>d.id===id);
+      const label = c.label == null ? '' : String(c.label).trim().slice(0, 18);
       result.push({
-        id: c.id,
-        label: (c.label && String(c.label).trim()) ? String(c.label).trim() : (def ? def.label : 'Otro'),
-        color: c.color || (def ? def.color : '#8890A0')
+        id,
+        label: label || (def ? def.label : 'Otro'),
+        color: safeColor(c.color, def ? def.color : '#8890A0')
       });
-      seen.add(c.id);
+      seen.add(id);
     });
     if(!seen.has('otro')){
       const def = DEFAULT_CATEGORIES.find(d=>d.id==='otro');
@@ -258,13 +306,26 @@
       document.addEventListener('mouseup', onUp);
     });
 
+    // Táctil: un toque corto crea un bloque de 30 min; mantener pulsado (350 ms) y
+    // arrastrar selecciona varias franjas. Si el dedo se mueve antes, es un scroll
+    // normal de la página y no se crea nada.
+    let touchTimer = null, touchMin = null;
+    function cancelTouch(){ clearTimeout(touchTimer); touchTimer = null; touchMin = null; }
+
     col.addEventListener('touchstart', e=>{
       const slot = e.target.closest('.hour-slot');
-      if(!slot) return;
-      startDrag(Number(slot.dataset.minute));
+      if(!slot || e.touches.length > 1){ cancelTouch(); return; }
+      touchMin = Number(slot.dataset.minute);
+      clearTimeout(touchTimer);
+      touchTimer = setTimeout(()=>{
+        touchTimer = null;
+        startDrag(touchMin);
+        if(navigator.vibrate) navigator.vibrate(10);
+      }, 350);
     }, {passive:true});
 
     col.addEventListener('touchmove', e=>{
+      if(touchTimer){ cancelTouch(); return; }   // se está desplazando: dejar hacer scroll
       if(!drag) return;
       e.preventDefault();
       const t = e.touches[0];
@@ -273,7 +334,19 @@
       if(hs && hs.closest('.day-col')===col) moveDrag(Number(hs.dataset.minute));
     }, {passive:false});
 
-    col.addEventListener('touchend', ()=> endDrag());
+    col.addEventListener('touchend', e=>{
+      if(touchTimer){
+        // toque corto sin moverse
+        const min = touchMin;
+        cancelTouch();
+        e.preventDefault();   // evita los mousedown/mouseup simulados (abrían la ventana dos veces)
+        startDrag(min);
+        endDrag();
+        return;
+      }
+      if(drag){ e.preventDefault(); endDrag(); }
+    });
+    col.addEventListener('touchcancel', ()=>{ cancelTouch(); drag = null; paintSelection(); });
   }
 
   function paintSelection(){
@@ -293,20 +366,38 @@
   function render(){
     grid.querySelectorAll('.block-layer').forEach(l=>l.innerHTML='');
     const rh = ROW_H();
+    const rs = settings.start*60, re = settings.end*60;
+    let hidden = 0;
     events.forEach(ev=>{
       const col = grid.querySelector(`.day-col[data-day="${ev.day}"] .block-layer`);
       if(!col) return;
+      if(ev.start < rs || ev.end > re) hidden++;
+      // Solo se dibuja la parte que cae dentro de las horas visibles.
+      const top = Math.max(ev.start, rs), bottom = Math.min(ev.end, re);
+      if(bottom <= top) return;
       const cat = catById(ev.category);
       const div = document.createElement('div');
       div.className = 'block';
-      div.style.top = ((ev.start-settings.start*60)/STEP*rh+1)+'px';
-      div.style.height = ((ev.end-ev.start)/STEP*rh-2)+'px';
+      div.style.top = ((top-rs)/STEP*rh+1)+'px';
+      div.style.height = ((bottom-top)/STEP*rh-2)+'px';
       div.style.background = hexToRgba(cat.color, 0.16);
       div.style.borderLeftColor = cat.color;
+      div.tabIndex = 0;
+      div.setAttribute('role', 'button');
+      div.setAttribute('aria-label', `${ev.title}, ${DAYS[ev.day]} de ${timeLabel(ev.start)} a ${timeLabel(ev.end)}`);
       div.innerHTML = `<b>${escapeHtml(ev.title)}</b><span class="t">${timeLabel(ev.start)}–${timeLabel(ev.end)}</span>`;
       div.addEventListener('click', ()=> openEditCard(ev.id));
+      div.addEventListener('keydown', e=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEditCard(ev.id); }
+      });
       col.appendChild(div);
     });
+    if(hidden){
+      hiddenNote.textContent = `${hidden} bloque${hidden===1?' queda':'s quedan'} fuera (total o parcialmente) del horario visible (${pad(settings.start)}:00–${pad(settings.end)}:00). Cuenta${hidden===1?'':'n'} en el reparto; amplía el rango en Configuración para ver${hidden===1?'lo':'los'}.`;
+      hiddenNote.hidden = false;
+    } else {
+      hiddenNote.hidden = true;
+    }
     renderStats();
   }
 
@@ -345,13 +436,17 @@
       const item = document.createElement('div');
       item.className = 'legend-item';
       const hoursLabel = Number.isInteger(hours) ? hours : hours.toFixed(1);
-      item.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.label} <b>${hoursLabel}h</b>`;
+      item.innerHTML = `<span class="dot" style="background:${safeColor(c.color)}"></span>${escapeHtml(c.label)} <b>${hoursLabel}h</b>`;
       legend.appendChild(item);
     });
   }
 
   // ---------- NOW LINE ----------
   function updateNowLine(){
+    // ¿Ha pasado la medianoche con la pestaña abierta? Rehacer la cuadrícula para
+    // resaltar el día nuevo (buildGrid vuelve a llamar a esta función).
+    const idx = currentDayIdx();
+    if(idx !== todayIdx){ todayIdx = idx; buildGrid(); render(); return; }
     document.querySelectorAll('.now-line').forEach(n=>n.remove());
     const now = new Date();
     const nowMin = now.getHours()*60 + now.getMinutes();
@@ -364,14 +459,19 @@
     col.appendChild(line);
   }
   setInterval(updateNowLine, 60000);
+  // Los temporizadores se ralentizan con la pestaña en segundo plano: al volver, actualizar ya.
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) updateNowLine(); });
 
   // ---------- EVENT MODAL ----------
   function buildChips(){
     chipsEl.innerHTML = '';
     CATEGORIES.forEach(c=>{
-      const chip = document.createElement('div');
+      const chip = document.createElement('button');
+      chip.type = 'button';
       chip.className = 'chip' + (c.id===selectedCategory ? ' active':'');
-      chip.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.label}`;
+      chip.setAttribute('role', 'radio');
+      chip.setAttribute('aria-checked', c.id===selectedCategory ? 'true' : 'false');
+      chip.innerHTML = `<span class="dot" style="background:${safeColor(c.color)}"></span>${escapeHtml(c.label)}`;
       chip.addEventListener('click', ()=>{
         selectedCategory = c.id;
         buildChips();
@@ -393,7 +493,7 @@
     row.dataset.id = cat.id;
     const isLocked = cat.id === 'otro';
     row.innerHTML = `
-      <input type="color" class="label-color" value="${cat.color}" aria-label="Color de ${escapeHtml(cat.label)}">
+      <input type="color" class="label-color" value="${safeColor(cat.color)}" aria-label="Color de ${escapeHtml(cat.label)}">
       <input type="text" class="label-text" value="${escapeHtml(cat.label)}" maxlength="18" placeholder="Nombre de la etiqueta">
       ${isLocked
         ? '<span class="label-locked" title="Esta etiqueta no se puede eliminar: recoge los bloques de etiquetas borradas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>'
@@ -491,13 +591,57 @@
     flashStatus(reassigned>0 ? `guardado (${reassigned} bloque${reassigned===1?'':'s'} → Otro)` : 'guardado', 3000);
   });
 
+  // ---------- VENTANA DEL BLOQUE: día, horas y repetición ----------
+  function populateBlockSelects(){
+    DAYS.forEach((d,i)=>{ const o = document.createElement('option'); o.value = i; o.textContent = d; evDay.appendChild(o); });
+    for(let m = 0; m < 1440; m += STEP){
+      const o = document.createElement('option'); o.value = m; o.textContent = timeLabel(m); evStart.appendChild(o);
+      const o2 = document.createElement('option'); o2.value = m + STEP; o2.textContent = timeLabel(m + STEP); evEnd.appendChild(o2);
+    }
+  }
+  function buildRepeatDays(){
+    const base = Number(evDay.value);
+    // Solo se conservan los días marcados a mano (el día base anterior va deshabilitado y no cuenta).
+    const checked = new Set(Array.from(repeatDays.querySelectorAll('input:checked:not(:disabled)')).map(i=>Number(i.value)));
+    repeatDays.innerHTML = '';
+    DAYS_SHORT.forEach((d,i)=>{
+      const lbl = document.createElement('label');
+      lbl.title = DAYS[i];
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = i;
+      input.checked = i === base || checked.has(i);
+      input.disabled = i === base;
+      const span = document.createElement('span');
+      span.textContent = d;
+      lbl.append(input, span);
+      repeatDays.appendChild(lbl);
+    });
+  }
+  evDay.addEventListener('change', ()=>{ if(!editingId) buildRepeatDays(); });
+
+  function showBlockError(msg){
+    blockError.textContent = msg;
+    blockError.hidden = !msg;
+  }
+
+  function fillBlockCard(day, start, end){
+    evDay.value = day;
+    evStart.value = start;
+    evEnd.value = end;
+    showBlockError('');
+  }
+
   function openCreateCard(day, start, end){
     editingId = null;
     pendingRange = {day, start, end};
     selectedCategory = CATEGORIES[0].id;
     cardTitle.textContent = 'Nuevo bloque';
-    cardRange.textContent = `${DAYS[day]} · ${timeLabel(start)}–${timeLabel(end)}`;
     titleInput.value = '';
+    fillBlockCard(day, start, end);
+    repeatDays.innerHTML = '';
+    buildRepeatDays();
+    repeatRow.hidden = false;
     deleteBtn.style.display = 'none';
     buildChips();
     openOverlay(overlay);
@@ -510,12 +654,21 @@
     pendingRange = {day:ev.day, start:ev.start, end:ev.end};
     selectedCategory = ev.category;
     cardTitle.textContent = 'Editar bloque';
-    cardRange.textContent = `${DAYS[ev.day]} · ${timeLabel(ev.start)}–${timeLabel(ev.end)}`;
     titleInput.value = ev.title;
+    fillBlockCard(ev.day, ev.start, ev.end);
+    repeatRow.hidden = true;
     deleteBtn.style.display = '';
     buildChips();
     openOverlay(overlay);
   }
+
+  // Botón «+»: abre un bloque nuevo de 1 h hoy, en la siguiente media hora (dentro del horario visible).
+  document.getElementById('addBtn').addEventListener('click', ()=>{
+    const now = new Date();
+    let start = Math.ceil((now.getHours()*60 + now.getMinutes()) / STEP) * STEP;
+    if(start < settings.start*60 || start >= settings.end*60) start = settings.start*60;
+    openCreateCard(todayIdx, start, Math.min(start + 60, settings.end*60));
+  });
 
   function openOverlay(el){
     el.classList.add('open');
@@ -531,20 +684,24 @@
 
   document.getElementById('saveBtn').addEventListener('click', ()=>{
     const title = titleInput.value.trim();
-    if(!title || !pendingRange) return;
+    if(!pendingRange) return;
+    if(!title){ showBlockError('Escribe qué vas a hacer.'); titleInput.focus(); return; }
+    const day = Number(evDay.value), start = Number(evStart.value), end = Number(evEnd.value);
+    if(end <= start){ showBlockError('La hora de fin debe ser posterior a la de inicio.'); return; }
+    const days = editingId
+      ? [day]
+      : Array.from(repeatDays.querySelectorAll('input:checked')).map(i=>Number(i.value));
+    if(!days.includes(day)) days.unshift(day);
+    const clash = days.filter(d=> overlapsOn(d, start, end, editingId));
+    if(clash.length){
+      showBlockError(`Se solapa con otro bloque el ${clash.map(d=>DAYS[d].toLowerCase()).join(', ')}. Cambia las horas o los días.`);
+      return;
+    }
     if(editingId){
       const ev = events.find(e=>e.id===editingId);
-      ev.title = title;
-      ev.category = selectedCategory;
+      Object.assign(ev, {title, category: selectedCategory, day, start, end});
     } else {
-      events.push({
-        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
-        day: pendingRange.day,
-        start: pendingRange.start,
-        end: pendingRange.end,
-        title,
-        category: selectedCategory
-      });
+      days.forEach(d=> events.push({id: newEventId(), day: d, start, end, title, category: selectedCategory}));
     }
     render();
     saveEvents();
@@ -601,6 +758,9 @@
       settingsError.style.display = 'block';
       return;
     }
+    const out = outsideRange(s, e);
+    if(out > outsideRange(settings.start, settings.end) &&
+       !confirm(`Con este horario, ${out} bloque${out===1?'':'s'} quedará${out===1?'':'n'} fuera (total o parcialmente) y no se verá${out===1?'':'n'} entero${out===1?'':'s'} en la cuadrícula. No se borra nada. ¿Continuar?`)) return;
     settings = {start:s, end:e};
     saveSettings();
     buildGrid();
@@ -723,8 +883,11 @@
       const link = document.createElement('a');
       link.download = 'horario-semanal.json';
       link.href = url;
+      document.body.appendChild(link);
       link.click();
-      URL.revokeObjectURL(url);
+      link.remove();
+      // Liberar la URL en el mismo instante puede cancelar la descarga en Firefox.
+      setTimeout(()=> URL.revokeObjectURL(url), 10000);
       statusEl.textContent = 'archivo listo';
     }catch(e){
       statusEl.textContent = 'error al generar';
@@ -746,11 +909,13 @@
         const proceed = confirm('Importar este archivo reemplazará tu horario, configuración y etiquetas actuales. ¿Continuar?');
         if(!proceed) return;
 
-        if(data.settings && Number.isFinite(data.settings.start) && Number.isFinite(data.settings.end) && data.settings.end > data.settings.start){
+        if(validSettings(data.settings)){
           settings = {start:data.settings.start, end:data.settings.end};
         }
         CATEGORIES = mergeCategories(data.categories);
-        events = Array.isArray(data.events) ? data.events : [];
+        events = sanitizeEvents(data.events);
+        const skipped = data.events.length - events.length;
+        if(skipped > 0) alert(`Se han descartado ${skipped} bloque${skipped===1?'':'s'} con datos no válidos.`);
 
         saveSettings();
         saveCategories();
@@ -771,6 +936,7 @@
   // ---------- INIT ----------
   applyTheme(loadTheme());
   populateHourSelects();
+  populateBlockSelects();
   loadAll();
   startClock();
 })();

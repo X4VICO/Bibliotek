@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* Misma paleta que la portada de Bibliotek */
+:root {
+  --bg: #0c1220;
+  --bg-alt: #101828;
+  --panel: #141e30;
+  --panel-hi: #1a2740;
+  --line: #263450;
+  --text: #e7edf7;
+  --text-dim: #92a1bd;
+  --text-faint: #5b6b8c;
+  --green: #00d084;
+  --green-dim: #008f5a;
+  --amber: #f5b043;
+  --violet: #b699f0;
+  --red: #e8637a;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(ellipse 1200px 600px at 15% -10%, rgba(0, 208, 132, 0.08), transparent 60%),
+    radial-gradient(ellipse 900px 500px at 100% 10%, rgba(182, 153, 240, 0.06), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 0;
+  flex: 1;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--green);
+}
+
+a { color: var(--green); }
+
+.hidden { display: none !important; }
+
+.back-link {
+  display: inline-block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.back-link:hover { color: var(--green); }
+
+/* Cabecera */
+.hero { margin-bottom: 1.75rem; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: -0.02em;
+  margin: 0.3rem 0 0.5rem;
+}
+.lede { color: var(--text-dim); }
+
+/* Paneles */
+.panel {
+  background: linear-gradient(160deg, var(--panel) 0%, var(--bg-alt) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Resultado */
+.output {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  word-break: break-all;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  min-height: 3.6rem;
+  user-select: all;
+}
+
+.result-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.btn {
+  padding: 0.65rem 1.1rem;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  flex: 1;
+  background: linear-gradient(150deg, var(--green) 0%, var(--green-dim) 100%);
+  color: #022415;
+  box-shadow: 0 8px 20px -8px rgba(0, 208, 132, 0.4);
+}
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text-dim);
+}
+.btn-secondary:hover { color: var(--text); border-color: var(--text-faint); }
+
+/* Medidor */
+.meter {
+  height: 8px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.meter-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.strength-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.entropy { color: var(--text-dim); }
+.crack-time {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.s0 { color: var(--red); }       .meter-fill.s0 { background: var(--red); }
+.s1 { color: #f08a5d; }          .meter-fill.s1 { background: #f08a5d; }
+.s2 { color: var(--amber); }     .meter-fill.s2 { background: var(--amber); }
+.s3 { color: #6ee7a8; }          .meter-fill.s3 { background: #6ee7a8; }
+.s4 { color: var(--green); }     .meter-fill.s4 { background: var(--green); }
+
+/* Pestañas */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.tab {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+.tab:hover { border-color: var(--green); color: var(--green); }
+.tab.active {
+  background: var(--panel-hi);
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 12px rgba(0, 208, 132, 0.25);
+}
+
+/* Opciones */
+.range-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+.range-row strong { color: var(--green); font-family: var(--font-mono); }
+input[type="range"] { width: 100%; accent-color: var(--green); }
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.6rem 1rem;
+}
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+input[type="checkbox"] { accent-color: var(--green); width: 1rem; height: 1rem; }
+
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--font-mono);
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+/* Consejos */
+.tips h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+.tips ul { margin-left: 1.2rem; color: var(--text-dim); font-size: 0.9rem; }
+.tips li { margin-bottom: 0.3rem; }
+
+.footer {
+  text-align: center;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 2rem 0;
+}
+
+/* Aviso emergente */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 1rem);
+  background: var(--panel-hi);
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.toast-error { border-color: var(--red); }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.8rem; }
+  .output { font-size: 1.1rem; }
+}

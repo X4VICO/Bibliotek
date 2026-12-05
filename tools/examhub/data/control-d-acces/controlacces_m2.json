@@ -6,6 +6,7 @@
   "orden": 11,
   "test": [
     {
+      "id": "qz7o5gl",
       "enunciado": "En el modelo DAC (Control de Acceso Discrecional), ¿quién decide los permisos de acceso a un recurso?",
       "opciones": [
         {
@@ -25,9 +26,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En DAC (Discretionary Access Control) el propietario o creador del recurso decide a su criterio quién accede. Es el modelo típico de los permisos de archivos en Windows y Linux."
     },
     {
+      "id": "q6f8ziw",
       "enunciado": "¿Cuál es la principal desventaja del modelo DAC en organizaciones grandes?",
       "opciones": [
         {
@@ -47,9 +49,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Como cada propietario gestiona sus propios recursos, en una organización grande los permisos acaban dispersos e inconsistentes, y se hace muy difícil auditarlos y mantenerlos."
     },
     {
+      "id": "qhygr3t",
       "enunciado": "¿En qué tipo de entorno es más adecuado el modelo MAC (Control de Acceso Obligatorio)?",
       "opciones": [
         {
@@ -69,9 +72,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "MAC (Mandatory Access Control) aplica políticas centrales obligatorias basadas en niveles de clasificación (secreto, confidencial…). Es rígido pero muy seguro: ideal para entornos militares o gubernamentales."
     },
     {
+      "id": "qk2abp8",
       "enunciado": "En el modelo MAC, ¿qué mecanismo controla si un sujeto puede acceder a un objeto?",
       "opciones": [
         {
@@ -91,9 +95,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En MAC cada sujeto tiene una autorización (clearance) y cada objeto una etiqueta de clasificación. El sistema compara ambas según la política central; ni el usuario ni el propietario pueden cambiarlo."
     },
     {
+      "id": "q0t1pra",
       "enunciado": "En el modelo RBAC, ¿cómo obtiene un usuario sus permisos de acceso?",
       "opciones": [
         {
@@ -113,9 +118,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En RBAC los permisos se asignan a roles (p. ej. «Contabilidad») y el usuario los hereda al recibir el rol. No se asignan permisos usuario a usuario."
     },
     {
+      "id": "qx9ikr3",
       "enunciado": "¿Qué ventaja principal aporta el modelo RBAC respecto a la administración de permisos?",
       "opciones": [
         {
@@ -135,9 +141,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Si cambias los permisos de un rol, el cambio se aplica a la vez a todos los usuarios con ese rol. Eso simplifica mucho la administración en organizaciones medianas y grandes."
     },
     {
+      "id": "qyfvvnq",
       "enunciado": "¿Qué es la Segregación de Funciones (SoD) en el contexto del RBAC?",
       "opciones": [
         {
@@ -157,9 +164,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La segregación de funciones (SoD) reparte las tareas críticas entre roles distintos para que nadie pueda completar un proceso sensible solo (p. ej. quien crea un pago no puede aprobarlo). Reduce el fraude y los errores."
     },
     {
+      "id": "qjm25re",
       "enunciado": "En el modelo ABAC, ¿qué tipo de información puede usarse para tomar una decisión de acceso?",
       "opciones": [
         {
@@ -179,9 +187,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "ABAC decide con atributos del usuario (departamento, cargo), del recurso (clasificación), de la acción (leer, borrar) y del contexto (hora, ubicación, dispositivo), evaluados mediante políticas."
     },
     {
+      "id": "q41n7i3",
       "enunciado": "¿Cuál es la principal ventaja del modelo ABAC respecto al RBAC?",
       "opciones": [
         {
@@ -201,9 +210,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Al evaluar atributos y contexto en tiempo real, ABAC permite reglas mucho más finas que RBAC (p. ej. «solo en horario laboral y desde un equipo corporativo»)."
     },
     {
+      "id": "qcaiics",
       "enunciado": "¿Cuál es la principal desventaja del modelo ABAC?",
       "opciones": [
         {
@@ -223,9 +233,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "ABAC es el modelo más complejo: hay que definir, mantener y evaluar muchos atributos y políticas, y eso requiere una infraestructura sólida para gestionarlo."
     },
     {
+      "id": "qs8eczm",
       "enunciado": "¿Cuál de los cuatro modelos ofrece la mayor seguridad en entornos donde la confidencialidad es crítica?",
       "opciones": [
         {
@@ -245,9 +256,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "MAC es el más estricto: las políticas centrales obligatorias impiden que los usuarios compartan información por su cuenta. Por eso es el que mejor protege la confidencialidad."
     },
     {
+      "id": "qjnt7d2",
       "enunciado": "¿Cuál de los cuatro modelos es más adecuado para un entorno empresarial mediano con estructura organizacional bien definida?",
       "opciones": [
         {
@@ -267,9 +279,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Con una estructura de puestos bien definida, RBAC encaja de forma natural (un rol por función), escala bien y es fácil de gestionar. DAC es demasiado disperso, MAC demasiado rígido y ABAC demasiado complejo para ese caso."
     },
     {
+      "id": "qewwcal",
       "enunciado": "El Principio de Mínimo Privilegio establece que:",
       "opciones": [
         {
@@ -289,9 +302,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Mínimo privilegio: cada usuario o proceso recibe solo los permisos imprescindibles para su tarea y nada más. Así se limita el daño si su cuenta se ve comprometida."
     },
     {
+      "id": "qggsxmb",
       "enunciado": "¿Qué son las ACLs (Listas de Control de Acceso) en el contexto de la autorización?",
       "opciones": [
         {
@@ -311,9 +325,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una ACL es una lista asociada a un objeto que indica qué usuarios o grupos pueden hacer qué con él (leer, escribir, ejecutar)."
     },
     {
+      "id": "q6hnect",
       "enunciado": "¿Cuál es el propósito principal de realizar revisiones periódicas de accesos?",
       "opciones": [
         {
@@ -333,9 +348,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Las revisiones periódicas detectan permisos que ya no corresponden (cambios de puesto, bajas, acumulación de privilegios), para retirarlos a tiempo."
     },
     {
+      "id": "qu3tf7b",
       "enunciado": "En términos de escalabilidad, ¿qué modelo escala peor cuando la organización crece significativamente en número de usuarios y recursos?",
       "opciones": [
         {
@@ -355,9 +371,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En DAC cada recurso se gestiona de forma individual por su propietario: cuantos más usuarios y recursos hay, más permisos sueltos que controlar. Por eso es el que peor escala."
     },
     {
+      "id": "qo8yxoa",
       "enunciado": "Un sistema universitario permite el acceso a un examen solo si el usuario es estudiante matriculado en esa asignatura, accede desde la red del campus y durante el horario del examen. ¿Qué modelo de CA representa mejor este escenario?",
       "opciones": [
         {
@@ -377,9 +394,10 @@
           "correcta": true
         }
       ],
-      "explicacion": ""
+      "explicacion": "La decisión combina atributos del usuario (matriculado en la asignatura), del recurso (ese examen) y del contexto (red del campus, horario). Evaluar varios atributos a la vez es justo lo que hace ABAC; un rol no basta."
     },
     {
+      "id": "qz6e2hs",
       "enunciado": "¿Qué normativa europea tiene un impacto directo en la necesidad de implementar controles de acceso robustos para proteger datos personales?",
       "opciones": [
         {
@@ -399,9 +417,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El RGPD (GDPR) obliga a proteger los datos personales de los ciudadanos de la UE con medidas técnicas y organizativas, entre ellas controles de acceso adecuados. PCI DSS, FERPA e HIPAA son normas de EE. UU. o sectoriales."
     },
     {
+      "id": "qvi1456",
       "enunciado": "La gestión de identidades (IdM) permite, entre otras cosas:",
       "opciones": [
         {
@@ -421,9 +440,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La gestión de identidades (IdM) cubre todo el ciclo de vida de una identidad: crear, modificar y eliminar cuentas, y gestionar sus perfiles, roles y credenciales."
     },
     {
+      "id": "qzju3sx",
       "enunciado": "¿Qué diferencia fundamental existe entre el control de acceso físico y el lógico?",
       "opciones": [
         {
@@ -443,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El control físico protege espacios y objetos tangibles (puertas, salas, equipos); el lógico protege sistemas y datos digitales (contraseñas, permisos, cifrado). Se complementan y ninguno es siempre más seguro."
     }
   ],
   "redaccion": [

@@ -1,224 +1,86 @@
-# 🚩 0xFlag - CTF Command Generator
-
-![Version](https://img.shields.io/badge/version-v1.0-brightgreen?style=flat-square)
-![Status](https://img.shields.io/badge/status-Active%20Development-blueviolet?style=flat-square)
-![Python](https://img.shields.io/badge/python-3.8+-blue?style=flat-square&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-orange?style=flat-square)
-
-> [!IMPORTANT]
-> **Nota sobre el origen del proyecto:**
-> Este repositorio es un **fork evolutivo** de un proyecto académico realizado originalmente en grupo para la asignatura de *Introducció a la Programació*.
-> 
-> Aunque la base v1.0 fue un esfuerzo conjunto, las nuevas versiones són mantenidas y desarrolladas actualmente de forma individual con el objetivo de ampliar sus funcionalidades, personalizar la arquitectura y adaptarla a casos de uso profesionales en CTFs reales.
-
----
-
-## 📖 Descripción del Proyecto
-
-**0xFlag** es una herramienta web diseñada para facilitar la vida a los jugadores de **Capture The Flag (CTF)** y estudiantes de ciberseguridad. 
-
-En competiciones o auditorías, recordar la sintaxis exacta de cada herramienta (Nmap, Gobuster, TTY upgrades, etc.) añade una carga cognitiva innecesaria. Este proyecto soluciona ese problema ofreciendo una interfaz gráfica sencilla que **genera automáticamente los comandos complejos** basándose en los parámetros que el usuario necesita, permitiéndole centrarse en la estrategia y no en la memorización.
-
-Su arquitectura fue diseñada desde el principio para ser **modular y totalmente personalizable**, permitiendo a cada usuario añadir sus propios diccionarios de ataque sin tocar el código fuente.
-
-### 👥 Créditos y Autores Originales (v1.0)
-El núcleo inicial de la aplicación fue desarrollado por:
-* Xavier Conde
-* Joel Díaz
-* Oscar Ferre
-* Gerard Soteras
-* Adrià Trillo
-
----
-
-## 🚀 Funcionalidades
-
-Esta herramienta agiliza el proceso en CTFs dividiendo las herramientas en las fases clásicas de una intrusión:
-### 🔍 Reconocimiento
-
-- **Generador Nmap**: Crea comandos rápidos para escaneos TCP/UDP, detección de versiones y scripts de vulnerabilidades.
-- **Discovery**: Generación de comandos para fuzzing web y descubrimiento de directorios (Gobuster, FFUF, Dirsearch).
-
-### 💥 Explotación
-
-- **Reverse Shell**: Generación reactiva e instantánea de Payloads (Bash, PHP, Python, Netcat) y Listeners listos para copiar.
-
-### 🪜 Escalada / Post-Explotación
-
-- **TTY**: Guía paso a paso interactiva para estabilizar una shell básica y convertirla en una terminal completamente funcional.
-
----
-
-## 🛠️ Requisitos Previos
-
-Para ejecutar este proyecto necesitas:
-
-* **Python 3.8** o superior.
-* **Pip** (Gestor de paquetes de Python).
-
----
-
-## ⚙️ Instalación y Ejecución
-
-Sigue estos pasos para desplegar la herramienta en tu entorno local:
-
-### 1. Clonar el repositorio
-```bash
-git clone https://github.com/Pocahontas2025/0xFlag
-cd 0xFlag
-```
-
-### 2. Instalar dependencias
-
-El proyecto utiliza librerías externas para la gestión web. Instálalas con:
-
-```bash
-pip install -r requirements.txt
-```
+# 🚩 0xFlag — Generador de comandos para CTF
 
 > [!NOTE]
-> Librerias que contiene requirements.txt: flask y psutil
+> **Origen del proyecto.** 0xFlag nació como una aplicación de escritorio con Flask (un proyecto
+> académico en grupo para *Introducció a la Programació*). Esta versión es la reescritura a **web
+> estática**: no necesita Python, ni servidor, ni instalación. Vive dentro de
+> [Bibliotek](https://x4vico.github.io/Bibliotek/) en `tools/0xflag/`.
+>
+> **Créditos de la base original (v1.0):** Xavier Conde, Joel Díaz, Oscar Ferré, Gerard Soteras y Adrià Trillo.
 
-### 3. Ejecutar la aplicación
+## 📖 Qué es
 
-Lanza el servidor local ejecutando el punto de entrada principal:
+Una herramienta pensada para **CTFs y prácticas de pentesting**: recordar la sintaxis exacta de cada
+utilidad (Nmap, Gobuster, FFUF, reverse shells, estabilización de TTY, PEASS-ng…) distrae. 0xFlag
+genera esos comandos a partir de unos pocos campos para que te centres en la estrategia.
 
-```bash
-python main.py
-```
+> ⚠️ Úsala solo contra sistemas para los que tengas **autorización** (tus máquinas, laboratorios
+> tipo HTB/THM, CTFs). Es un recordatorio de sintaxis con fines educativos.
 
-### 4. Acceder a la herramienta
+## 🚀 Módulos
 
-Al ejecutar main.py, la terminal te mostrará las interfaces de red detectadas.
+| Fase | Módulo | Qué genera |
+|------|--------|------------|
+| Reconocimiento | **Nmap** | Descubrimiento de hosts, escaneos rápidos/completos, SYN, UDP y de vulnerabilidades, con salida a fichero (`-oN`). |
+| Reconocimiento | **Discovery** | Fuzzing de directorios para Gobuster, FFUF y Dirsearch (con la opción de extensiones correcta en cada uno). |
+| Explotación | **Reverse Shell** | Payloads y listeners para Bash, Netcat, PHP, Python, PowerShell y Socat, con opción de Base64 y URL-encode. |
+| Escalada | **TTY Assistant** | Guía paso a paso para estabilizar una shell a TTY interactiva. |
+| Escalada | **PEASS-ng** | Servidor HTTP en tu máquina y comandos de descarga/ejecución de LinPEAS y WinPEAS en la víctima. |
 
-- Selecciona la interfaz de tu VPN (ej. tun0) para que sea accesible en la red del CTF.
-- Selecciona localhost (127.0.0.1) si quieres mantener la herramienta privada.
+Además hay un **Historial** de los comandos que copias (con búsqueda y filtro por módulo) y una
+**Configuración** global.
 
-Una vez iniciada, abre tu navegador y visita la dirección mostrada (por defecto):
+## ⚙️ Configuración
 
-```
-http://127.0.0.1:5000
-```
+En **Config** guardas tu IP (LHOST), la IP objetivo (RHOST), el puerto y el diccionario por
+defecto. Se guardan en el `localStorage` del navegador y los módulos los precargan solos, así que
+no tienes que reescribirlos en cada pantalla. Nada sale de tu navegador: no hay servidor ni cuentas.
 
-### 5. Vistazo general
-Cuando abras la web, encontraras la página de inicio y acceso directo a las herramientas más usadas.
-También dispones de una cabecera con desplegables que representan 3 de las grandes fases de un CTF.
-Además cuentas con un historial de aquellos comandos que copies, puedas consultarlos en un futuro y una sección de configuración.
+## ▶️ Cómo abrirla
 
-### 6. Configuración en la web
-0xFlag te permite guardar  Tu IP, la del Objetivo y tu Interfaz Preferida para que siempre que uses la herramienta, sea lo más rápida y personal posible. 
-
----
-
-## ⚙️ Personalización y Añadido de Comandos
-
-**0xFlag** es extensible por diseño. Los comandos no están escritos en la aplicación, sino que se generan dinámicamente.
-
-¿Quieres añadir tu escaneo favorito o una nueva técnica de TTY?
-
-1. **Edita el archivo `generate_bins.py`**:
-Abre el archivo en la raíz del proyecto. Verás los diccionarios de configuración (`tty_procedures`,`nmap_scans`, `discovery_tools`...).
-2. **Añade tu entrada**:
-Inserta tu comando siguiendo el formato `clave: valor`. Usa los marcadores `{ip}` o `{url}` donde corresponda.
-
-Ejemplo para añadir un escaneo personalizado:
-
-```python
-"mi_scan_sigiloso": "nmap -sS -T2 -p- {ip} -oN scan_lento.txt"
-```
-
-3. **Regenera los binarios**:
-Ejecuta el script para compilar tus cambios en los archivos `.bin` de la carpeta `data/`:
+Es estática, así que basta con abrirla desde el índice de Bibliotek. Para probarla en local, sirve
+la raíz del repo (el `fetch` de Bibliotek no funciona con `file://`):
 
 ```bash
-python generate_bins.py
+python -m http.server 8080
+# luego: http://localhost:8080/tools/0xflag/index.html
 ```
 
-4. **Reinicia la aplicación**:
-Si tenías `main.py` corriendo, ciérralo y vuélvelo a abrir para que cargue los nuevos cambios.
+## 🛠️ Añadir o cambiar comandos
 
-> [!WARNING]
-> **Sintaxis Python**: Asegúrate de poner las comas , al final de cada línea del diccionario y cerrar correctamente las comillas. Un error aquí impedirá que se generen los archivos.
+Todos los comandos viven en **`js/commands.js`**, en objetos fáciles de editar
+(`nmapDataDB`, `discoveryToolsDB`, `reverseShellsDB`, `peassDB`). Para añadir el tuyo, copia una
+entrada existente y usa los marcadores `{ip}`, `{port}`, `{url}` o `{wordlist}` donde corresponda.
+Al recargar la página aparece; no hay que compilar nada.
 
----
+Ejemplo (un escaneo Nmap propio):
 
-## 📂 Estructura del Proyecto
+```js
+window.nmapDataDB = {
+  // ...
+  mio: "nmap -sS -T2 -p- {ip} -oN scan_lento.txt"
+};
+```
 
-El código sigue una arquitectura modular para facilitar la escalabilidad:
+Para que un nuevo escaneo aparezca en el desplegable, añade también su `<option>` en
+`modules/nmap.html`.
+
+## 📂 Estructura
 
 ```text
-0xFlag/
-├── data/
-│   ├── discovery_tools.bin
-│   ├── nmap_scans.bin
-│   ├── tty_procedures.bin
-│   └── user_config.bin
-├── logs/
-│   └── history.txt
-├── src/
-│   ├── libraries/
-│   │   ├── config_manager.py
-│   │   ├── logger.py
-│   │   ├── utils.py
-│   │   └── __init__.py
-│   ├── static/
-│   │   ├── assets/
-│   │   │   ├── 0xFlag_Logo.png
-│   │   │   ├── 0xFlag_NoBkg.png
-│   │   │   └── favicon.ico
-│   │   ├── css/
-│   │   │   └── styles.css
-│   │   ├── js/
-│   │   │   └── scripts.js
-│   │   └── paletacolores.txt
-│   ├── templates/
-│   │   ├── base.html
-│   │   ├── discovery.html
-│   │   ├── history.html
-│   │   ├── index.html
-│   │   ├── nmap.html
-│   │   ├── reverse.html
-│   │   ├── settings.html
-│   │   └── tty.html
-│   └── app.py
-├── generate_bins.py
-├── main.py
-├── README.md
-└── requirements.txt
+0xflag/
+├── index.html            → Portada con accesos directos
+├── css/styles.css        → Tema cyber (paleta 0xFlag)
+├── js/
+│   ├── commands.js       → Diccionario de comandos (editable)
+│   └── app.js            → Lógica de todos los módulos
+├── modules/
+│   ├── nmap.html  discovery.html  reverse.html
+│   ├── tty.html   peass.html
+│   └── history.html  settings.html
+├── assets/               → Logo y favicon
+└── README.md
 ```
 
----
-
-## 🛠️ Solución de Problemas (FAQ)
-
-### ❌ Error al guardar la configuración ("Permission denied")
-Si al intentar guardar tus ajustes en el apartado **Configuración** recibes un error o la aplicación se cierra, suele ser un problema de **permisos**.
-
-**Causa:**
-Probablemente ejecutaste la herramienta por primera vez usando `sudo` (root), lo que creó el archivo de guardado (`data/user_config.bin`) con permisos de administrador. Si ahora intentas ejecutarla como usuario normal, no tendrás permiso para sobrescribir ese archivo.
-
-**Solución:**
-Tienes dos opciones:
-1.  **Ejecutar siempre con el mismo usuario** (recomendado usar usuario normal, no root, a menos que sea necesario).
-2.  **Borrar el archivo de configuración bloqueado** para que se genere de nuevo con tu usuario actual:
-
-```bash
-sudo rm data/user_config.bin
-
-```
-
-### ❌ Error: ModuleNotFoundError: No module named 'flask'
-
-El entorno no encuentra las librerías necesarias. Asegúrate de haberlas instalado correctamente:
-1. Si usas un entorno virtual (recomendado), actívalo primero:
-
-```bash
-source venv/bin/activate  # Linux/Mac
-# o
-.\venv\Scripts\activate   # Windows
-```
-
-2. Instala las dependencias:
-```bash
-pip install -r requirements.txt
-```
+Las librerías externas (Bootstrap 5.3.2 y Bootstrap Icons 1.10.5) se cargan desde CDN con versión
+fija y comprobación de integridad (SRI).

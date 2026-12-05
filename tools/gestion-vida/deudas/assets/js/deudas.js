@@ -3,7 +3,6 @@ let ITEMS = GV_STORE.get('gv_deudas_items', []);
 let activePersona = 'todos';
 let pendingImportData = null;
 let gvChartInstance = null;
-let toastTimer = null;
 let gvExpanded = new Set();
 let gvSort = { field: 'fecha', dir: 'desc' };
 let gvChartMode = 'mes'; // 'mes' | 'año'
@@ -18,31 +17,6 @@ const GV_XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetm
 const GV_OWN_SHEETS = ['Deudas'];
 
 // ---------- Helpers ----------
-function gvHtmlEsc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function gvFormatDate(iso) {
-  if (!iso) return '—';
-  const [y, m, d] = String(iso).split('-');
-  if (!y || !m || !d) return iso;
-  return `${d}/${m}/${y}`;
-}
-function gvFormatMoney(n) {
-  if (n === null || n === undefined || n === '') return '—';
-  return Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-}
-function gvDaysDiff(fromISO, toISO) { return Math.round((new Date(toISO) - new Date(fromISO)) / 86400000); }
-function gvRowsOrHeader(rows, headers) { if (rows.length) return rows; const o = {}; headers.forEach(h => o[h] = ''); return [o]; }
-function gvToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
-}
-function gvOpenModal(id) { document.getElementById(id).classList.add('open'); }
-function gvCloseModal(id) { document.getElementById(id).classList.remove('open'); }
-function gvRound2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
 
 function gvAllPersonas() {
   return Array.from(new Set(ITEMS.map(i => i.persona).filter(Boolean)));
@@ -63,13 +37,7 @@ function gvSaveState() {
 }
 
 function gvBuildSheetsRows() {
-  const headers = ['Asunto', 'Persona', 'Dirección', 'Cantidad (€)', 'Fecha inicio', 'Fecha límite', 'Pagado', 'Fecha pago', 'Notas'];
-  const rows = ITEMS.map(i => ({
-    'Asunto': i.asunto, 'Persona': i.persona, 'Dirección': i.direccion === 'yo_debo' ? 'Yo debo' : 'Me deben',
-    'Cantidad (€)': i.cantidad, 'Fecha inicio': i.fechaInicio, 'Fecha límite': i.fechaLimite,
-    'Pagado': i.estado === 'pagado' ? 'TRUE' : 'FALSE', 'Fecha pago': i.fechaPago, 'Notas': i.notas
-  }));
-  return { headers, rows };
+  return GV_SHEETS.deudas(ITEMS);
 }
 
 async function gvBuildMergedBuffer(handle) {
@@ -101,7 +69,7 @@ async function gvAdoptHandle(handle) {
   try {
     const file = await handle.getFile();
     const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     ITEMS = gvParseWorkbook(wb);
     gvFileHandle = handle; gvFileName = handle.name; gvDirty = false;
     GV_STORE.set('gv_deudas_items', ITEMS);
@@ -129,7 +97,7 @@ async function gvOpenFile() {
   try {
     const res = await GV_FILE.open({ types: GV_XLSX_TYPES, accept: '.xlsx,.xls' });
     const buf = await res.file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     ITEMS = gvParseWorkbook(wb);
     gvFileHandle = res.handle; gvFileName = res.name; gvDirty = false; gvReconnectHandle = null;
     if (res.handle) GV_FILE.rememberHandle(res.handle);
@@ -203,7 +171,7 @@ function gvComputeStats(filtered) {
   const pendientes = filtered.filter(i => i.estado !== 'pagado');
   const meDeben = gvRound2(pendientes.filter(i => i.direccion === 'me_deben').reduce((s, i) => s + (Number(i.cantidad) || 0), 0));
   const yoDebo = gvRound2(pendientes.filter(i => i.direccion === 'yo_debo').reduce((s, i) => s + (Number(i.cantidad) || 0), 0));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = gvToday();
   const conLimite = pendientes.filter(i => i.fechaLimite).sort((a, b) => a.fechaLimite.localeCompare(b.fechaLimite));
   const futuras = conLimite.filter(i => i.fechaLimite >= today);
   const proxima = futuras.length ? futuras[0] : (conLimite.length ? conLimite[conLimite.length - 1] : null);
@@ -214,7 +182,7 @@ function gvRenderStats(filtered) {
   const s = gvComputeStats(filtered);
   let vHtml = '—', vClass = '';
   if (s.proxima) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = gvToday();
     const days = gvDaysDiff(today, s.proxima.fechaLimite);
     if (days < 0) { vClass = 'bad'; vHtml = 'Vencida'; }
     else if (days <= 15) { vClass = 'warn'; vHtml = `en ${days} días`; }
@@ -419,7 +387,7 @@ function gvRenderTable() {
     return 0;
   });
   gvUpdateSortHeaders();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = gvToday();
 
   document.getElementById('itemsBody').innerHTML = rows.length ? rows.map(i => {
     let estadoHtml;
@@ -473,7 +441,7 @@ function gvOpenItemModal(item) {
   document.getElementById('itemPersona').value = item ? item.persona : (activePersona !== 'todos' ? activePersona : '');
   document.getElementById('itemDireccion').value = item ? item.direccion : 'me_deben';
   document.getElementById('itemCantidad').value = item ? (item.cantidad ?? '') : '';
-  document.getElementById('itemFechaInicio').value = item ? (item.fechaInicio || '') : new Date().toISOString().slice(0, 10);
+  document.getElementById('itemFechaInicio').value = item ? (item.fechaInicio || '') : gvToday();
   document.getElementById('itemFechaLimite').value = item ? (item.fechaLimite || '') : '';
   document.getElementById('itemEstado').value = item ? item.estado : 'pendiente';
   document.getElementById('itemFechaPago').value = item ? (item.fechaPago || '') : '';

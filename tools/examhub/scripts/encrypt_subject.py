@@ -17,6 +17,9 @@ Uso:
     python3 scripts/encrypt_subject.py data/cyberops-associate --password "miclave"
     (no recomendado: la contraseña queda en el historial de la terminal)
 
+    También lee la variable de entorno EXAMHUB_PASSWORD si existe (útil para
+    automatizar sin que la contraseña quede en el historial).
+
 IMPORTANTE:
   - Guarda la contraseña en un sitio seguro (gestor de contraseñas). No hay
     forma de recuperar el contenido si la pierdes.
@@ -56,6 +59,12 @@ def cifrar_archivo(ruta, password):
         return False
 
     test = data.get("test", [])
+    if not all(q.get("id") for q in test):
+        from assign_ids import asignar
+        asignar(ruta)
+        with open(ruta, encoding="utf-8") as f:
+            data = json.load(f)
+        test = data.get("test", [])
     redaccion = data.get("redaccion", [])
     payload = json.dumps({"test": test, "redaccion": redaccion}, ensure_ascii=False).encode("utf-8")
 
@@ -73,14 +82,20 @@ def cifrar_archivo(ruta, password):
         "tema_id": data["tema_id"],
         "orden": data.get("orden", 0),
         "test_count": len(test),
+        # ids de las preguntas en claro (aleatorios): la web los necesita para
+        # el progreso sin tener que descifrar. Ver scripts/assign_ids.py
+        "test_ids": [q.get("id") for q in test] if all(q.get("id") for q in test) else None,
         "redaccion_count": len(redaccion),
         "salt": base64.b64encode(salt).decode("ascii"),
         "iv": base64.b64encode(iv).decode("ascii"),
         "ciphertext": base64.b64encode(ciphertext).decode("ascii"),
     }
 
-    with open(ruta, "w", encoding="utf-8") as f:
+    if nueva["test_ids"] is None:
+        del nueva["test_ids"]
+    with open(ruta, "w", encoding="utf-8", newline="\n") as f:
         json.dump(nueva, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     print(f"  [ok] {ruta} cifrado ({nueva['test_count']} test, {nueva['redaccion_count']} redacción)")
     return True
@@ -96,7 +111,7 @@ def main():
         print(f"No existe la carpeta: {args.carpeta}")
         sys.exit(1)
 
-    password = args.password
+    password = args.password or os.environ.get("EXAMHUB_PASSWORD")
     if not password:
         password = getpass.getpass("Contraseña para esta asignatura: ")
         confirmar = getpass.getpass("Repite la contraseña: ")

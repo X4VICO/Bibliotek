@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de contraseñas - Bibliotek</title>
+  <meta name="description" content="Genera contraseñas y frases de paso seguras directamente en tu navegador. Nada sale de tu dispositivo.">
+  <link rel="icon" type="image/png" href="../../assets/img/bibliotek.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <a href="../../index.html" class="back-link">← Bibliotek</a>
+
+    <header class="hero">
+      <span class="eyebrow">// Herramienta — Ciberseguridad</span>
+      <h1>Generador de contraseñas</h1>
+      <p class="lede">Contraseñas y frases de paso aleatorias generadas en tu navegador con
+        <code>crypto.getRandomValues</code>. No se envía ni se guarda nada.</p>
+    </header>
+
+    <!-- Resultado -->
+    <section class="panel result">
+      <output id="output" class="output" aria-live="polite">—</output>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copyBtn">📋 Copiar</button>
+        <button type="button" class="btn btn-secondary" id="regenBtn" title="Generar otra (Espacio)">🔄 Otra</button>
+        <button type="button" class="btn btn-secondary" id="toggleBtn" aria-pressed="false" title="Ocultar / mostrar">🙈</button>
+      </div>
+
+      <div class="strength">
+        <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+        <div class="strength-info">
+          <span id="strengthLabel" class="strength-label">—</span>
+          <span id="entropyLabel" class="entropy">0 bits</span>
+        </div>
+        <p id="crackTime" class="crack-time"></p>
+      </div>
+    </section>
+
+    <!-- Modo -->
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-mode="password">🔑 Contraseña</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-mode="passphrase">💬 Frase de paso</button>
+    </div>
+
+    <!-- Opciones: contraseña -->
+    <section class="panel options" id="passwordOptions">
+      <label class="range-row">
+        <span>Longitud <strong id="lengthValue">20</strong></span>
+        <input type="range" id="length" min="8" max="64" value="20">
+      </label>
+
+      <div class="checks">
+        <label><input type="checkbox" id="lower" checked> Minúsculas <code>a-z</code></label>
+        <label><input type="checkbox" id="upper" checked> Mayúsculas <code>A-Z</code></label>
+        <label><input type="checkbox" id="digits" checked> Números <code>0-9</code></label>
+        <label><input type="checkbox" id="symbols" checked> Símbolos <code>!@#$%…</code></label>
+        <label><input type="checkbox" id="noAmbiguous"> Sin caracteres confusos <code>0 O l 1 I</code></label>
+      </div>
+      <p class="note">Se garantiza al menos un carácter de cada tipo marcado.</p>
+    </section>
+
+    <!-- Opciones: frase de paso -->
+    <section class="panel options hidden" id="passphraseOptions">
+      <label class="range-row">
+        <span>Palabras <strong id="wordsValue">6</strong></span>
+        <input type="range" id="words" min="4" max="12" value="6">
+      </label>
+
+      <div class="checks">
+        <label>Separador
+          <select id="separator">
+            <option value="-">guion ( - )</option>
+            <option value=".">punto ( . )</option>
+            <option value="_">guion bajo ( _ )</option>
+            <option value=" ">espacio</option>
+            <option value="">ninguno</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="capitalize"> Primera letra en mayúscula</label>
+        <label><input type="checkbox" id="addNumber"> Añadir un número al final</label>
+      </div>
+      <p class="note">Lista de 7776 palabras de la <a href="https://www.eff.org/dice" target="_blank" rel="noopener">EFF</a>:
+        cada palabra aporta ~12,9 bits. Más fácil de recordar y teclear que una contraseña aleatoria.</p>
+    </section>
+
+    <section class="panel tips">
+      <h2>Buenas prácticas</h2>
+      <ul>
+        <li>Una contraseña distinta para cada sitio: guárdalas en un gestor (Bitwarden, KeePassXC…).</li>
+        <li>Para la contraseña maestra del gestor, mejor una frase de paso de 6+ palabras.</li>
+        <li>Activa el segundo factor (2FA) siempre que puedas.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© XAVICO - Bibliotek</footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/generator.js"></script>
+</body>
+</html>

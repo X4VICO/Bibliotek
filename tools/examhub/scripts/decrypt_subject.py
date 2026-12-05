@@ -7,6 +7,7 @@ encrypt_subject.py (usando la misma o distinta contraseña).
 
 Uso:
     python3 scripts/decrypt_subject.py data/cyberops-associate
+    (pide la contraseña oculta, o la lee de la variable EXAMHUB_PASSWORD)
 """
 import sys
 import os
@@ -57,8 +58,9 @@ def descifrar_archivo(ruta, password):
         "redaccion": payload["redaccion"],
     }
 
-    with open(ruta, "w", encoding="utf-8") as f:
+    with open(ruta, "w", encoding="utf-8", newline="\n") as f:
         json.dump(nueva, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     print(f"  [ok] {ruta} descifrado")
     return True
@@ -74,7 +76,7 @@ def main():
         print(f"No existe la carpeta: {args.carpeta}")
         sys.exit(1)
 
-    password = args.password or getpass.getpass("Contraseña: ")
+    password = args.password or os.environ.get("EXAMHUB_PASSWORD") or getpass.getpass("Contraseña: ")
 
     archivos = [
         os.path.join(args.carpeta, f)

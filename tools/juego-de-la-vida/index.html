@@ -15,12 +15,13 @@
         Volver a Bibliotek
       </a>
       <h1>/ Juego de la Vida</h1>
-      <p>Simulación de autómata celular de Conway. Haz clic en la cuadrícula para dibujar o borrar células.</p>
+      <p>Simulación del autómata celular de Conway. Dibuja o borra células tocando o arrastrando sobre la cuadrícula (con la simulación en pausa), o carga un patrón clásico.</p>
     </header>
 
     <div class="stats-bar">
       <div>Generación: <span id="genCount">0</span></div>
       <div>Población: <span id="popCount">0</span></div>
+      <div id="statusMsg" class="status"></div>
     </div>
 
     <div class="canvas-container">
@@ -32,6 +33,26 @@
       <button id="stepBtn" class="btn">⏭️ Paso</button>
       <button id="randomBtn" class="btn">🎲 Aleatorio</button>
       <button id="clearBtn" class="btn danger">🧹 Limpiar</button>
+    </div>
+
+    <div class="controls">
+      <label class="control speed-control">
+        <span>🐢 Velocidad 🐇</span>
+        <input type="range" id="speedInput" min="40" max="500" step="20" value="340">
+      </label>
+      <label class="control">
+        <span class="sr-only">Cargar patrón</span>
+        <select id="patternSelect" class="btn">
+          <option value="">🧬 Patrones…</option>
+          <option value="glider">Planeador (glider)</option>
+          <option value="lwss">Nave ligera (LWSS)</option>
+          <option value="blinker">Parpadeador</option>
+          <option value="toad">Sapo</option>
+          <option value="beacon">Faro</option>
+          <option value="block">Bloque</option>
+          <option value="pulsar">Púlsar</option>
+        </select>
+      </label>
       <a href="./juego_de_la_vida.py" download="juego_de_la_vida.py" class="btn download">🐍 Descargar .py</a>
     </div>
   </div>

@@ -360,3 +360,76 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Enlace de vuelta a la portada de Bibliotek */
+.back-bibliotek { display: block; width: fit-content; margin: 0 auto 1rem; text-decoration: none; }
+
+/* ---------- Utilidad: ocultar zonas del juego ---------- */
+.hidden { display: none !important; }
+
+/* ---------- Selección por toque / teclado ---------- */
+.layer-card.selected {
+  border-color: var(--cyan);
+  background: linear-gradient(160deg, var(--panel-hi) 0%, var(--bg-alt) 100%);
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45), 0 8px 20px -10px rgba(34, 211, 238, 0.5);
+  transform: translateY(-2px);
+}
+.slot { cursor: pointer; }
+.layer-card:focus-visible,
+.slot:focus-visible,
+.flip-card:focus-visible,
+.proto-opt:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+/* En pantallas táctiles el banco necesita un área mínima para poder soltar/devolver */
+.pool-grid { min-height: 52px; }
+
+/* ---------- Ronda de protocolos ---------- */
+.proto-question {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0.4rem 0 1.1rem;
+  line-height: 1.35;
+}
+.proto-name {
+  color: var(--magenta);
+  font-family: var(--font-mono);
+  background: rgba(255, 93, 168, 0.1);
+  border: 1px solid rgba(255, 93, 168, 0.35);
+  border-radius: 7px;
+  padding: 0.05rem 0.45rem;
+}
+.proto-options { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+@media (min-width: 520px) { .proto-options { grid-template-columns: 1fr 1fr; } }
+.proto-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  background: linear-gradient(160deg, var(--panel) 0%, var(--bg-alt) 100%);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.proto-opt:hover:not(:disabled) { border-color: var(--magenta); transform: translateY(-2px); }
+.proto-opt:disabled { cursor: default; }
+.proto-opt-n {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--bg);
+  background: var(--cyan);
+  border-radius: 5px;
+  padding: 0.15rem 0.45rem;
+}
+.proto-opt.correct { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+.proto-opt.wrong { border-color: var(--red); background: rgba(255, 92, 114, 0.1); opacity: 0.7; animation: shake 0.35s ease; }

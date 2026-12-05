@@ -6,6 +6,7 @@
   "orden": 1,
   "test": [
     {
+      "id": "q7do056",
       "enunciado": "¿En qué capas del modelo OSI opera un firewall stateful inspection?",
       "opciones": [
         {
@@ -25,9 +26,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El firewall stateful mira las cabeceras de red (IPs, capa 3) y de transporte (puertos y estado TCP, capa 4) y lleva un registro de las conexiones. No inspecciona el contenido de aplicación (capa 7)."
     },
     {
+      "id": "qojtz5y",
       "enunciado": "Un firewall stateful mantiene una tabla de estado. ¿Qué información contiene?",
       "opciones": [
         {
@@ -47,9 +49,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "La tabla de estado identifica cada conexión por su 5-tupla (IP origen, IP destino, puerto origen, puerto destino y protocolo) y su estado. Así solo deja pasar el tráfico de vuelta de conexiones legítimas."
     },
     {
+      "id": "q9eif2v",
       "enunciado": "¿Cuál es la regla implícita que todo firewall aplica al final de su lista de reglas?",
       "opciones": [
         {
@@ -69,9 +72,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Al final de toda lista de reglas hay un «deny all» implícito: si un paquete no coincide con ninguna regla, se bloquea. Es el principio de denegar por defecto."
     },
     {
+      "id": "qyen8nl",
       "enunciado": "¿Por qué las reglas de un firewall deben ordenarse de más específica a más genérica?",
       "opciones": [
         {
@@ -91,9 +95,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Las reglas se evalúan de arriba abajo y se aplica la primera que coincide. Si una regla genérica va antes, captura el tráfico y la específica que hay debajo nunca llega a aplicarse (regla «tapada»)."
     },
     {
+      "id": "qh36vec",
       "enunciado": "¿Qué tipo de firewall podría detectar un ataque de inyección SQL dentro de una petición HTTP válida?",
       "opciones": [
         {
@@ -113,9 +118,10 @@
           "correcta": true
         }
       ],
-      "explicacion": ""
+      "explicacion": "Una inyección SQL va dentro de una petición HTTP correcta a nivel de red y transporte: solo un firewall que inspecciona la capa de aplicación (NGFW o WAF) puede ver el contenido malicioso."
     },
     {
+      "id": "qjtv8ad",
       "enunciado": "En una arquitectura DMZ con doble firewall, ¿qué zonas separa el firewall interno?",
       "opciones": [
         {
@@ -135,9 +141,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Con dos firewalls, el externo separa Internet de la DMZ y el interno separa la DMZ de la LAN. Así, aunque caiga un servidor de la DMZ, aún queda una barrera hasta la red interna."
     },
     {
+      "id": "qp1774t",
       "enunciado": "¿Cuál de los siguientes servicios es típico desplegar en una DMZ?",
       "opciones": [
         {
@@ -157,9 +164,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "En la DMZ van los servicios que deben ser accesibles desde Internet (web pública, correo, DNS público). Las bases de datos, el AD y los ficheros internos se quedan en la LAN, protegidos."
     },
     {
+      "id": "q6axcgw",
       "enunciado": "¿Qué ventaja aporta usar firewalls de distinto fabricante en una arquitectura de doble firewall?",
       "opciones": [
         {
@@ -179,9 +187,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Si los dos firewalls son del mismo fabricante, una misma vulnerabilidad o un mismo error de configuración puede tumbar ambos. Con fabricantes distintos, el atacante necesita dos exploits diferentes."
     },
     {
+      "id": "qbx8m23",
       "enunciado": "¿Qué protocolo usa un enlace troncal (trunk link) para identificar a qué VLAN pertenece cada trama?",
       "opciones": [
         {
@@ -201,9 +210,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "802.1Q añade a la trama Ethernet una etiqueta (tag) de 4 bytes con el ID de VLAN, para que el switch del otro extremo del trunk sepa a qué VLAN pertenece. STP evita bucles, 802.11 es WiFi y LACP agrega enlaces."
     },
     {
+      "id": "qxm37e6",
       "enunciado": "¿Cuál es el principal beneficio de seguridad de segmentar la red con VLANs?",
       "opciones": [
         {
@@ -223,9 +233,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Cada VLAN es un dominio de broadcast separado: ataques de capa 2 como el ARP spoofing o el MAC flooding quedan confinados en su VLAN, y para pasar a otra hay que atravesar un router o firewall con reglas."
     },
     {
+      "id": "q9xlczr",
       "enunciado": "¿Qué ataque explota la ausencia de autenticación en ARP para comprometer una VLAN?",
       "opciones": [
         {
@@ -245,9 +256,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "ARP no autentica: cualquier equipo puede responder «esa IP soy yo» con su MAC. El ARP spoofing envenena así las cachés ARP para interceptar el tráfico (MitM)."
     },
     {
+      "id": "q8mzny0",
       "enunciado": "¿Qué función tiene el DHCP Snooping en la seguridad de una red con VLANs?",
       "opciones": [
         {
@@ -267,9 +279,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "DHCP Snooping solo acepta respuestas DHCP de puertos de confianza (bloquea servidores DHCP falsos) y construye una tabla IP–MAC–puerto–VLAN que luego usan DAI e IP Source Guard."
     },
     {
+      "id": "qf55no4",
       "enunciado": "¿Qué ocurre si un enlace troncal entre dos switches queda saturado?",
       "opciones": [
         {
@@ -289,9 +302,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un trunk lleva el tráfico de varias VLANs por el mismo enlace físico: si se satura, todas las VLANs que pasan por él sufren a la vez."
     },
     {
+      "id": "q3tj8az",
       "enunciado": "¿Cuál es la diferencia entre una regla con acción deny y una con acción drop en un firewall?",
       "opciones": [
         {
@@ -311,9 +325,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Deny/reject rechaza el paquete avisando al emisor (un RST o un ICMP unreachable); drop lo descarta en silencio, así el atacante no sabe si el puerto existe y el escaneo se ralentiza."
     },
     {
+      "id": "qfxiw3w",
       "enunciado": "¿Cómo se mitiga el ataque de VLAN Hopping?",
       "opciones": [
         {
@@ -333,9 +348,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "El VLAN hopping se aprovecha de la negociación automática de trunks (DTP) y del doble etiquetado sobre la VLAN nativa. Se evita forzando los puertos de usuario en modo acceso, desactivando DTP y usando una VLAN nativa sin uso."
     },
     {
+      "id": "qnvqi1x",
       "enunciado": "¿Qué significa aplicar el principio de mínimo privilegio en el diseño de reglas de un firewall?",
       "opciones": [
         {
@@ -355,9 +371,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Mínimo privilegio en un firewall: solo se permite lo imprescindible (orígenes, destinos y puertos concretos) y todo lo demás se deniega. No significa tener pocas reglas."
     },
     {
+      "id": "q7ct9fe",
       "enunciado": "Un servidor web en la DMZ es comprometido. ¿Qué impide al atacante acceder directamente a la LAN?",
       "opciones": [
         {
@@ -377,9 +394,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Es justo para lo que sirve la DMZ: el firewall interno no deja que la DMZ inicie conexiones hacia la LAN salvo las imprescindibles, así que el servidor comprometido no puede saltar a la red interna."
     },
     {
+      "id": "q7ns82j",
       "enunciado": "¿En qué se diferencia un packet filter de un stateful firewall ante un paquete TCP ACK sin sesión previa?",
       "opciones": [
         {
@@ -399,9 +417,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Un packet filter evalúa cada paquete por separado (IP y puerto): si el puerto está permitido, deja pasar el ACK. El stateful ve que ese ACK no pertenece a ninguna conexión de su tabla y lo bloquea."
     },
     {
+      "id": "qg8nnnx",
       "enunciado": "¿Cuál de las siguientes es una buena práctica en la gestión continua de reglas de un firewall?",
       "opciones": [
         {
@@ -421,9 +440,10 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Con el tiempo se acumulan reglas obsoletas o demasiado permisivas; revisarlas y limpiarlas periódicamente reduce la superficie de ataque. Las reglas any/any y desactivar los logs van en contra de la seguridad."
     },
     {
+      "id": "qk4vfim",
       "enunciado": "¿Qué capa del modelo OSI inspeccionan las ACLs aplicadas entre VLANs en un router o switch de capa 3?",
       "opciones": [
         {
@@ -443,7 +463,7 @@
           "correcta": false
         }
       ],
-      "explicacion": ""
+      "explicacion": "Las ACLs del router o switch de capa 3 filtran por campos de capa 3 y 4: IPs de origen y destino, protocolo y puertos. No ven el contenido de aplicación."
     }
   ],
   "redaccion": [

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Montando modelo OSI</title>
+<title>Montando modelo OSI - Bibliotek</title>
+<link rel="icon" type="image/png" href="../../assets/img/bibliotek.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./css/style.css">
@@ -19,6 +20,7 @@
   <!-- ================= VISTA DE ESTUDIO ================= -->
   <section id="studyView" class="view">
     <header class="hero">
+      <a href="../../index.html" class="btn btn-ghost back-bibliotek">← Bibliotek</a>
       <span class="eyebrow">// Proyecto independiente — Redes</span>
       <h1>Montando modelo OSI</h1>
       <p class="lede">Repasa las 7 capas tocando cada tarjeta para que se den la vuelta. Cuando te las sepas, móntalas en orden contra reloj.</p>
@@ -37,12 +39,13 @@
     <header class="hero hero-compact">
       <button class="btn btn-ghost" id="backBtn">← Repasar capas</button>
       <h1>Montando modelo OSI</h1>
-      <p class="lede">Arrastra cada capa a su posición correcta antes de que se acabe el tiempo.</p>
+      <p class="lede" id="gameLede">Coloca cada capa en su posición correcta antes de que se acabe el tiempo.</p>
     </header>
 
     <div class="hud">
       <div class="hud-item">Ronda <strong id="round">1</strong>/<span id="totalRounds">3</span></div>
       <div class="hud-item">Puntos <strong id="score">0</strong></div>
+      <div class="hud-item">Récord <strong id="best">0</strong></div>
       <div class="hud-item">Vidas <span class="hearts" id="hearts">♥ ♥ ♥</span></div>
       <div class="hud-wide">
         <div class="timer-track"><div id="timerFill"></div></div>
@@ -51,20 +54,30 @@
 
     <div class="game-area">
       <div>
-        <div class="pool-title">Capas disponibles (orden aleatorio)</div>
-        <div class="pool-grid" id="pool"></div>
+        <!-- Ronda de montaje -->
+        <div id="stackArea">
+          <div class="pool-title">Capas disponibles — toca una y luego su hueco, o arrástrala</div>
+          <div class="pool-grid" id="pool"></div>
 
-        <div class="pool-title spaced">Orden: capa 7 (aplicación) arriba → capa 1 (física) abajo</div>
-        <div class="slots" id="slots"></div>
+          <div class="pool-title spaced">Orden: capa 7 (aplicación) arriba → capa 1 (física) abajo</div>
+          <div class="slots" id="slots"></div>
+        </div>
+
+        <!-- Ronda de protocolos -->
+        <div id="protoArea" class="hidden">
+          <div class="pool-title">Protocolo <strong id="protoIdx">1</strong>/<span id="protoTotal">5</span></div>
+          <div class="proto-question">¿A qué capa pertenece <span id="protoName" class="proto-name">—</span>?</div>
+          <div class="proto-options" id="protoOptions"></div>
+        </div>
       </div>
 
       <div class="hint-panel">
-        <div class="hp-title">Pista de la capa seleccionada</div>
+        <div class="hp-title">Pista</div>
         <p id="hintText">Toca o arrastra una ficha para ver aquí su función y ejemplos.</p>
       </div>
     </div>
 
-    <div class="actions">
+    <div class="actions" id="stackActions">
       <button class="btn btn-secondary" id="checkBtn">Comprobar orden</button>
       <button class="btn btn-secondary" id="resetRoundBtn">Reiniciar ronda</button>
     </div>

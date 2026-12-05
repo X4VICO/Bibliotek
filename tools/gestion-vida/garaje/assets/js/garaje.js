@@ -4,7 +4,6 @@ let VEHICULOS = GV_STORE.get('gv_garaje_vehiculos', []);
 let activeVehicle = 'todos';
 let pendingImportData = null;
 let gvChartInstance = null;
-let toastTimer = null;
 let gvExpanded = new Set();
 let gvSort = { field: 'fecha', dir: 'desc' };
 let gvChartMode = 'mes'; // 'mes' | 'año'
@@ -15,37 +14,7 @@ let gvFileName = null;     // nombre a mostrar en la UI
 let gvDirty = false;       // hay cambios sin guardar en el archivo activo
 
 // ---------- Helpers ----------
-function gvHtmlEsc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-const gvAttrEsc = gvHtmlEsc;
 
-function gvFormatDate(iso) {
-  if (!iso) return '—';
-  const [y, m, d] = String(iso).split('-');
-  if (!y || !m || !d) return iso;
-  return `${d}/${m}/${y}`;
-}
-function gvFormatMoney(n) {
-  if (n === null || n === undefined || n === '') return '—';
-  return Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-}
-function gvDaysDiff(fromISO, toISO) {
-  return Math.round((new Date(toISO) - new Date(fromISO)) / 86400000);
-}
-function gvRowsOrHeader(rows, headers) {
-  if (rows.length) return rows;
-  const o = {}; headers.forEach(h => o[h] = ''); return [o];
-}
-function gvToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
-}
-function gvOpenModal(id) { document.getElementById(id).classList.add('open'); }
-function gvCloseModal(id) { document.getElementById(id).classList.remove('open'); }
 
 function gvAllVehicleNames() {
   const set = new Set(VEHICULOS.map(v => v.nombre));
@@ -53,13 +22,10 @@ function gvAllVehicleNames() {
   return Array.from(set).filter(Boolean);
 }
 
-function gvRound2(n) {
-  return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
-}
 
 function gvVehColor(name) {
   const v = VEHICULOS.find(x => x.nombre === name);
-  return (v && v.color) ? v.color : '#00d084';
+  return gvSafeColor(v && v.color);
 }
 
 // Da de alta una ficha mínima (con color asignado) a cualquier vehículo que
@@ -70,7 +36,7 @@ function gvEnsureVehicleColors() {
   names.forEach((n, i) => {
     let v = VEHICULOS.find(x => x.nombre === n);
     if (!v) { v = { nombre: n }; VEHICULOS.push(v); changed = true; }
-    if (!v.color) { v.color = gvPalette[i % gvPalette.length]; changed = true; }
+    if (!gvSafeColor(v.color, "")) { v.color = gvPalette[i % gvPalette.length]; changed = true; }
   });
   if (changed) GV_STORE.set('gv_garaje_vehiculos', VEHICULOS);
 }
@@ -129,7 +95,7 @@ async function gvAdoptHandle(handle) {
   try {
     const file = await handle.getFile();
     const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     const { gastos, vehiculos } = gvParseWorkbook(wb);
     GASTOS = gastos;
     VEHICULOS = vehiculos;
@@ -167,7 +133,7 @@ async function gvOpenFile() {
   try {
     const res = await GV_FILE.open({ types: GV_XLSX_TYPES, accept: '.xlsx,.xls' });
     const buf = await res.file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const wb = GV_IO.readWorkbook(buf);
     const { gastos, vehiculos } = gvParseWorkbook(wb);
     GASTOS = gastos;
     VEHICULOS = vehiculos;
@@ -265,7 +231,7 @@ function gvComputeStats(filtered) {
   const totalYear = gvRound2(filtered
     .filter(g => g.fechaInicio && g.fechaInicio.slice(0, 4) === String(year))
     .reduce((s, g) => s + (Number(g.coste) || 0), 0));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = gvToday();
   const withVenc = filtered.filter(g => g.fechaFinal).sort((a, b) => a.fechaFinal.localeCompare(b.fechaFinal));
   const future = withVenc.filter(g => g.fechaFinal >= today);
   const venc = future.length ? future[0] : (withVenc.length ? withVenc[withVenc.length - 1] : null);
@@ -277,7 +243,7 @@ function gvRenderStats(filtered) {
   const year = new Date().getFullYear();
   let vencHtml = '—', vencClass = '';
   if (s.venc) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = gvToday();
     const days = gvDaysDiff(today, s.venc.fechaFinal);
     if (days < 0) { vencClass = 'bad'; vencHtml = 'Caducado'; }
     else if (days <= 30) { vencClass = 'warn'; vencHtml = `en ${days} días`; }
@@ -500,7 +466,7 @@ function gvRenderTable() {
     return 0;
   });
   gvUpdateSortHeaders();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = gvToday();
 
   document.getElementById('gastosBody').innerHTML = rows.length ? rows.map(g => {
     let vencHtml = '—';
@@ -559,7 +525,7 @@ function gvOpenGastoModal(gasto) {
   document.getElementById('gastoCategoria').value = gasto ? gasto.categoria : 'Mantenimiento';
   document.getElementById('gastoCoste').value = gasto ? (gasto.coste ?? '') : '';
   document.getElementById('gastoDescripcion').value = gasto ? gasto.descripcion : '';
-  document.getElementById('gastoFechaInicio').value = gasto ? (gasto.fechaInicio || '') : new Date().toISOString().slice(0, 10);
+  document.getElementById('gastoFechaInicio').value = gasto ? (gasto.fechaInicio || '') : gvToday();
   document.getElementById('gastoFechaFinal').value = gasto ? (gasto.fechaFinal || '') : '';
   document.getElementById('gastoKm').value = gasto ? (gasto.kilometraje || '') : '';
   document.getElementById('gastoProveedor').value = gasto ? (gasto.proveedor || '') : '';
@@ -716,19 +682,7 @@ function gvParseWorkbook(wb) {
 
 // Construye las filas (con cabeceras) listas para exportar/guardar, a partir del estado actual.
 function gvBuildSheetsRows() {
-  const gastosHeaders = ['Vehículo', 'Categoría', 'Descripción', 'Coste (€)', 'Fecha inicio', 'Fecha final', 'Kilometraje', 'Proveedor / Link', 'Notas'];
-  const gastosRows = GASTOS.map(g => ({
-    'Vehículo': g.vehiculo, 'Categoría': g.categoria, 'Descripción': g.descripcion,
-    'Coste (€)': g.coste, 'Fecha inicio': g.fechaInicio, 'Fecha final': g.fechaFinal,
-    'Kilometraje': g.kilometraje, 'Proveedor / Link': g.proveedor, 'Notas': g.notas
-  }));
-  const vehHeaders = ['Vehículo', 'Marca / Modelo', 'Matrícula', 'Neumáticos', 'Batería', 'Aceite', 'Fecha alta', 'Color', 'Notas'];
-  const vehRows = VEHICULOS.map(v => ({
-    'Vehículo': v.nombre, 'Marca / Modelo': v.marcaModelo, 'Matrícula': v.matricula,
-    'Neumáticos': v.neumaticos, 'Batería': v.bateria, 'Aceite': v.aceite, 'Fecha alta': v.fechaAlta,
-    'Color': v.color, 'Notas': v.notas
-  }));
-  return { gastosHeaders, gastosRows, vehHeaders, vehRows };
+  return GV_SHEETS.garaje(GASTOS, VEHICULOS);
 }
 
 function gvProcessFile(file) {

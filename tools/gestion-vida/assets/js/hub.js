@@ -76,23 +76,27 @@ let gvReadmeLoaded = false;
 async function toggleReadme() {
   const card = document.getElementById('readmeCard');
   const btn = document.getElementById('readmeBtn');
-  const isOpen = card.style.display !== 'none';
-  if (isOpen) {
-    card.style.display = 'none';
-    btn.classList.remove('active');
-    return;
-  }
-  card.style.display = 'block';
-  btn.classList.add('active');
-  if (!gvReadmeLoaded) {
-    try {
-      const res = await fetch('./README.md');
-      if (!res.ok) throw new Error('No se encontró README.md');
-      const md = await res.text();
-      document.getElementById('readmeContent').innerHTML = marked.parse(md);
-      gvReadmeLoaded = true;
-    } catch (e) {
-      document.getElementById('readmeContent').textContent = 'No se pudo cargar el README.';
-    }
+  card.hidden = !card.hidden;
+  btn.classList.toggle('active', !card.hidden);
+  if (card.hidden || gvReadmeLoaded) return;
+  try {
+    const res = await fetch('./README.md');
+    if (!res.ok) throw new Error('No se encontró README.md');
+    document.getElementById('readmeContent').innerHTML = marked.parse(await res.text());
+    gvReadmeLoaded = true;
+  } catch (e) {
+    document.getElementById('readmeContent').textContent = 'No se pudo cargar el README.';
   }
 }
+
+// ---------- Copia de seguridad completa ----------
+function gvDownloadBackup() {
+  const { sheets, total } = GV_SHEETS.allFromStore();
+  if (!total) { gvToast('Todavía no hay datos guardados en ninguna app'); return; }
+  GV_IO.downloadWorkbook(sheets, `gestion-de-vida-copia-${gvToday()}.xlsx`);
+  gvToast(`Copia descargada (${total} registro${total === 1 ? '' : 's'}) ✓`);
+}
+
+document.getElementById('readmeBtn').addEventListener('click', toggleReadme);
+document.getElementById('btnTemplate').addEventListener('click', gvDownloadFullTemplate);
+document.getElementById('btnBackup').addEventListener('click', gvDownloadBackup);

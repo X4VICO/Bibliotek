@@ -65,8 +65,12 @@ const GV_FILE = (() => {
     const blob = content instanceof Blob ? content : new Blob([content], { type: mime || 'application/octet-stream' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = filename; a.click();
-    URL.revokeObjectURL(url);
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // Liberar la URL en el mismo instante puede cancelar la descarga en Firefox.
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
   // ---- Recordar el archivo entre apps (para que "el mismo archivo" siga abierto al
@@ -115,8 +119,12 @@ const GV_FILE = (() => {
     if (!supported) return;
     try {
       const db = await idbOpen();
-      const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).delete(SHARED_KEY);
+      await new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).delete(SHARED_KEY);
+        tx.oncomplete = res;
+        tx.onerror = () => rej(tx.error);
+      });
     } catch (e) { /* nada que olvidar */ }
   }
 

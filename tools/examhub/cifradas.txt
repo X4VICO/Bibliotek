@@ -1,0 +1,4 @@
+# Asignaturas de ExamHub que deben estar SIEMPRE cifradas en el repo.
+# Una carpeta de tools/examhub/data/ por línea. Lo comprueban:
+#   - scripts/check_cifrado.sh (hook pre-commit en .githooks/ y GitHub Actions)
+cyberops-associate
