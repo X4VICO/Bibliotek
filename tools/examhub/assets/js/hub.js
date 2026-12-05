@@ -150,11 +150,13 @@
       var totalRed = a.temas.reduce(function (s, t) { return s + t.redaccion_count; }, 0);
       var anyEncrypted = a.temas.some(function (t) { return t.encrypted; });
       var totalSeen = a.temas.reduce(function (s, t) { return s + statsForTema(t).seen; }, 0);
-      var wasOpen = hadContent ? openSlugs.indexOf(a.slug) !== -1 : aIdx === 0;
+      // Al entrar, todas cerradas; al repintar, se respeta lo que estaba abierto.
+      var wasOpen = hadContent && openSlugs.indexOf(a.slug) !== -1;
 
       var subj = document.createElement("div");
       subj.className = "subject" + (wasOpen ? " open" : "");
       subj.dataset.slug = a.slug;
+      subj.style.setProperty("--subj", color);
 
       var head = document.createElement("div");
       head.className = "subject-head";

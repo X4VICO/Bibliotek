@@ -1,0 +1,397 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "8 · Coordinación y acuerdo",
+  "tema_id": "ecpsd_t8",
+  "orden": 80,
+  "test": [
+    {
+      "id": "q9ig10f",
+      "enunciado": "Empareja cada propiedad de la exclusión mutua con su significado",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Seguridad (safety)",
+          "Como mucho un proceso en la sección crítica"
+        ],
+        [
+          "Vivacidad (liveness)",
+          "Toda petición acaba teniendo éxito, sin deadlock ni inanición"
+        ],
+        [
+          "Orden happened-before",
+          "Si una petición es anterior a otra, se respeta ese orden al entrar"
+        ]
+      ],
+      "explicacion": "Las métricas de rendimiento son ancho de banda, retardo del cliente y retardo de sincronización."
+    },
+    {
+      "id": "qqpw6bm",
+      "enunciado": "¿Cuántos mensajes necesita el algoritmo centralizado por entrada y salida de la sección crítica?",
+      "opciones": [
+        {
+          "texto": "3 (Request + OK + Release)",
+          "correcta": true
+        },
+        {
+          "texto": "2(N − 1)",
+          "correcta": false
+        },
+        {
+          "texto": "3N",
+          "correcta": false
+        },
+        {
+          "texto": "1",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Su problema es que el coordinador es un punto único de fallo y un posible cuello de botella."
+    },
+    {
+      "id": "qfgq393",
+      "enunciado": "En el algoritmo centralizado, ¿qué no puede distinguir un proceso que no recibe respuesta?",
+      "opciones": [
+        {
+          "texto": "Si el recurso está ocupado o si el coordinador ha caído",
+          "correcta": true
+        },
+        {
+          "texto": "Si el mensaje está cifrado",
+          "correcta": false
+        },
+        {
+          "texto": "Su propio identificador",
+          "correcta": false
+        },
+        {
+          "texto": "El orden de las peticiones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Solución parcial: que el coordinador deniegue el permiso explícitamente."
+    },
+    {
+      "id": "qmrl8f5",
+      "enunciado": "¿Qué algoritmo de exclusión mutua cumple el orden happened-before según la comparativa?",
+      "opciones": [
+        {
+          "texto": "Centralizado",
+          "correcta": false
+        },
+        {
+          "texto": "Maekawa",
+          "correcta": false
+        },
+        {
+          "texto": "Ricart-Agrawala",
+          "correcta": true
+        },
+        {
+          "texto": "Token ring",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ricart-Agrawala usa multicast y relojes de Lamport: entra el de menor tiempo lógico. Coste: 2(N − 1) mensajes."
+    },
+    {
+      "id": "qwtjoiv",
+      "enunciado": "En Ricart-Agrawala, un proceso que también quiere entrar recibe un Request con menor tiempo lógico que el suyo. ¿Qué hace?",
+      "opciones": [
+        {
+          "texto": "Envía OK",
+          "correcta": true
+        },
+        {
+          "texto": "Lo encola",
+          "correcta": false
+        },
+        {
+          "texto": "Lo ignora",
+          "correcta": false
+        },
+        {
+          "texto": "Entra en la sección crítica",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si el entrante tiene mayor tiempo lógico, lo encola y le responde al salir."
+    },
+    {
+      "id": "qowefth",
+      "enunciado": "¿Qué propiedad NO garantiza Maekawa?",
+      "opciones": [
+        {
+          "texto": "Seguridad",
+          "correcta": false
+        },
+        {
+          "texto": "Vivacidad (puede haber deadlock)",
+          "correcta": true
+        },
+        {
+          "texto": "Que los conjuntos se intersecten",
+          "correcta": false
+        },
+        {
+          "texto": "Que todos los conjuntos tengan el mismo tamaño",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplo: p0 espera a p1, p1 a p2 y p2 a p0. El tamaño óptimo de los conjuntos es K ≈ √N."
+    },
+    {
+      "id": "qos27f1",
+      "enunciado": "¿Por qué es seguro Maekawa pese a pedir permiso solo a un subconjunto?",
+      "opciones": [
+        {
+          "texto": "Porque cualquier par de conjuntos de votación se intersecta y los procesos de la intersección votan a un único candidato",
+          "correcta": true
+        },
+        {
+          "texto": "Porque usa un token",
+          "correcta": false
+        },
+        {
+          "texto": "Porque hay un coordinador central",
+          "correcta": false
+        },
+        {
+          "texto": "Porque usa relojes vectoriales",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Así dos procesos no pueden conseguir todos sus votos a la vez."
+    },
+    {
+      "id": "qb7wff5",
+      "enunciado": "En la votación de Lin, ¿para qué sirve el mensaje Yield?",
+      "opciones": [
+        {
+          "texto": "Para ceder los votos recibidos cuando nadie consigue mayoría, desbloqueando y garantizando vivacidad",
+          "correcta": true
+        },
+        {
+          "texto": "Para entrar en la sección crítica",
+          "correcta": false
+        },
+        {
+          "texto": "Para elegir un nuevo coordinador",
+          "correcta": false
+        },
+        {
+          "texto": "Para cifrar los votos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La alternativa (liberar votos y esperar un tiempo aleatorio) evita el deadlock pero puede causar inanición."
+    },
+    {
+      "id": "q8z4ekn",
+      "enunciado": "¿Cuál es el principal problema del token ring?",
+      "opciones": [
+        {
+          "texto": "Si se pierde el token hay que regenerarlo y detectar la pérdida es difícil",
+          "correcta": true
+        },
+        {
+          "texto": "Necesita 3N mensajes siempre",
+          "correcta": false
+        },
+        {
+          "texto": "No garantiza la seguridad",
+          "correcta": false
+        },
+        {
+          "texto": "Requiere relojes sincronizados",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además un nodo comprometido podría retener o falsificar el token."
+    },
+    {
+      "id": "q3l5b1b",
+      "enunciado": "En el algoritmo Bully, ¿qué hace un proceso que no recibe ningún OK antes del timeout?",
+      "opciones": [
+        {
+          "texto": "Se declara ganador y envía Coordinator a todos",
+          "correcta": true
+        },
+        {
+          "texto": "Reinicia la elección",
+          "correcta": false
+        },
+        {
+          "texto": "Envía Election a los de ID menor",
+          "correcta": false
+        },
+        {
+          "texto": "Espera indefinidamente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Bully supone un sistema síncrono (los timeouts permiten inferir fallos). Gana el proceso vivo con ID más alto."
+    },
+    {
+      "id": "q81mqx1",
+      "enunciado": "¿Cuál es el peor caso de mensajes de Bully?",
+      "opciones": [
+        {
+          "texto": "Θ(N²), cuando inicia el proceso con el ID más bajo",
+          "correcta": true
+        },
+        {
+          "texto": "N − 1",
+          "correcta": false
+        },
+        {
+          "texto": "2N",
+          "correcta": false
+        },
+        {
+          "texto": "3N − 1",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El mejor caso (inicia el de ID más alto) son N − 1 mensajes Coordinator."
+    },
+    {
+      "id": "qufwanm",
+      "enunciado": "En el anillo de Chang y Roberts, Q recibe Election con un ID menor que el suyo y ya es participante. ¿Qué hace?",
+      "opciones": [
+        {
+          "texto": "No lo reenvía (lo descarta)",
+          "correcta": true
+        },
+        {
+          "texto": "Lo reenvía tal cual",
+          "correcta": false
+        },
+        {
+          "texto": "Sustituye el ID por el suyo y lo reenvía",
+          "correcta": false
+        },
+        {
+          "texto": "Se declara coordinador",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si no fuera participante, sustituiría el ID por el suyo. Si el ID es el suyo, gana."
+    },
+    {
+      "id": "q9dv8uc",
+      "enunciado": "¿Qué problema comparten Bully, Chang-Roberts y el anillo mejorado?",
+      "opciones": [
+        {
+          "texto": "No soportan particiones de red: cada fragmento elegiría su propio coordinador",
+          "correcta": true
+        },
+        {
+          "texto": "No eligen al de ID más alto",
+          "correcta": false
+        },
+        {
+          "texto": "Necesitan un reloj global",
+          "correcta": false
+        },
+        {
+          "texto": "Solo funcionan con 3 procesos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por eso en producción se usan protocolos de consenso como Paxos, Raft o ZAB."
+    },
+    {
+      "id": "qe49dj9",
+      "enunciado": "En Raft, ¿cuándo se considera comprometida (committed) una entrada del log?",
+      "opciones": [
+        {
+          "texto": "Cuando la mayoría de servidores la ha registrado",
+          "correcta": true
+        },
+        {
+          "texto": "Cuando el líder la escribe en su log",
+          "correcta": false
+        },
+        {
+          "texto": "Cuando todos los servidores la han registrado",
+          "correcta": false
+        },
+        {
+          "texto": "Cuando el cliente la confirma",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Raft es un consenso con líder y log replicado, pensado para ser más fácil de entender que Paxos."
+    },
+    {
+      "id": "q7hamwv",
+      "enunciado": "Empareja cada tipo de multicast ordenado con su garantía",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "FIFO",
+          "Los mensajes de un mismo emisor se entregan en el orden en que se enviaron"
+        ],
+        [
+          "Causal",
+          "Si m1 → m2, todos entregan m1 antes que m2"
+        ],
+        [
+          "Total",
+          "Todos los nodos entregan todos los mensajes en la misma secuencia"
+        ]
+      ],
+      "explicacion": "El causal implica FIFO, pero no necesariamente total."
+    },
+    {
+      "id": "q0zcs1y",
+      "enunciado": "¿Qué problema tiene el multicast fiable básico con ACKs y cómo lo resuelve la versión escalable?",
+      "opciones": [
+        {
+          "texto": "Feedback implosion (demasiados ACKs); se usan solo NACKs cuando falta un mensaje",
+          "correcta": true
+        },
+        {
+          "texto": "Pérdida de orden; se usan relojes vectoriales",
+          "correcta": false
+        },
+        {
+          "texto": "Punto único de fallo; se usa un secuenciador",
+          "correcta": false
+        },
+        {
+          "texto": "Deadlock; se usa un token",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los NACK van por multicast para que cualquiera que tenga el mensaje lo retransmita."
+    },
+    {
+      "id": "qbvimu5",
+      "enunciado": "En virtual synchrony, si el emisor cae y su mensaje m llegó al menos a un miembro, ¿qué ocurre?",
+      "opciones": [
+        {
+          "texto": "Todos entregan primero m y después el cambio de vista",
+          "correcta": true
+        },
+        {
+          "texto": "Nadie entrega m",
+          "correcta": false
+        },
+        {
+          "texto": "Se entrega primero la vista y luego m",
+          "correcta": false
+        },
+        {
+          "texto": "Se reinicia el grupo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los multicasts no pueden cruzar cambios de vista: un mensaje se entrega a todos los miembros no fallidos o a ninguno."
+    }
+  ],
+  "redaccion": []
+}

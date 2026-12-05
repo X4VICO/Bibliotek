@@ -1,0 +1,380 @@
+{
+  "asignatura": "Seguridad en bases de datos",
+  "asignatura_slug": "seguridad-bases-de-datos",
+  "tema": "4 · Concurrencia y niveles de aislamiento",
+  "tema_id": "sbd_t4",
+  "orden": 40,
+  "test": [
+    {
+      "id": "qblwxyx",
+      "enunciado": "¿Qué relación hay entre bloqueo y concurrencia?",
+      "opciones": [
+        {
+          "texto": "Cuanto más se bloquea, más seguridad pero menos concurrencia",
+          "correcta": true
+        },
+        {
+          "texto": "Cuanto más se bloquea, más concurrencia",
+          "correcta": false
+        },
+        {
+          "texto": "No tienen relación",
+          "correcta": false
+        },
+        {
+          "texto": "Los bloqueos solo afectan a las copias de seguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es el compromiso central del control de concurrencia."
+    },
+    {
+      "id": "qy3lsfh",
+      "enunciado": "¿Qué diferencia hay entre un bloqueo compartido y uno exclusivo?",
+      "opciones": [
+        {
+          "texto": "Compartido: otros pueden leer pero no modificar. Exclusivo: nadie más puede leer con bloqueo ni escribir",
+          "correcta": true
+        },
+        {
+          "texto": "Compartido: nadie puede leer. Exclusivo: todos pueden escribir",
+          "correcta": false
+        },
+        {
+          "texto": "Son lo mismo con distinto nombre",
+          "correcta": false
+        },
+        {
+          "texto": "El compartido solo existe en MyISAM",
+          "correcta": false
+        }
+      ],
+      "explicacion": "SELECT … LOCK IN SHARE MODE pone un bloqueo compartido; SELECT … FOR UPDATE, uno exclusivo."
+    },
+    {
+      "id": "qpfy0g9",
+      "enunciado": "¿Cuál es la granularidad de bloqueo por defecto en InnoDB?",
+      "opciones": [
+        {
+          "texto": "Fila",
+          "correcta": true
+        },
+        {
+          "texto": "Tabla",
+          "correcta": false
+        },
+        {
+          "texto": "Base de datos",
+          "correcta": false
+        },
+        {
+          "texto": "Página",
+          "correcta": false
+        }
+      ],
+      "explicacion": "InnoDB bloquea solo las filas afectadas; con condiciones de rango (<, >, BETWEEN) bloquea el rango. Los DDL y LOCK TABLES bloquean la tabla."
+    },
+    {
+      "id": "q3zrryk",
+      "enunciado": "La sesión A hace SELECT … WHERE idcuenta = 1 FOR UPDATE dentro de una transacción. La sesión B intenta UPDATE de la cuenta 1. ¿Qué ocurre?",
+      "opciones": [
+        {
+          "texto": "B espera; si A no termina, al cabo de innodb_lock_wait_timeout (50 s por defecto) da el error 1205",
+          "correcta": true
+        },
+        {
+          "texto": "B actualiza sin problema",
+          "correcta": false
+        },
+        {
+          "texto": "B recibe un deadlock inmediato",
+          "correcta": false
+        },
+        {
+          "texto": "Se cancela la transacción de A",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Un UPDATE de la cuenta 2 sí funcionaría: solo está bloqueada la fila 1."
+    },
+    {
+      "id": "qd3s1az",
+      "enunciado": "¿Qué hace InnoDB cuando detecta un interbloqueo (deadlock)?",
+      "opciones": [
+        {
+          "texto": "Elige una transacción víctima, le hace ROLLBACK completo y devuelve el error 1213",
+          "correcta": true
+        },
+        {
+          "texto": "Espera indefinidamente",
+          "correcta": false
+        },
+        {
+          "texto": "Confirma las dos transacciones",
+          "correcta": false
+        },
+        {
+          "texto": "Reinicia el servidor",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Buena práctica para evitarlos: acceder siempre a las filas en el mismo orden. Se consulta en SHOW ENGINE INNODB STATUS."
+    },
+    {
+      "id": "qpmw51x",
+      "enunciado": "Empareja cada problema de concurrencia con su descripción",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Lectura sucia",
+          "Leer datos de otra transacción que aún no ha hecho COMMIT"
+        ],
+        [
+          "Lectura no repetible",
+          "Releer una fila y obtener otro valor porque otra transacción la modificó y confirmó"
+        ],
+        [
+          "Lectura fantasma",
+          "Repetir una consulta con condición y obtener filas nuevas o desaparecidas"
+        ],
+        [
+          "Actualización perdida",
+          "La última escritura sobrescribe a la primera tras leer ambas el mismo valor"
+        ]
+      ],
+      "explicacion": "Los niveles de aislamiento deciden cuáles de estos problemas se permiten."
+    },
+    {
+      "id": "qfijfcx",
+      "enunciado": "¿Cómo se evita la actualización perdida en una resta de saldo? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Calculando en la propia sentencia: UPDATE … SET saldo = saldo - 30",
+          "correcta": true
+        },
+        {
+          "texto": "Bloqueando al leer con SELECT … FOR UPDATE",
+          "correcta": true
+        },
+        {
+          "texto": "Usando READ UNCOMMITTED",
+          "correcta": false
+        },
+        {
+          "texto": "Haciendo el cálculo en la aplicación y escribiendo el resultado",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Leer, calcular fuera y escribir sin bloqueo es justo lo que provoca la actualización perdida."
+    },
+    {
+      "id": "q0trev8",
+      "enunciado": "¿Cuál es el nivel de aislamiento por defecto en InnoDB?",
+      "opciones": [
+        {
+          "texto": "READ UNCOMMITTED",
+          "correcta": false
+        },
+        {
+          "texto": "READ COMMITTED",
+          "correcta": false
+        },
+        {
+          "texto": "REPEATABLE READ",
+          "correcta": true
+        },
+        {
+          "texto": "SERIALIZABLE",
+          "correcta": false
+        }
+      ],
+      "explicacion": "REPEATABLE READ toma una «foto» (MVCC) en el primer SELECT de la transacción."
+    },
+    {
+      "id": "q1gpqwj",
+      "enunciado": "¿Qué nivel de aislamiento permite lecturas sucias?",
+      "opciones": [
+        {
+          "texto": "READ UNCOMMITTED",
+          "correcta": true
+        },
+        {
+          "texto": "READ COMMITTED",
+          "correcta": false
+        },
+        {
+          "texto": "REPEATABLE READ",
+          "correcta": false
+        },
+        {
+          "texto": "SERIALIZABLE",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Solo tiene sentido cuando la exactitud no importa, como estadísticas aproximadas en tiempo real."
+    },
+    {
+      "id": "qajss44",
+      "enunciado": "Con READ COMMITTED, dentro de una misma transacción, el mismo SELECT devuelve valores distintos tras el COMMIT de otra sesión. ¿Qué problema es?",
+      "opciones": [
+        {
+          "texto": "Lectura sucia",
+          "correcta": false
+        },
+        {
+          "texto": "Lectura no repetible",
+          "correcta": true
+        },
+        {
+          "texto": "Deadlock",
+          "correcta": false
+        },
+        {
+          "texto": "Actualización perdida",
+          "correcta": false
+        }
+      ],
+      "explicacion": "READ COMMITTED evita las lecturas sucias, pero no las no repetibles ni las fantasma."
+    },
+    {
+      "id": "qj1x5o9",
+      "enunciado": "En REPEATABLE READ de InnoDB, ¿se producen lecturas fantasma en los SELECT normales?",
+      "opciones": [
+        {
+          "texto": "Sí, siempre, como dice el estándar",
+          "correcta": false
+        },
+        {
+          "texto": "No: gracias a la foto MVCC, el SELECT normal sigue viendo las mismas filas",
+          "correcta": true
+        },
+        {
+          "texto": "Solo si autocommit = 1",
+          "correcta": false
+        },
+        {
+          "texto": "Solo en tablas MyISAM",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El estándar SQL-92 las permite en REPEATABLE READ, pero InnoDB las evita en las lecturas normales."
+    },
+    {
+      "id": "qx8znxg",
+      "enunciado": "¿Qué hace InnoDB con un SELECT normal en nivel SERIALIZABLE?",
+      "opciones": [
+        {
+          "texto": "Lo convierte en SELECT … LOCK IN SHARE MODE",
+          "correcta": true
+        },
+        {
+          "texto": "Lo ignora",
+          "correcta": false
+        },
+        {
+          "texto": "Lo ejecuta sin bloquear, como en los demás niveles",
+          "correcta": false
+        },
+        {
+          "texto": "Lo convierte en FOR UPDATE",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El resultado equivale a ejecutar las transacciones una tras otra; por eso la concurrencia es baja."
+    },
+    {
+      "id": "qk3j6ks",
+      "enunciado": "¿Qué efecto tiene SET GLOBAL TRANSACTION ISOLATION LEVEL READ COMMITTED?",
+      "opciones": [
+        {
+          "texto": "Solo afecta a las conexiones que se abran a partir de ahora",
+          "correcta": true
+        },
+        {
+          "texto": "Cambia al momento todas las sesiones abiertas",
+          "correcta": false
+        },
+        {
+          "texto": "Solo afecta a la próxima transacción",
+          "correcta": false
+        },
+        {
+          "texto": "Requiere reiniciar el servidor",
+          "correcta": false
+        }
+      ],
+      "explicacion": "SET SESSION afecta a la sesión actual y SET TRANSACTION (sin GLOBAL ni SESSION) solo a la próxima transacción."
+    },
+    {
+      "id": "qt980uz",
+      "enunciado": "Dos sesiones tienen niveles distintos. ¿Qué nivel determina lo que se ve en una lectura?",
+      "opciones": [
+        {
+          "texto": "El de la sesión que LEE",
+          "correcta": true
+        },
+        {
+          "texto": "El de la sesión que escribe",
+          "correcta": false
+        },
+        {
+          "texto": "El nivel global",
+          "correcta": false
+        },
+        {
+          "texto": "El más restrictivo de los dos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por eso una sesión en READ UNCOMMITTED ve cambios no confirmados de otra que está en REPEATABLE READ."
+    },
+    {
+      "id": "qswru10",
+      "enunciado": "Dentro de START TRANSACTION READ ONLY se ejecuta un INSERT. ¿Qué ocurre?",
+      "opciones": [
+        {
+          "texto": "Error 1792: no se puede ejecutar en una transacción de solo lectura",
+          "correcta": true
+        },
+        {
+          "texto": "Se inserta igualmente",
+          "correcta": false
+        },
+        {
+          "texto": "Se convierte en SELECT",
+          "correcta": false
+        },
+        {
+          "texto": "Se hace COMMIT implícito",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Útil para informes: garantiza que no se modifica nada y InnoDB la gestiona con más eficiencia."
+    },
+    {
+      "id": "qydcy2n",
+      "enunciado": "Con LOCK TABLES clientes READ, ¿qué puede hacer la propia sesión que bloquea?",
+      "opciones": [
+        {
+          "texto": "Solo leer; un INSERT da el error 1099",
+          "correcta": true
+        },
+        {
+          "texto": "Leer y escribir",
+          "correcta": false
+        },
+        {
+          "texto": "Nada hasta hacer UNLOCK",
+          "correcta": false
+        },
+        {
+          "texto": "Solo escribir",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Con WRITE, solo quien bloquea lee y escribe y el resto espera. LOCK TABLES además hace COMMIT implícito."
+    }
+  ],
+  "redaccion": []
+}

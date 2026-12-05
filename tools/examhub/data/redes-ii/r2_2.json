@@ -1,0 +1,361 @@
+{
+  "asignatura": "Redes II",
+  "asignatura_slug": "redes-ii",
+  "tema": "2 · Firewalls y defensa por capas",
+  "tema_id": "r2_2",
+  "orden": 20,
+  "test": [
+    {
+      "id": "qtjbhv2",
+      "enunciado": "¿Qué diferencia hay entre el modelo de defensa \"cebolla\" y el \"alcachofa\"?",
+      "opciones": [
+        {
+          "texto": "La cebolla se centra en barreras perimetrales; la alcachofa protege los datos en el núcleo asumiendo que el perímetro puede caer",
+          "correcta": true
+        },
+        {
+          "texto": "Son el mismo modelo",
+          "correcta": false
+        },
+        {
+          "texto": "La alcachofa solo usa barreras físicas",
+          "correcta": false
+        },
+        {
+          "texto": "La cebolla cifra los datos y la alcachofa no",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La alcachofa encaja mejor con entornos distribuidos y teletrabajo (cifrado, segmentación, acceso granular)."
+    },
+    {
+      "id": "qu1s3ee",
+      "enunciado": "¿Cuál es la primera línea de defensa perimetral?",
+      "opciones": [
+        {
+          "texto": "El router perimetral",
+          "correcta": true
+        },
+        {
+          "texto": "El firewall",
+          "correcta": false
+        },
+        {
+          "texto": "El antivirus del endpoint",
+          "correcta": false
+        },
+        {
+          "texto": "El IDS interno",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El firewall actúa como segunda barrera entre redes confiables y no confiables."
+    },
+    {
+      "id": "qxi2bk5",
+      "enunciado": "¿Para qué sirve una DMZ?",
+      "opciones": [
+        {
+          "texto": "Para exponer servicios públicos sin comprometer la red interna",
+          "correcta": true
+        },
+        {
+          "texto": "Para guardar las copias de seguridad",
+          "correcta": false
+        },
+        {
+          "texto": "Para conectar las impresoras",
+          "correcta": false
+        },
+        {
+          "texto": "Para cifrar el tráfico Wi-Fi",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se suele integrar en firewalls de tres patas o con doble firewall."
+    },
+    {
+      "id": "qalogvd",
+      "enunciado": "¿Contra qué NO protege un firewall? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Ataques que no lo atraviesan",
+          "correcta": true
+        },
+        {
+          "texto": "Ingeniería social",
+          "correcta": true
+        },
+        {
+          "texto": "Fuga de datos tras un acceso autorizado",
+          "correcta": true
+        },
+        {
+          "texto": "Conexiones iniciadas desde redes externas no confiables",
+          "correcta": false
+        },
+        {
+          "texto": "Tráfico que incumple las reglas configuradas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Tampoco contra errores humanos ni aplicaciones que no soportan el paso seguro por el firewall."
+    },
+    {
+      "id": "qmegfmi",
+      "enunciado": "¿Qué política se recomienda al diseñar las reglas de un firewall?",
+      "opciones": [
+        {
+          "texto": "Denegar todo por defecto y permitir solo lo necesario",
+          "correcta": true
+        },
+        {
+          "texto": "Permitir todo y bloquear lo que dé problemas",
+          "correcta": false
+        },
+        {
+          "texto": "Bloquear solo el tráfico saliente",
+          "correcta": false
+        },
+        {
+          "texto": "No registrar los logs",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además: no depender solo del firewall, controlar el acceso físico y revisar registros."
+    },
+    {
+      "id": "qst9n7e",
+      "enunciado": "¿Qué ventaja tiene la arquitectura de doble firewall?",
+      "opciones": [
+        {
+          "texto": "Un atacante necesita comprometer dos firewalls para llegar a la red interna",
+          "correcta": true
+        },
+        {
+          "texto": "Es la más barata",
+          "correcta": false
+        },
+        {
+          "texto": "No necesita NAT",
+          "correcta": false
+        },
+        {
+          "texto": "Elimina la DMZ",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Firewall externo entre Internet y DMZ, interno entre DMZ y LAN."
+    },
+    {
+      "id": "q91dt0p",
+      "enunciado": "¿Qué riesgo tiene el firewall de tres patas?",
+      "opciones": [
+        {
+          "texto": "Si se compromete, afecta a la vez a la LAN y a la DMZ",
+          "correcta": true
+        },
+        {
+          "texto": "No permite DMZ",
+          "correcta": false
+        },
+        {
+          "texto": "No usa NAT/PAT",
+          "correcta": false
+        },
+        {
+          "texto": "Solo tiene una interfaz",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El firewall simple (bastión) tiene dos interfaces y poca restricción del tráfico saliente."
+    },
+    {
+      "id": "qh3x0zm",
+      "enunciado": "Empareja cada tipo de firewall por tecnología con su nivel",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Filtrado de paquetes (stateless)",
+          "Reglas básicas por IP y puerto"
+        ],
+        [
+          "Stateful inspection",
+          "Controla las sesiones activas"
+        ],
+        [
+          "Firewall de aplicación",
+          "Inspección a nivel de aplicación"
+        ],
+        [
+          "NGFW",
+          "Funciones avanzadas como IPS y DPI"
+        ]
+      ],
+      "explicacion": "De menor a mayor capacidad de inspección."
+    },
+    {
+      "id": "q7262bn",
+      "enunciado": "¿Qué hace un firewall stateful que no hace uno stateless?",
+      "opciones": [
+        {
+          "texto": "Mantiene tablas de conexiones activas y sabe si un paquete pertenece a una sesión",
+          "correcta": true
+        },
+        {
+          "texto": "Filtra por IP de origen",
+          "correcta": false
+        },
+        {
+          "texto": "Usa ACL",
+          "correcta": false
+        },
+        {
+          "texto": "Funciona en routers",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Crea reglas dinámicas temporales y mejora la defensa ante DoS."
+    },
+    {
+      "id": "qrzmm0z",
+      "enunciado": "¿En qué capa opera un firewall de filtrado de paquetes y qué información analiza?",
+      "opciones": [
+        {
+          "texto": "Opera en capa 3 y analiza información de capa 4 (puertos y protocolos)",
+          "correcta": true
+        },
+        {
+          "texto": "Opera en capa 7 y analiza el HTML",
+          "correcta": false
+        },
+        {
+          "texto": "Opera en capa 1 y analiza señales eléctricas",
+          "correcta": false
+        },
+        {
+          "texto": "Opera en capa 2 y analiza direcciones MAC solamente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Usa ACL para permitir o denegar según IP y puertos."
+    },
+    {
+      "id": "ql3w5f6",
+      "enunciado": "¿Qué limitaciones tiene el filtrado de paquetes? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Es vulnerable a la suplantación de IP",
+          "correcta": true
+        },
+        {
+          "texto": "No gestiona bien servicios con puertos dinámicos",
+          "correcta": true
+        },
+        {
+          "texto": "Tiene un impacto muy alto en el rendimiento",
+          "correcta": false
+        },
+        {
+          "texto": "Es muy caro y difícil de implantar",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Tampoco mantiene estado ni filtra bien paquetes fragmentados. Es barato y rápido."
+    },
+    {
+      "id": "q35n1k8",
+      "enunciado": "¿Dónde se usan típicamente los firewalls de software?",
+      "opciones": [
+        {
+          "texto": "En SDN, hipervisores, nubes públicas, contenedores y entornos híbridos",
+          "correcta": true
+        },
+        {
+          "texto": "Solo en routers domésticos",
+          "correcta": false
+        },
+        {
+          "texto": "Solo en centros de datos sin virtualización",
+          "correcta": false
+        },
+        {
+          "texto": "En cables de fibra",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los de hardware dan más estabilidad y control centralizado."
+    },
+    {
+      "id": "qj7mvto",
+      "enunciado": "¿Con qué herramientas se definen las reglas de bloqueo en un firewall según el tema?",
+      "opciones": [
+        {
+          "texto": "ACL e IPTables",
+          "correcta": true
+        },
+        {
+          "texto": "SNMP y Syslog",
+          "correcta": false
+        },
+        {
+          "texto": "DNS y DHCP",
+          "correcta": false
+        },
+        {
+          "texto": "iperf y ping",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El firewall examina el tráfico entrante y saliente y supervisa el estado de las conexiones."
+    },
+    {
+      "id": "qfjcxo0",
+      "enunciado": "¿Qué técnica usan los firewalls de tres patas y doble firewall para ocultar el direccionamiento interno?",
+      "opciones": [
+        {
+          "texto": "NAT/PAT",
+          "correcta": true
+        },
+        {
+          "texto": "VLSM",
+          "correcta": false
+        },
+        {
+          "texto": "RIP",
+          "correcta": false
+        },
+        {
+          "texto": "MPLS",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Así desde fuera no se ve la estructura de direcciones de la LAN."
+    },
+    {
+      "id": "q5iv6gq",
+      "enunciado": "¿Por qué una configuración incorrecta del firewall es especialmente peligrosa?",
+      "opciones": [
+        {
+          "texto": "Porque es el único punto de tránsito entre redes: se convierte en punto único de fallo",
+          "correcta": true
+        },
+        {
+          "texto": "Porque borra los datos",
+          "correcta": false
+        },
+        {
+          "texto": "Porque desactiva el Wi-Fi",
+          "correcta": false
+        },
+        {
+          "texto": "No tiene consecuencias",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además, el tráfico malicioso puede camuflarse como legítimo."
+    }
+  ],
+  "redaccion": []
+}

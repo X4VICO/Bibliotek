@@ -1,0 +1,334 @@
+{
+  "asignatura": "CTI",
+  "asignatura_slug": "cti",
+  "tema": "U3 · Tradecraft analítico, fuentes y OPSEC",
+  "tema_id": "cti_u3",
+  "orden": 30,
+  "test": [
+    {
+      "id": "qclncxi",
+      "enunciado": "Según Richards Heuer (CIA), ¿se eliminan los sesgos cognitivos con más experiencia?",
+      "opciones": [
+        {
+          "texto": "Sí, un analista senior ya no los tiene",
+          "correcta": false
+        },
+        {
+          "texto": "No: son atajos inconscientes que afectan también a expertos; hay que mitigarlos con técnicas estructuradas",
+          "correcta": true
+        },
+        {
+          "texto": "Sí, basta con ser consciente de ellos",
+          "correcta": false
+        },
+        {
+          "texto": "Solo afectan cuando hay prisa",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los sesgos no desaparecen por experiencia ni buena voluntad; se mitigan externalizando el razonamiento con técnicas estructuradas."
+    },
+    {
+      "id": "q02il4g",
+      "enunciado": "Empareja cada sesgo con su descripción",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Sesgo de confirmación",
+          "Buscar o valorar solo lo que apoya la hipótesis propia"
+        ],
+        [
+          "Anclaje",
+          "Depender en exceso de los primeros datos recibidos"
+        ],
+        [
+          "Sesgo de disponibilidad",
+          "Creer más probable lo reciente o impactante"
+        ],
+        [
+          "Mirror-imaging",
+          "Suponer que el adversario piensa como el defensor"
+        ]
+      ],
+      "explicacion": "Son los sesgos clásicos que distorsionan el juicio analítico con datos incompletos."
+    },
+    {
+      "id": "qo5wwy3",
+      "enunciado": "Un analista atribuye un ataque a un grupo porque «es lo último que salió en las noticias». ¿Qué sesgo es más probable?",
+      "opciones": [
+        {
+          "texto": "Anclaje",
+          "correcta": false
+        },
+        {
+          "texto": "Disponibilidad",
+          "correcta": true
+        },
+        {
+          "texto": "Mirror-imaging",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguno",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El sesgo de disponibilidad hace que lo reciente o llamativo parezca más probable."
+    },
+    {
+      "id": "qjt3rgw",
+      "enunciado": "¿Cuál es el objetivo de las Structured Analytic Techniques (SAT)?",
+      "opciones": [
+        {
+          "texto": "Externalizar el razonamiento por escrito para hacer auditables los supuestos y saltos lógicos",
+          "correcta": true
+        },
+        {
+          "texto": "Automatizar el análisis para quitar al humano",
+          "correcta": false
+        },
+        {
+          "texto": "Reducir el número de fuentes consultadas",
+          "correcta": false
+        },
+        {
+          "texto": "Acelerar la diseminación saltándose la revisión",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las SAT (Heuer y Pherson) sacan el razonamiento de la cabeza del analista para que otros puedan revisarlo."
+    },
+    {
+      "id": "q0ig2pk",
+      "enunciado": "¿En qué se basa el poder analítico de ACH (Analysis of Competing Hypotheses)?",
+      "opciones": [
+        {
+          "texto": "En encontrar la evidencia que más confirma la hipótesis favorita",
+          "correcta": false
+        },
+        {
+          "texto": "En buscar la evidencia que refuta hipótesis, evaluando varias a la vez en una matriz",
+          "correcta": true
+        },
+        {
+          "texto": "En votar la hipótesis más popular del equipo",
+          "correcta": false
+        },
+        {
+          "texto": "En asignar probabilidades con CVSS",
+          "correcta": false
+        }
+      ],
+      "explicacion": "ACH pone hipótesis frente a evidencias y se queda con la que tiene menos evidencia en contra: busca refutar, no confirmar."
+    },
+    {
+      "id": "qk0c1q1",
+      "enunciado": "En ACH, ¿qué hipótesis se considera más sólida?",
+      "opciones": [
+        {
+          "texto": "La que tiene más evidencias a favor",
+          "correcta": false
+        },
+        {
+          "texto": "La que tiene menos evidencias inconsistentes (en contra)",
+          "correcta": true
+        },
+        {
+          "texto": "La que propuso primero el analista senior",
+          "correcta": false
+        },
+        {
+          "texto": "La más sencilla siempre",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Muchas evidencias pueden ser consistentes con varias hipótesis a la vez; lo que discrimina es la evidencia inconsistente."
+    },
+    {
+      "id": "qyie2od",
+      "enunciado": "¿Qué es un «faketivist»?",
+      "opciones": [
+        {
+          "texto": "Un supuesto grupo hacktivista fabricado o controlado por un estado",
+          "correcta": true
+        },
+        {
+          "texto": "Un hacktivista que publica datos falsos sin querer",
+          "correcta": false
+        },
+        {
+          "texto": "Una IP falsa usada en un honeypot",
+          "correcta": false
+        },
+        {
+          "texto": "Un analista que filtra informes",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es una forma de engaño en atribución: una fachada hacktivista detrás de la que opera un estado. Igual que la false flag, obliga a evaluar el engaño deliberado."
+    },
+    {
+      "id": "qfieneh",
+      "enunciado": "En la escala Admiralty (OTAN), ¿qué evalúan las letras A–F?",
+      "opciones": [
+        {
+          "texto": "La fiabilidad de la fuente",
+          "correcta": true
+        },
+        {
+          "texto": "La credibilidad de la información",
+          "correcta": false
+        },
+        {
+          "texto": "La severidad del incidente",
+          "correcta": false
+        },
+        {
+          "texto": "El nivel de inteligencia",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Letras A–F: fiabilidad de la fuente (A totalmente fiable … F no evaluable). Números 1–6: credibilidad de la información (1 confirmada … 6 no evaluable)."
+    },
+    {
+      "id": "qid8nw1",
+      "enunciado": "Un informe calificado «B2» significa…",
+      "opciones": [
+        {
+          "texto": "Fuente no evaluable, información confirmada",
+          "correcta": false
+        },
+        {
+          "texto": "Fuente normalmente fiable, información probablemente cierta",
+          "correcta": true
+        },
+        {
+          "texto": "Segunda fuente, prioridad 2",
+          "correcta": false
+        },
+        {
+          "texto": "Nivel táctico, 2 días de vigencia",
+          "correcta": false
+        }
+      ],
+      "explicacion": "B = normalmente fiable; 2 = probablemente cierta. Los dos ejes son independientes."
+    },
+    {
+      "id": "qt3qs5w",
+      "enunciado": "¿Por qué la escala Admiralty usa dos ejes independientes?",
+      "opciones": [
+        {
+          "texto": "Por tradición militar, sin motivo analítico",
+          "correcta": false
+        },
+        {
+          "texto": "Porque una fuente fiable puede dar una información dudosa y viceversa",
+          "correcta": true
+        },
+        {
+          "texto": "Porque así se calcula el CVSS",
+          "correcta": false
+        },
+        {
+          "texto": "Para poder sumarlos en una única nota",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Fiabilidad de quién informa y credibilidad de lo que informa son cosas distintas y se valoran por separado."
+    },
+    {
+      "id": "qw400yp",
+      "enunciado": "Según ICD 203, la expresión «likely» (probable) corresponde aproximadamente a…",
+      "opciones": [
+        {
+          "texto": "20–45 %",
+          "correcta": false
+        },
+        {
+          "texto": "55–80 %",
+          "correcta": true
+        },
+        {
+          "texto": "80–95 %",
+          "correcta": false
+        },
+        {
+          "texto": "95–99 %",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las Words of Estimative Probability estandarizan términos: likely ≈ 55–80 %."
+    },
+    {
+      "id": "qub90w9",
+      "enunciado": "¿Qué relación hay entre la probabilidad estimada y la confianza analítica (analytic confidence) en ICD 203?",
+      "opciones": [
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "Son independientes: se puede tener confianza baja en una estimación de probabilidad alta",
+          "correcta": true
+        },
+        {
+          "texto": "La confianza siempre es igual a la probabilidad",
+          "correcta": false
+        },
+        {
+          "texto": "La confianza solo se usa si la probabilidad supera el 50 %",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La probabilidad habla del evento; la confianza (baja, media, alta) habla de la solidez de las fuentes y la consistencia de la evidencia que sostiene el juicio."
+    },
+    {
+      "id": "qg3jssl",
+      "enunciado": "¿Qué busca la OPSEC del analista durante la recolección?",
+      "opciones": [
+        {
+          "texto": "Publicar los hallazgos lo antes posible",
+          "correcta": false
+        },
+        {
+          "texto": "Evitar que el adversario detecte la investigación (p. ej. investigación pasiva y managed attribution)",
+          "correcta": true
+        },
+        {
+          "texto": "Conseguir acceso a la infraestructura del atacante",
+          "correcta": false
+        },
+        {
+          "texto": "Cifrar los informes finales",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Interactuar con la infraestructura del adversario puede alertarle. Se prefiere la recolección pasiva y entornos de atribución gestionada."
+    },
+    {
+      "id": "qjpj89u",
+      "enunciado": "¿Cuál de estas acciones rompe más la OPSEC del analista?",
+      "opciones": [
+        {
+          "texto": "Consultar passive DNS de un dominio sospechoso",
+          "correcta": false
+        },
+        {
+          "texto": "Buscar el certificado en Certificate Transparency",
+          "correcta": false
+        },
+        {
+          "texto": "Visitar directamente el panel del C2 desde la IP corporativa",
+          "correcta": true
+        },
+        {
+          "texto": "Consultar un informe público del actor",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Conectar directamente desde infraestructura propia identificable expone la investigación; las otras son fuentes pasivas."
+    }
+  ],
+  "redaccion": []
+}

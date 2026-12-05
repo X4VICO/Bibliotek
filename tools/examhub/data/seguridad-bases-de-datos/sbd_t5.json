@@ -1,0 +1,367 @@
+{
+  "asignatura": "Seguridad en bases de datos",
+  "asignatura_slug": "seguridad-bases-de-datos",
+  "tema": "5 · Catálogo, variables y bastionado de MySQL",
+  "tema_id": "sbd_t5",
+  "orden": 50,
+  "test": [
+    {
+      "id": "qhgoe0a",
+      "enunciado": "Empareja cada base de datos del sistema de MySQL con su contenido",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "information_schema",
+          "Metadatos virtuales de solo lectura generados en tiempo real"
+        ],
+        [
+          "mysql",
+          "Usuarios, contraseñas cifradas y privilegios, persistentes en disco"
+        ],
+        [
+          "performance_schema",
+          "Instrumentación del rendimiento (consultas, esperas, bloqueos)"
+        ],
+        [
+          "sys",
+          "Vistas y procedimientos para interpretar performance_schema"
+        ]
+      ],
+      "explicacion": "El catálogo es «la base de datos sobre la base de datos»."
+    },
+    {
+      "id": "qbho3df",
+      "enunciado": "¿Qué objetos ve un usuario al consultar information_schema?",
+      "opciones": [
+        {
+          "texto": "Solo aquellos sobre los que tiene permisos",
+          "correcta": true
+        },
+        {
+          "texto": "Todos los del servidor",
+          "correcta": false
+        },
+        {
+          "texto": "Solo los que ha creado él",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguno si no es root",
+          "correcta": false
+        }
+      ],
+      "explicacion": "information_schema es virtual y respeta los privilegios del usuario que consulta."
+    },
+    {
+      "id": "q01hzpw",
+      "enunciado": "¿Qué tabla de la BD mysql guarda los privilegios GLOBALES?",
+      "opciones": [
+        {
+          "texto": "mysql.user",
+          "correcta": true
+        },
+        {
+          "texto": "mysql.db",
+          "correcta": false
+        },
+        {
+          "texto": "mysql.tables_priv",
+          "correcta": false
+        },
+        {
+          "texto": "mysql.columns_priv",
+          "correcta": false
+        }
+      ],
+      "explicacion": "mysql.db = nivel base de datos; tables_priv = tabla; columns_priv = columna; procs_priv = procedimientos. Los más específicos prevalecen."
+    },
+    {
+      "id": "q30ek12",
+      "enunciado": "¿Cuándo es necesario FLUSH PRIVILEGES?",
+      "opciones": [
+        {
+          "texto": "Solo si se modifican directamente las tablas de privilegios con UPDATE/DELETE",
+          "correcta": true
+        },
+        {
+          "texto": "Siempre después de un GRANT",
+          "correcta": false
+        },
+        {
+          "texto": "Después de cada SELECT sobre mysql.user",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca existe en MySQL 8",
+          "correcta": false
+        }
+      ],
+      "explicacion": "GRANT y REVOKE ya aplican los cambios en memoria."
+    },
+    {
+      "id": "q80rut0",
+      "enunciado": "En una cuenta 'app'@'%', ¿qué significa el %?",
+      "opciones": [
+        {
+          "texto": "Que puede conectarse desde cualquier host",
+          "correcta": true
+        },
+        {
+          "texto": "Que no tiene contraseña",
+          "correcta": false
+        },
+        {
+          "texto": "Que tiene todos los privilegios",
+          "correcta": false
+        },
+        {
+          "texto": "Que solo se conecta desde localhost",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por seguridad es mejor un host concreto: 'app'@'192.168.1.20'."
+    },
+    {
+      "id": "qbw6plo",
+      "enunciado": "¿Qué diferencia hay entre SELECT y SHOW?",
+      "opciones": [
+        {
+          "texto": "SELECT devuelve datos; SHOW devuelve metadatos",
+          "correcta": true
+        },
+        {
+          "texto": "Son equivalentes",
+          "correcta": false
+        },
+        {
+          "texto": "SHOW solo funciona con root",
+          "correcta": false
+        },
+        {
+          "texto": "SELECT no puede consultar information_schema",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, SHOW DATABASES se traduce internamente en un SELECT sobre information_schema.SCHEMATA."
+    },
+    {
+      "id": "qevsciz",
+      "enunciado": "SELECT LOAD_FILE('/etc/passwd') devuelve NULL. ¿Cuáles pueden ser las causas («triple aduana»)? (elige 3)",
+      "opciones": [
+        {
+          "texto": "El usuario no tiene el privilegio FILE",
+          "correcta": true
+        },
+        {
+          "texto": "El fichero está fuera de la ruta permitida por secure_file_priv",
+          "correcta": true
+        },
+        {
+          "texto": "El usuario del SO que ejecuta mysqld no tiene permiso de lectura sobre el fichero o de ejecución sobre las carpetas",
+          "correcta": true
+        },
+        {
+          "texto": "La tabla no tiene clave primaria",
+          "correcta": false
+        },
+        {
+          "texto": "autocommit está activado",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Dos condiciones son de MySQL (FILE y secure_file_priv) y una del sistema operativo."
+    },
+    {
+      "id": "qx6cbne",
+      "enunciado": "¿Qué significa secure_file_priv con valor vacío ('')?",
+      "opciones": [
+        {
+          "texto": "Que se puede leer y escribir ficheros en cualquier ruta",
+          "correcta": true
+        },
+        {
+          "texto": "Que está deshabilitado leer y escribir ficheros",
+          "correcta": false
+        },
+        {
+          "texto": "Que solo se permite en /tmp",
+          "correcta": false
+        },
+        {
+          "texto": "Que solo puede hacerlo root",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Una carpeta concreta = solo ahí; '' = cualquier ruta (inseguro); NULL = deshabilitado."
+    },
+    {
+      "id": "q7mkqix",
+      "enunciado": "¿Por qué mysqld no debe ejecutarse como root ni con un usuario personal?",
+      "opciones": [
+        {
+          "texto": "Porque LOAD_FILE() e INTO OUTFILE podrían leer o escribir cualquier fichero al que ese usuario tenga acceso",
+          "correcta": true
+        },
+        {
+          "texto": "Porque consume más memoria",
+          "correcta": false
+        },
+        {
+          "texto": "Porque no se puede conectar desde Workbench",
+          "correcta": false
+        },
+        {
+          "texto": "Porque desactiva InnoDB",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lo correcto es un usuario dedicado (mysql) con permisos solo sobre su datadir."
+    },
+    {
+      "id": "qst3nh5",
+      "enunciado": "¿Qué prefijo identifica las variables de usuario y las de sistema en MySQL?",
+      "opciones": [
+        {
+          "texto": "@ para las de usuario y @@ para las de sistema",
+          "correcta": true
+        },
+        {
+          "texto": "@@ para las de usuario y @ para las de sistema",
+          "correcta": false
+        },
+        {
+          "texto": "$ para ambas",
+          "correcta": false
+        },
+        {
+          "texto": "# para las de sistema",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las de usuario viven en la sesión que las crea; las locales se declaran con DECLARE dentro de procedimientos."
+    },
+    {
+      "id": "qelrrj3",
+      "enunciado": "Dentro de un SELECT, ¿qué operador se usa para asignar un valor a una variable de usuario?",
+      "opciones": [
+        {
+          "texto": "=",
+          "correcta": false
+        },
+        {
+          "texto": ":=",
+          "correcta": true
+        },
+        {
+          "texto": "==",
+          "correcta": false
+        },
+        {
+          "texto": "<-",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En SET se usa =, pero dentro de SELECT el = es comparación, así que se asigna con :=."
+    },
+    {
+      "id": "qpm0zje",
+      "enunciado": "¿Cuál es el orden de precedencia de la configuración de MySQL, de mayor a menor?",
+      "opciones": [
+        {
+          "texto": "Línea de comandos → ficheros de configuración (my.cnf/my.ini) → valores por defecto internos",
+          "correcta": true
+        },
+        {
+          "texto": "Ficheros de configuración → línea de comandos → valores por defecto",
+          "correcta": false
+        },
+        {
+          "texto": "Valores por defecto → línea de comandos → ficheros",
+          "correcta": false
+        },
+        {
+          "texto": "my.ini siempre manda sobre todo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por eso a veces un cambio en my.cnf «no funciona». Un SET GLOBAL dura hasta el reinicio (SET PERSIST lo guarda)."
+    },
+    {
+      "id": "qrqhsed",
+      "enunciado": "¿Qué hace mysql_secure_installation? (elige 4)",
+      "opciones": [
+        {
+          "texto": "Asignar una contraseña robusta a root",
+          "correcta": true
+        },
+        {
+          "texto": "Eliminar los usuarios anónimos",
+          "correcta": true
+        },
+        {
+          "texto": "Impedir el acceso remoto de root",
+          "correcta": true
+        },
+        {
+          "texto": "Eliminar la base de datos test",
+          "correcta": true
+        },
+        {
+          "texto": "Activar el general_log",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Al final recarga los privilegios. Una instalación por defecto está pensada para funcionar, no para ser segura."
+    },
+    {
+      "id": "qrwabyr",
+      "enunciado": "Empareja cada parámetro con su valor seguro",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "local_infile",
+          "OFF"
+        ],
+        [
+          "bind_address",
+          "127.0.0.1 o una IP interna"
+        ],
+        [
+          "require_secure_transport",
+          "ON (obliga a TLS)"
+        ],
+        [
+          "general_log",
+          "OFF en producción"
+        ]
+      ],
+      "explicacion": "secure_file_priv debe apuntar a una carpeta concreta y log_error debe estar activado."
+    },
+    {
+      "id": "qi3oqi4",
+      "enunciado": "¿Qué fichero del cliente puede guardar contraseñas escritas en sentencias y debe protegerse?",
+      "opciones": [
+        {
+          "texto": "~/.mysql_history",
+          "correcta": true
+        },
+        {
+          "texto": "my.cnf solo",
+          "correcta": false
+        },
+        {
+          "texto": "/etc/hosts",
+          "correcta": false
+        },
+        {
+          "texto": "information_schema.TABLES",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También son sensibles my.cnf, el datadir, los logs y las copias de seguridad."
+    }
+  ],
+  "redaccion": []
+}

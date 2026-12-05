@@ -1,0 +1,361 @@
+{
+  "asignatura": "Seguridad en bases de datos",
+  "asignatura_slug": "seguridad-bases-de-datos",
+  "tema": "3 · Transacciones",
+  "tema_id": "sbd_t3",
+  "orden": 30,
+  "test": [
+    {
+      "id": "qz06um0",
+      "enunciado": "¿Qué es una transacción?",
+      "opciones": [
+        {
+          "texto": "Una unidad lógica e indivisible de trabajo: o se ejecutan todas sus sentencias o ninguna",
+          "correcta": true
+        },
+        {
+          "texto": "Cualquier consulta SELECT",
+          "correcta": false
+        },
+        {
+          "texto": "Una copia de seguridad incremental",
+          "correcta": false
+        },
+        {
+          "texto": "Un bloqueo de tabla",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El ejemplo clásico es la transferencia bancaria: restar de una cuenta y sumar en otra tiene que ocurrir junto."
+    },
+    {
+      "id": "qmzpg5f",
+      "enunciado": "Empareja cada propiedad ACID con su significado",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Atomicity",
+          "Todo o nada"
+        ],
+        [
+          "Consistency",
+          "Pasa de un estado válido a otro válido"
+        ],
+        [
+          "Isolation",
+          "No interfiere con otras transacciones concurrentes"
+        ],
+        [
+          "Durability",
+          "Una vez confirmada, persiste aunque el sistema falle después"
+        ]
+      ],
+      "explicacion": "Son las garantías que da una transacción."
+    },
+    {
+      "id": "qolap5y",
+      "enunciado": "¿Qué motor de MySQL es transaccional?",
+      "opciones": [
+        {
+          "texto": "InnoDB",
+          "correcta": true
+        },
+        {
+          "texto": "MyISAM",
+          "correcta": false
+        },
+        {
+          "texto": "MEMORY",
+          "correcta": false
+        },
+        {
+          "texto": "CSV",
+          "correcta": false
+        }
+      ],
+      "explicacion": "InnoDB (por defecto desde MySQL 5.5) tiene transacciones, bloqueo por fila y claves foráneas. MyISAM no: un ROLLBACK solo da el warning 1196."
+    },
+    {
+      "id": "qqytqim",
+      "enunciado": "Con autocommit = 1 (valor por defecto), ¿qué ocurre con cada sentencia?",
+      "opciones": [
+        {
+          "texto": "Es una transacción independiente que se confirma al instante",
+          "correcta": true
+        },
+        {
+          "texto": "Se acumula hasta un COMMIT explícito",
+          "correcta": false
+        },
+        {
+          "texto": "Solo se confirman los SELECT",
+          "correcta": false
+        },
+        {
+          "texto": "Se deshace al cerrar la sesión",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si una sentencia falla, solo esa se descarta; las anteriores ya están confirmadas."
+    },
+    {
+      "id": "q2nayi4",
+      "enunciado": "¿Qué diferencia hay entre SET autocommit = 0 y START TRANSACTION?",
+      "opciones": [
+        {
+          "texto": "autocommit = 0 deja toda la sesión en modo transaccional; START TRANSACTION abre una sola transacción y al cerrarla se vuelve al modo anterior",
+          "correcta": true
+        },
+        {
+          "texto": "Son exactamente lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "START TRANSACTION afecta a todas las sesiones",
+          "correcta": false
+        },
+        {
+          "texto": "autocommit = 0 solo afecta a los SELECT",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Con autocommit = 0, tras cada COMMIT/ROLLBACK empieza otra transacción automáticamente."
+    },
+    {
+      "id": "qkhqgrh",
+      "enunciado": "¿Cuáles de estas sentencias provocan un COMMIT implícito? (elige 3)",
+      "opciones": [
+        {
+          "texto": "CREATE TABLE",
+          "correcta": true
+        },
+        {
+          "texto": "TRUNCATE TABLE",
+          "correcta": true
+        },
+        {
+          "texto": "GRANT",
+          "correcta": true
+        },
+        {
+          "texto": "UPDATE",
+          "correcta": false
+        },
+        {
+          "texto": "SELECT",
+          "correcta": false
+        }
+      ],
+      "explicacion": "DDL (CREATE, ALTER, DROP, TRUNCATE, RENAME), DCL (GRANT, REVOKE), LOCK TABLES o un nuevo START TRANSACTION confirman lo que hubiera abierto."
+    },
+    {
+      "id": "q513n33",
+      "enunciado": "¿Por qué TRUNCATE no se puede deshacer con ROLLBACK y DELETE sí?",
+      "opciones": [
+        {
+          "texto": "Porque TRUNCATE es DDL y hace COMMIT implícito",
+          "correcta": true
+        },
+        {
+          "texto": "Porque TRUNCATE es más lento",
+          "correcta": false
+        },
+        {
+          "texto": "Porque DELETE no borra realmente los datos",
+          "correcta": false
+        },
+        {
+          "texto": "Sí se puede deshacer, igual que DELETE",
+          "correcta": false
+        }
+      ],
+      "explicacion": "DELETE es DML y es transaccional; TRUNCATE no."
+    },
+    {
+      "id": "qhr2aaj",
+      "enunciado": "Dentro de una transacción, una sentencia da error (p. ej. viola un CHECK). ¿Qué pasa con la transacción?",
+      "opciones": [
+        {
+          "texto": "Sigue abierta: solo falla esa sentencia; hay que cerrarla con COMMIT o ROLLBACK",
+          "correcta": true
+        },
+        {
+          "texto": "Se deshace automáticamente entera",
+          "correcta": false
+        },
+        {
+          "texto": "Se confirma lo que iba bien automáticamente",
+          "correcta": false
+        },
+        {
+          "texto": "Se cierra la sesión",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En el ejercicio de la transferencia con CHECK (saldo >= 0) la BD queda incoherente hasta que se hace ROLLBACK."
+    },
+    {
+      "id": "qc1puf5",
+      "enunciado": "¿Por qué un id AUTO_INCREMENT no sirve como número de factura correlativo?",
+      "opciones": [
+        {
+          "texto": "Porque AUTO_INCREMENT no es transaccional: un ROLLBACK no devuelve el id consumido y quedan huecos",
+          "correcta": true
+        },
+        {
+          "texto": "Porque se reinicia cada día",
+          "correcta": false
+        },
+        {
+          "texto": "Porque solo admite números pares",
+          "correcta": false
+        },
+        {
+          "texto": "Porque no puede ser clave primaria",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las facturas deben ser correlativas sin huecos."
+    },
+    {
+      "id": "q8qj0bs",
+      "enunciado": "¿Se revierte con ROLLBACK una sentencia SET @var = 7?",
+      "opciones": [
+        {
+          "texto": "Sí, como cualquier otra sentencia",
+          "correcta": false
+        },
+        {
+          "texto": "No: las sentencias SET no se revierten",
+          "correcta": true
+        },
+        {
+          "texto": "Solo si autocommit = 0",
+          "correcta": false
+        },
+        {
+          "texto": "Solo en MyISAM",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Las variables de usuario no forman parte de los datos transaccionales."
+    },
+    {
+      "id": "qmuoo72",
+      "enunciado": "START TRANSACTION; INSERT A; SAVEPOINT a; INSERT B; ROLLBACK TO a; COMMIT; ¿Qué queda guardado?",
+      "opciones": [
+        {
+          "texto": "Solo A",
+          "correcta": true
+        },
+        {
+          "texto": "A y B",
+          "correcta": false
+        },
+        {
+          "texto": "Solo B",
+          "correcta": false
+        },
+        {
+          "texto": "Nada",
+          "correcta": false
+        }
+      ],
+      "explicacion": "ROLLBACK TO deshace lo posterior al savepoint sin cerrar la transacción; el COMMIT confirma A."
+    },
+    {
+      "id": "qlp85gm",
+      "enunciado": "Tras SAVEPOINT P1; … SAVEPOINT P2; … ROLLBACK TO P1; ¿se puede hacer después ROLLBACK TO P2?",
+      "opciones": [
+        {
+          "texto": "Sí",
+          "correcta": false
+        },
+        {
+          "texto": "No: ROLLBACK TO P1 elimina los savepoints posteriores, incluido P2",
+          "correcta": true
+        },
+        {
+          "texto": "Solo si se hace COMMIT antes",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si P2 se creó con RELEASE",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Al revés sí funciona: tras ROLLBACK TO P2 aún existe P1."
+    },
+    {
+      "id": "qzt65y0",
+      "enunciado": "Dentro de tu propia sesión haces un UPDATE sin COMMIT. ¿Ves el cambio con un SELECT?",
+      "opciones": [
+        {
+          "texto": "Sí: tu sesión ve sus propios cambios no confirmados, aunque otras sesiones no",
+          "correcta": true
+        },
+        {
+          "texto": "No, hasta que hagas COMMIT",
+          "correcta": false
+        },
+        {
+          "texto": "Solo con READ UNCOMMITTED",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si autocommit = 1",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los cambios están en el buffer pool en RAM; ver los tuyos no es una lectura sucia."
+    },
+    {
+      "id": "q6p7r35",
+      "enunciado": "En un procedimiento almacenado, ¿cuál es el equivalente de un try/except para hacer ROLLBACK ante errores?",
+      "opciones": [
+        {
+          "texto": "DECLARE … HANDLER FOR SQLEXCEPTION",
+          "correcta": true
+        },
+        {
+          "texto": "SAVEPOINT",
+          "correcta": false
+        },
+        {
+          "texto": "LOCK TABLES",
+          "correcta": false
+        },
+        {
+          "texto": "SIGNAL SQLSTATE solo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El handler puede ser CONTINUE o EXIT (UNDO no está soportado) y captura errores como violaciones de PK/FK o falta de privilegios."
+    },
+    {
+      "id": "qge7med",
+      "enunciado": "¿Qué consulta permite ver las transacciones InnoDB activas?",
+      "opciones": [
+        {
+          "texto": "SELECT … FROM information_schema.INNODB_TRX",
+          "correcta": true
+        },
+        {
+          "texto": "SHOW TRANSACTIONS",
+          "correcta": false
+        },
+        {
+          "texto": "SELECT @@autocommit",
+          "correcta": false
+        },
+        {
+          "texto": "SHOW ENGINES",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, COUNT(*) filtrando por trx_mysql_thread_id = CONNECTION_ID() indica si tu sesión tiene una transacción abierta."
+    }
+  ],
+  "redaccion": []
+}

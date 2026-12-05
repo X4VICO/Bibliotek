@@ -1,0 +1,374 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "1 · Fundamentos de paralelismo y C",
+  "tema_id": "ecpsd_t1",
+  "orden": 10,
+  "test": [
+    {
+      "id": "q25w0jf",
+      "enunciado": "Empareja cada concepto con su definición",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Proceso",
+          "Programa en ejecución con su propio espacio de memoria"
+        ],
+        [
+          "Thread",
+          "Unidad de ejecución ligera que comparte la memoria del proceso"
+        ],
+        [
+          "Core",
+          "Unidad física de la CPU que ejecuta instrucciones"
+        ]
+      ],
+      "explicacion": "Los hilos de un mismo proceso comparten memoria; los procesos no."
+    },
+    {
+      "id": "qpzgwr5",
+      "enunciado": "¿Qué diferencia fundamental hay entre OpenMP y MPI?",
+      "opciones": [
+        {
+          "texto": "OpenMP comparte variables entre hilos (memoria compartida); MPI comunica datos entre procesos con mensajes (memoria distribuida)",
+          "correcta": true
+        },
+        {
+          "texto": "OpenMP solo funciona en clústeres y MPI en una sola máquina",
+          "correcta": false
+        },
+        {
+          "texto": "MPI usa directivas #pragma y OpenMP llamadas a funciones",
+          "correcta": false
+        },
+        {
+          "texto": "Son dos nombres de la misma librería",
+          "correcta": false
+        }
+      ],
+      "explicacion": "OpenMP: una máquina con varios núcleos y directivas. MPI: varios nodos, procesos independientes y llamadas MPI_…."
+    },
+    {
+      "id": "qsazxb2",
+      "enunciado": "¿Cuál es el problema típico de cada modelo?",
+      "opciones": [
+        {
+          "texto": "Memoria compartida: condiciones de carrera. Memoria distribuida: comunicación costosa y deadlocks",
+          "correcta": true
+        },
+        {
+          "texto": "Memoria compartida: deadlocks de red. Memoria distribuida: condiciones de carrera",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguno de los dos tiene problemas si se compila con -O2",
+          "correcta": false
+        },
+        {
+          "texto": "Ambos solo sufren desbordamiento de enteros",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Al compartir variables, dos hilos pueden pisarse; al pasar mensajes, la comunicación cuesta y hay que programarla bien."
+    },
+    {
+      "id": "q5ql0w6",
+      "enunciado": "Un programa tarda 12 s en secuencial y 4 s con 4 hilos. ¿Speedup y eficiencia?",
+      "opciones": [
+        {
+          "texto": "S = 3; E = 75 %",
+          "correcta": true
+        },
+        {
+          "texto": "S = 4; E = 100 %",
+          "correcta": false
+        },
+        {
+          "texto": "S = 3; E = 33 %",
+          "correcta": false
+        },
+        {
+          "texto": "S = 0,33; E = 8 %",
+          "correcta": false
+        }
+      ],
+      "explicacion": "S = Tsec/Tpar = 12/4 = 3. E = S/P = 3/4 = 0,75."
+    },
+    {
+      "id": "qitz5tj",
+      "enunciado": "Si el 90 % de un programa es paralelizable, ¿cuál es el speedup máximo teórico según Amdahl?",
+      "opciones": [
+        {
+          "texto": "9",
+          "correcta": false
+        },
+        {
+          "texto": "10",
+          "correcta": true
+        },
+        {
+          "texto": "90",
+          "correcta": false
+        },
+        {
+          "texto": "Infinito con suficientes procesadores",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Smax = 1/(1−f) = 1/(1−0,9) = 10, por muchos procesadores que se añadan."
+    },
+    {
+      "id": "qr1x30e",
+      "enunciado": "Según la ley de Amdahl, ¿qué limita la mejora al añadir procesadores?",
+      "opciones": [
+        {
+          "texto": "La fracción secuencial del programa",
+          "correcta": true
+        },
+        {
+          "texto": "La velocidad del disco",
+          "correcta": false
+        },
+        {
+          "texto": "El número de variables globales",
+          "correcta": false
+        },
+        {
+          "texto": "El compilador utilizado",
+          "correcta": false
+        }
+      ],
+      "explicacion": "S(P) = 1/((1−f) + f/P). La parte que no se puede paralelizar acaba dominando."
+    },
+    {
+      "id": "qqotm30",
+      "enunciado": "¿Por qué una versión paralela puede ser más lenta que la secuencial?",
+      "opciones": [
+        {
+          "texto": "Porque el overhead (crear hilos, sincronizar, comunicar) supera el tiempo ahorrado cuando el trabajo es pequeño",
+          "correcta": true
+        },
+        {
+          "texto": "Porque los hilos siempre se ejecutan de uno en uno",
+          "correcta": false
+        },
+        {
+          "texto": "Porque el paralelismo desactiva la caché",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca puede ser más lenta",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Paralelizar no garantiza más velocidad: hace falta trabajo suficiente para compensar el coste extra."
+    },
+    {
+      "id": "qreqs01",
+      "enunciado": "Un speedup S < 1 significa que…",
+      "opciones": [
+        {
+          "texto": "El programa es perfectamente paralelo",
+          "correcta": false
+        },
+        {
+          "texto": "El cálculo es incorrecto",
+          "correcta": false
+        },
+        {
+          "texto": "La versión paralela es más lenta que la secuencial",
+          "correcta": true
+        },
+        {
+          "texto": "Se ha usado un solo hilo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "S = 1 no hay mejora; S < 1 el paralelo es más lento."
+    },
+    {
+      "id": "q3bjqv8",
+      "enunciado": "¿Qué se pedía en la práctica para medir el rendimiento de forma fiable?",
+      "opciones": [
+        {
+          "texto": "Repetir cada experimento al menos 5 veces y tomar la mediana",
+          "correcta": true
+        },
+        {
+          "texto": "Ejecutar una sola vez con el máximo de hilos",
+          "correcta": false
+        },
+        {
+          "texto": "Medir solo la versión paralela",
+          "correcta": false
+        },
+        {
+          "texto": "Usar la media de 2 ejecuciones",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se mide T1 y TN, speedup = T1/TN y eficiencia = speedup/N."
+    },
+    {
+      "id": "qe29a34",
+      "enunciado": "¿Cuándo se puede paralelizar un bucle de forma segura?",
+      "opciones": [
+        {
+          "texto": "Cuando ninguna iteración necesita el resultado de otra",
+          "correcta": true
+        },
+        {
+          "texto": "Cuando tiene más de 1000 iteraciones",
+          "correcta": false
+        },
+        {
+          "texto": "Siempre que se use int en vez de long long",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si el bucle no tiene if",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es la independencia de iteraciones: si hay dependencias de datos, el reparto entre hilos da resultados incorrectos."
+    },
+    {
+      "id": "qixojdo",
+      "enunciado": "En C, a y b son int y se hace long long s = a[i] * b[i]; con valores grandes. ¿Qué ocurre?",
+      "opciones": [
+        {
+          "texto": "El producto se calcula en int y se desborda antes de guardarse en el long long",
+          "correcta": true
+        },
+        {
+          "texto": "Funciona bien porque s es long long",
+          "correcta": false
+        },
+        {
+          "texto": "El compilador da un error",
+          "correcta": false
+        },
+        {
+          "texto": "C convierte automáticamente a double",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Arreglo: (long long)a[i] * b[i]. Además, el desbordamiento de enteros con signo es comportamiento indefinido en C."
+    },
+    {
+      "id": "qpgi46p",
+      "enunciado": "¿Por qué MPI_Comm_rank recibe &rank y no rank?",
+      "opciones": [
+        {
+          "texto": "Porque necesita la dirección de la variable para escribir dentro de ella el identificador del proceso",
+          "correcta": true
+        },
+        {
+          "texto": "Porque rank es un puntero global",
+          "correcta": false
+        },
+        {
+          "texto": "Por convención, sin efecto real",
+          "correcta": false
+        },
+        {
+          "texto": "Porque rank es un array",
+          "correcta": false
+        }
+      ],
+      "explicacion": "&x es la dirección de memoria de x; las funciones de MPI escriben el resultado a través de ella."
+    },
+    {
+      "id": "q1dtojk",
+      "enunciado": "¿Qué hace #define N 100?",
+      "opciones": [
+        {
+          "texto": "Define una constante simbólica que el preprocesador sustituye por 100 antes de compilar",
+          "correcta": true
+        },
+        {
+          "texto": "Declara una variable entera modificable",
+          "correcta": false
+        },
+        {
+          "texto": "Reserva 100 bytes de memoria",
+          "correcta": false
+        },
+        {
+          "texto": "Importa una librería",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Evita repetir números y facilita cambiar el tamaño en un solo sitio."
+    },
+    {
+      "id": "ql6xcgt",
+      "enunciado": "Empareja cada orden con lo que hace",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "gcc -fopenmp prog.c -o prog",
+          "Compila un programa OpenMP"
+        ],
+        [
+          "mpicc prog.c -o prog",
+          "Compila un programa MPI"
+        ],
+        [
+          "mpirun -np 4 ./prog",
+          "Lanza 4 procesos MPI"
+        ]
+      ],
+      "explicacion": "mpicc es un compilador envoltorio que añade las librerías de MPI."
+    },
+    {
+      "id": "q5w116w",
+      "enunciado": "¿Qué problema puede dar declarar int a[N], b[N] con N = 1.000.000 dentro de main?",
+      "opciones": [
+        {
+          "texto": "Son unos 8 MB en la pila y puede producir un segmentation fault",
+          "correcta": true
+        },
+        {
+          "texto": "Ninguno, C no tiene límites",
+          "correcta": false
+        },
+        {
+          "texto": "El programa se vuelve no determinista",
+          "correcta": false
+        },
+        {
+          "texto": "Se convierte automáticamente en memoria compartida",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La pila tiene un tamaño limitado; para arrays grandes es mejor memoria dinámica o global."
+    },
+    {
+      "id": "q0acv8y",
+      "enunciado": "El orden en el que imprimen los hilos cambia entre ejecuciones. ¿Qué significa?",
+      "opciones": [
+        {
+          "texto": "Es no determinismo normal: el sistema operativo planifica los hilos; no implica que el cálculo esté mal",
+          "correcta": true
+        },
+        {
+          "texto": "El programa tiene una condición de carrera seguro",
+          "correcta": false
+        },
+        {
+          "texto": "El compilador está mal configurado",
+          "correcta": false
+        },
+        {
+          "texto": "Hay que usar una sola CPU",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El orden de ejecución de hilos y procesos no está garantizado."
+    }
+  ],
+  "redaccion": []
+}

@@ -1,0 +1,378 @@
+{
+  "asignatura": "Introducción a la Programación (Python)",
+  "asignatura_slug": "int-programacion",
+  "tema": "2 · Estructuras, funciones y ficheros",
+  "tema_id": "py_2",
+  "orden": 20,
+  "test": [
+    {
+      "id": "qro3ffo",
+      "enunciado": "¿Qué método de lista añade varios elementos de otra lista al final?",
+      "opciones": [
+        {
+          "texto": "extend()",
+          "correcta": true
+        },
+        {
+          "texto": "append()",
+          "correcta": false
+        },
+        {
+          "texto": "insert()",
+          "correcta": false
+        },
+        {
+          "texto": "add()",
+          "correcta": false
+        }
+      ],
+      "explicacion": "append([5,6]) añadiría la lista entera como un único elemento."
+    },
+    {
+      "id": "qwexlr3",
+      "enunciado": "¿Qué diferencia hay entre L.sort() y sorted(L)?",
+      "opciones": [
+        {
+          "texto": "sort() ordena la lista en el sitio y devuelve None; sorted() devuelve una lista nueva",
+          "correcta": true
+        },
+        {
+          "texto": "Son idénticas",
+          "correcta": false
+        },
+        {
+          "texto": "sorted() modifica la lista original",
+          "correcta": false
+        },
+        {
+          "texto": "sort() solo funciona con números",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para orden descendente: L.sort(reverse=True)."
+    },
+    {
+      "id": "q8p6ffn",
+      "enunciado": "¿Por qué no conviene crear una matriz con [[0]*m]*n?",
+      "opciones": [
+        {
+          "texto": "Porque todas las filas son referencias a la misma lista: cambiar una cambia todas",
+          "correcta": true
+        },
+        {
+          "texto": "Porque da error de sintaxis",
+          "correcta": false
+        },
+        {
+          "texto": "Porque crea una tupla",
+          "correcta": false
+        },
+        {
+          "texto": "Porque es más lenta",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lo correcto es [[0 for _ in range(m)] for _ in range(n)]."
+    },
+    {
+      "id": "qx5yh48",
+      "enunciado": "¿Qué hace d.get(\"edad\", 0) en un diccionario?",
+      "opciones": [
+        {
+          "texto": "Devuelve el valor de \"edad\" o 0 si la clave no existe",
+          "correcta": true
+        },
+        {
+          "texto": "Asigna 0 a la clave \"edad\"",
+          "correcta": false
+        },
+        {
+          "texto": "Borra la clave \"edad\"",
+          "correcta": false
+        },
+        {
+          "texto": "Da error si la clave no existe",
+          "correcta": false
+        }
+      ],
+      "explicacion": "d[\"edad\"] sí lanzaría KeyError si la clave no existe."
+    },
+    {
+      "id": "q7tb1we",
+      "enunciado": "¿Qué resultado da {1, 2, 2, 3}?",
+      "opciones": [
+        {
+          "texto": "{1, 2, 3}",
+          "correcta": true
+        },
+        {
+          "texto": "{1, 2, 2, 3}",
+          "correcta": false
+        },
+        {
+          "texto": "Error",
+          "correcta": false
+        },
+        {
+          "texto": "[1, 2, 3]",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los sets no admiten duplicados."
+    },
+    {
+      "id": "q5ger0y",
+      "enunciado": "Empareja cada operación de conjuntos con su operador",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Unión",
+          "a | b"
+        ],
+        [
+          "Intersección",
+          "a & b"
+        ],
+        [
+          "Diferencia",
+          "a - b"
+        ]
+      ],
+      "explicacion": "Para añadir un elemento se usa s.add(x)."
+    },
+    {
+      "id": "qpfa51g",
+      "enunciado": "¿Qué recogen *args y **kwargs en una función?",
+      "opciones": [
+        {
+          "texto": "*args los argumentos posicionales extra (tupla) y **kwargs los nominales extra (diccionario)",
+          "correcta": true
+        },
+        {
+          "texto": "*args los nominales y **kwargs los posicionales",
+          "correcta": false
+        },
+        {
+          "texto": "Son punteros como en C",
+          "correcta": false
+        },
+        {
+          "texto": "Solo sirven en las clases",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ejemplo: def total(*nums, **opts): return sum(nums)."
+    },
+    {
+      "id": "qpalm9m",
+      "enunciado": "¿Qué palabra clave hace falta para asignar una variable global dentro de una función?",
+      "opciones": [
+        {
+          "texto": "global",
+          "correcta": true
+        },
+        {
+          "texto": "static",
+          "correcta": false
+        },
+        {
+          "texto": "extern",
+          "correcta": false
+        },
+        {
+          "texto": "public",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para variables de una función envolvente se usa nonlocal. Leer una global no necesita nada."
+    },
+    {
+      "id": "qlk3oej",
+      "enunciado": "¿Qué produce [x*x for x in range(5) if x % 2 == 0]?",
+      "opciones": [
+        {
+          "texto": "[0, 4, 16]",
+          "correcta": true
+        },
+        {
+          "texto": "[0, 1, 4, 9, 16]",
+          "correcta": false
+        },
+        {
+          "texto": "[1, 9]",
+          "correcta": false
+        },
+        {
+          "texto": "[4, 16]",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Solo se elevan al cuadrado los pares: 0, 2 y 4."
+    },
+    {
+      "id": "q7jsa3f",
+      "enunciado": "En un try/except/else/finally, ¿cuándo se ejecuta finally?",
+      "opciones": [
+        {
+          "texto": "Siempre, haya o no excepción",
+          "correcta": true
+        },
+        {
+          "texto": "Solo si hay excepción",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si no hay excepción",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca, si hay un return",
+          "correcta": false
+        }
+      ],
+      "explicacion": "else se ejecuta solo si no hubo excepción."
+    },
+    {
+      "id": "qfv2yvv",
+      "enunciado": "¿Qué ventaja tiene abrir un fichero con with open(...) as f?",
+      "opciones": [
+        {
+          "texto": "Cierra el fichero automáticamente al salir del bloque, aunque haya errores",
+          "correcta": true
+        },
+        {
+          "texto": "Lo abre más rápido",
+          "correcta": false
+        },
+        {
+          "texto": "Lo cifra",
+          "correcta": false
+        },
+        {
+          "texto": "Permite abrir varios a la vez sin modos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sin with hay que llamar a f.close() para liberar recursos y asegurar la escritura."
+    },
+    {
+      "id": "qgxowca",
+      "enunciado": "Empareja cada modo de apertura con su efecto",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "\"w\"",
+          "Crea el fichero si no existe y escribe (sobrescribe)"
+        ],
+        [
+          "\"r+\"",
+          "Lee y edita un fichero existente"
+        ],
+        [
+          "\"wb\"",
+          "Escribe en binario"
+        ],
+        [
+          "\"rb\"",
+          "Lee en binario"
+        ]
+      ],
+      "explicacion": "f.seek(0) vuelve el cursor al inicio del fichero."
+    },
+    {
+      "id": "qu2lqti",
+      "enunciado": "¿Por qué se considera mala práctica from modulo import *?",
+      "opciones": [
+        {
+          "texto": "Mete todos los nombres en el espacio de nombres actual y puede causar conflictos",
+          "correcta": true
+        },
+        {
+          "texto": "Porque es más lento",
+          "correcta": false
+        },
+        {
+          "texto": "Porque no funciona con la librería estándar",
+          "correcta": false
+        },
+        {
+          "texto": "Porque obliga a usar alias",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Mejor import modulo, from modulo import funcion o import modulo as alias."
+    },
+    {
+      "id": "qdxk42y",
+      "enunciado": "¿Qué hace struct.pack(\"iif\", 42, 23, 3.14)?",
+      "opciones": [
+        {
+          "texto": "Convierte dos enteros y un float a una secuencia de bytes",
+          "correcta": true
+        },
+        {
+          "texto": "Comprime un fichero",
+          "correcta": false
+        },
+        {
+          "texto": "Cifra los valores",
+          "correcta": false
+        },
+        {
+          "texto": "Crea una lista",
+          "correcta": false
+        }
+      ],
+      "explicacion": "struct.unpack con el mismo formato recupera los valores. Las cadenas se codifican antes con encode(\"utf-8\")."
+    },
+    {
+      "id": "q5jore5",
+      "enunciado": "En el patrón Modelo-Vista-Controlador, ¿qué hace el controlador?",
+      "opciones": [
+        {
+          "texto": "Recibe la interacción del usuario, la procesa y pide o envía datos al modelo",
+          "correcta": true
+        },
+        {
+          "texto": "Dibuja la interfaz gráfica",
+          "correcta": false
+        },
+        {
+          "texto": "Guarda los datos en disco",
+          "correcta": false
+        },
+        {
+          "texto": "Es la base de datos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El modelo gestiona los datos y la vista es la interfaz que ve el usuario."
+    },
+    {
+      "id": "q31y45o",
+      "enunciado": "¿Qué diferencia hay entre L[:] y copy.deepcopy(L) en una lista de listas?",
+      "opciones": [
+        {
+          "texto": "L[:] es una copia superficial (las sublistas se comparten); deepcopy copia también las sublistas",
+          "correcta": true
+        },
+        {
+          "texto": "Son iguales",
+          "correcta": false
+        },
+        {
+          "texto": "L[:] no copia nada",
+          "correcta": false
+        },
+        {
+          "texto": "deepcopy solo copia el primer nivel",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Con copia superficial, modificar una sublista afecta a ambas copias."
+    }
+  ],
+  "redaccion": []
+}

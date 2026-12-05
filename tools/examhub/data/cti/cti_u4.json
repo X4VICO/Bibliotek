@@ -1,0 +1,405 @@
+{
+  "asignatura": "CTI",
+  "asignatura_slug": "cti",
+  "tema": "U4 · Pivoting, C2, malware e identidad",
+  "tema_id": "cti_u4",
+  "orden": 40,
+  "test": [
+    {
+      "id": "qt985x2",
+      "enunciado": "¿En qué consiste el pivoting de infraestructura?",
+      "opciones": [
+        {
+          "texto": "Partir de un indicador conocido (semilla) y descubrir infraestructura relacionada mediante un atributo compartido",
+          "correcta": true
+        },
+        {
+          "texto": "Saltar de un equipo comprometido a otro dentro de la red víctima",
+          "correcta": false
+        },
+        {
+          "texto": "Cambiar periódicamente la IP del C2",
+          "correcta": false
+        },
+        {
+          "texto": "Redirigir el tráfico del atacante a un sinkhole",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es recorrer el vértice de infraestructura del Diamond Model y sus aristas hacia capacidad y adversario."
+    },
+    {
+      "id": "qmj3eoi",
+      "enunciado": "¿Qué hace que un pivote sea «fuerte»?",
+      "opciones": [
+        {
+          "texto": "Que el atributo sea único y elegido explícitamente por el operador, dentro de una ventana temporal coherente",
+          "correcta": true
+        },
+        {
+          "texto": "Que lo compartan miles de servidores",
+          "correcta": false
+        },
+        {
+          "texto": "Que sea una IP de un proveedor cloud grande",
+          "correcta": false
+        },
+        {
+          "texto": "Que aparezca en muchos feeds",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Pivote fuerte: atributo único y elegido por el operador. Medio: necesita otras señales. Débil: nunca basta por sí solo."
+    },
+    {
+      "id": "qfwtlka",
+      "enunciado": "Dos dominios comparten el mismo proveedor de hosting grande. ¿Qué tipo de pivote es?",
+      "opciones": [
+        {
+          "texto": "Fuerte",
+          "correcta": false
+        },
+        {
+          "texto": "Medio",
+          "correcta": false
+        },
+        {
+          "texto": "Débil",
+          "correcta": true
+        },
+        {
+          "texto": "Definitivo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Compartir un proveedor masivo no relaciona nada por sí mismo; como mucho apoya otras señales."
+    },
+    {
+      "id": "q4ptqia",
+      "enunciado": "¿Cuáles de estas son fuentes pasivas típicas para pivotar? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Passive DNS",
+          "correcta": true
+        },
+        {
+          "texto": "Certificate Transparency",
+          "correcta": true
+        },
+        {
+          "texto": "Censys / Shodan",
+          "correcta": true
+        },
+        {
+          "texto": "Escanear con nmap el servidor del atacante",
+          "correcta": false
+        },
+        {
+          "texto": "Descargar el payload desde el C2 activo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Passive DNS, RDAP, Certificate Transparency, Shodan, Censys o urlscan permiten investigar sin tocar la infraestructura del adversario."
+    },
+    {
+      "id": "q9w8fcl",
+      "enunciado": "Empareja cada componente de una infraestructura de C2",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Team server",
+          "Servidor central del framework desde el que opera el atacante"
+        ],
+        [
+          "Redirector",
+          "Intermediario (VPS, CDN, proxy) que oculta el team server"
+        ],
+        [
+          "Implante / beacon",
+          "Programa en la víctima que llama al C2"
+        ]
+      ],
+      "explicacion": "El redirector protege el team server: si se quema, se cambia el redirector sin perder el servidor."
+    },
+    {
+      "id": "qpzrwai",
+      "enunciado": "¿Para qué sirven el sleep y el jitter en un beacon?",
+      "opciones": [
+        {
+          "texto": "Para evitar un patrón periódico fácil de detectar en la red",
+          "correcta": true
+        },
+        {
+          "texto": "Para cifrar el tráfico con TLS",
+          "correcta": false
+        },
+        {
+          "texto": "Para acelerar la exfiltración",
+          "correcta": false
+        },
+        {
+          "texto": "Para resolver el dominio del C2",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sleep fija el intervalo entre llamadas y el jitter lo aleatoriza, rompiendo la periodicidad que delataría al beacon."
+    },
+    {
+      "id": "q3pofmv",
+      "enunciado": "Ordena de más BARATA a más COSTOSA de cambiar estas huellas de un C2",
+      "opciones": [
+        {
+          "texto": "IP/dominio → valores por defecto y huellas TLS (JARM, JA4S) → hábitos del operador",
+          "correcta": true
+        },
+        {
+          "texto": "Hábitos del operador → IP/dominio → huellas TLS",
+          "correcta": false
+        },
+        {
+          "texto": "Huellas TLS → hábitos del operador → IP/dominio",
+          "correcta": false
+        },
+        {
+          "texto": "Todas cuestan lo mismo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "IPs y dominios rotan en minutos; configuraciones y huellas TLS cuestan más; los hábitos (proveedores, ritmo de despliegue, reutilización) son lo más difícil de cambiar."
+    },
+    {
+      "id": "qeei2sf",
+      "enunciado": "¿Qué significa el principio «agrupar no es atribuir»?",
+      "opciones": [
+        {
+          "texto": "Que nunca se debe agrupar infraestructura",
+          "correcta": false
+        },
+        {
+          "texto": "Que identificar herramienta o cluster no basta para nombrar a un actor: cada salto exige más evidencia",
+          "correcta": true
+        },
+        {
+          "texto": "Que la atribución es siempre automática",
+          "correcta": false
+        },
+        {
+          "texto": "Que solo los gobiernos pueden atribuir",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Escalones: herramienta (huella de fábrica) → cluster (señales elegidas por quien configuró) → operador (hábitos sostenidos) → actor nombrado (intrusiones completas, víctimas, TTPs, fuentes externas)."
+    },
+    {
+      "id": "qtqcb2y",
+      "enunciado": "Varios servidores responden con la misma huella JARM por defecto de Cobalt Strike. ¿Qué se puede concluir?",
+      "opciones": [
+        {
+          "texto": "Que probablemente ejecutan la misma herramienta, no que sean del mismo actor",
+          "correcta": true
+        },
+        {
+          "texto": "Que pertenecen al mismo grupo APT",
+          "correcta": false
+        },
+        {
+          "texto": "Que son honeypots",
+          "correcta": false
+        },
+        {
+          "texto": "Que comparten la misma víctima",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Una huella de fábrica identifica la herramienta; para hablar de cluster hacen falta señales elegidas por el operador."
+    },
+    {
+      "id": "qpv0103",
+      "enunciado": "Empareja cada tipo de hash con lo que permite",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "SHA-256",
+          "Identificar exactamente un fichero concreto"
+        ],
+        [
+          "imphash",
+          "Comparar por la tabla de importaciones"
+        ],
+        [
+          "ssdeep",
+          "Medir similitud por trozos (0–100)"
+        ],
+        [
+          "TLSH",
+          "Medir distancia entre ficheros (0 = idénticos)"
+        ]
+      ],
+      "explicacion": "SHA-256 es exacto; imphash, ssdeep y TLSH ayudan a encontrar variantes parecidas."
+    },
+    {
+      "id": "qvdh6qy",
+      "enunciado": "¿Por qué es tan útil extraer la configuración (config) de una muestra de malware en CTI?",
+      "opciones": [
+        {
+          "texto": "Porque datos como los C2, la versión o el BuildID sobreviven a la recompilación y permiten agrupar campañas",
+          "correcta": true
+        },
+        {
+          "texto": "Porque permite borrar el malware de la víctima",
+          "correcta": false
+        },
+        {
+          "texto": "Porque revela siempre el nombre del autor",
+          "correcta": false
+        },
+        {
+          "texto": "Porque cambia el hash de la muestra",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La config descifrada aporta indicadores más estables que el hash y se obtiene sin interactuar con la infraestructura activa."
+    },
+    {
+      "id": "qrnunw1",
+      "enunciado": "¿Para qué se usa la herramienta capa en el triaje de malware?",
+      "opciones": [
+        {
+          "texto": "Para descomprimir ficheros empaquetados",
+          "correcta": false
+        },
+        {
+          "texto": "Para identificar capacidades del binario y mapearlas a MITRE ATT&CK",
+          "correcta": true
+        },
+        {
+          "texto": "Para ejecutar el malware en una sandbox",
+          "correcta": false
+        },
+        {
+          "texto": "Para calcular el SHA-256",
+          "correcta": false
+        }
+      ],
+      "explicacion": "capa detecta funciones (cifrar, persistir, inyectar…) y las relaciona con técnicas de ATT&CK; YARA-X sirve para firmas."
+    },
+    {
+      "id": "qpgn32y",
+      "enunciado": "Una sandbox (tria.ge, ANY.RUN) no muestra ningún comportamiento malicioso de un fichero. ¿Qué se concluye?",
+      "opciones": [
+        {
+          "texto": "Que el fichero es inocuo",
+          "correcta": false
+        },
+        {
+          "texto": "Que no hay evidencia en ese entorno concreto; el malware pudo detectar la sandbox o esperar",
+          "correcta": true
+        },
+        {
+          "texto": "Que el hash está en lista blanca",
+          "correcta": false
+        },
+        {
+          "texto": "Que la sandbox está mal configurada seguro",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El malware comprueba hardware virtual, procesos de análisis o falta de actividad humana, o espera antes de actuar. Ausencia de evidencia no es inocuidad."
+    },
+    {
+      "id": "qpscwa7",
+      "enunciado": "¿Qué técnica permite robar la cookie de sesión DESPUÉS de que la víctima supere el MFA?",
+      "opciones": [
+        {
+          "texto": "Password spraying",
+          "correcta": false
+        },
+        {
+          "texto": "AiTM (adversary-in-the-middle)",
+          "correcta": true
+        },
+        {
+          "texto": "Pass-the-hash",
+          "correcta": false
+        },
+        {
+          "texto": "Kerberoasting",
+          "correcta": false
+        }
+      ],
+      "explicacion": "En AiTM el atacante hace de proxy entre la víctima y el login real, por lo que captura la cookie ya autenticada."
+    },
+    {
+      "id": "qh6656v",
+      "enunciado": "¿Qué tipo de MFA resiste el phishing?",
+      "opciones": [
+        {
+          "texto": "SMS",
+          "correcta": false
+        },
+        {
+          "texto": "Notificación push con aprobación",
+          "correcta": false
+        },
+        {
+          "texto": "FIDO2 / passkeys",
+          "correcta": true
+        },
+        {
+          "texto": "Código TOTP en una app",
+          "correcta": false
+        }
+      ],
+      "explicacion": "FIDO2/passkeys ligan la autenticación al dominio legítimo, así que un proxy de phishing no puede reutilizarla."
+    },
+    {
+      "id": "qccylx6",
+      "enunciado": "¿Qué hace un Initial Access Broker (IAB)?",
+      "opciones": [
+        {
+          "texto": "Vende accesos ya comprometidos a otros actores",
+          "correcta": true
+        },
+        {
+          "texto": "Gestiona el MFA de una empresa",
+          "correcta": false
+        },
+        {
+          "texto": "Publica IOCs en abierto",
+          "correcta": false
+        },
+        {
+          "texto": "Distribuye parches de seguridad",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los IAB obtienen acceso inicial y lo revenden, a menudo a afiliados de ransomware."
+    },
+    {
+      "id": "q28jwsz",
+      "enunciado": "¿Por qué Kerberos, NTLM, LDAP o AD CS se consideran Tier 0?",
+      "opciones": [
+        {
+          "texto": "Porque comprometerlos da control sobre la identidad de todo el dominio y permite persistencia y salto a la nube",
+          "correcta": true
+        },
+        {
+          "texto": "Porque son los servicios con menos tráfico",
+          "correcta": false
+        },
+        {
+          "texto": "Porque no requieren autenticación",
+          "correcta": false
+        },
+        {
+          "texto": "Porque solo existen en entornos de laboratorio",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Tier 0 son los activos cuyo compromiso supone el control total del entorno de identidad."
+    }
+  ],
+  "redaccion": []
+}

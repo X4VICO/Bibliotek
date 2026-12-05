@@ -1,0 +1,359 @@
+{
+  "asignatura": "Introducción a la Programación (Python)",
+  "asignatura_slug": "int-programacion",
+  "tema": "1 · Tipos, operadores y control de flujo",
+  "tema_id": "py_1",
+  "orden": 10,
+  "test": [
+    {
+      "id": "q3848vo",
+      "enunciado": "¿Qué devuelve 7 // 2 en Python?",
+      "opciones": [
+        {
+          "texto": "3",
+          "correcta": true
+        },
+        {
+          "texto": "3.5",
+          "correcta": false
+        },
+        {
+          "texto": "1",
+          "correcta": false
+        },
+        {
+          "texto": "4",
+          "correcta": false
+        }
+      ],
+      "explicacion": "// es la división entera; 7 / 2 da 3.5 y 7 % 2 da 1."
+    },
+    {
+      "id": "qc68bpb",
+      "enunciado": "¿Qué devuelve 2 ** 3?",
+      "opciones": [
+        {
+          "texto": "8",
+          "correcta": true
+        },
+        {
+          "texto": "6",
+          "correcta": false
+        },
+        {
+          "texto": "9",
+          "correcta": false
+        },
+        {
+          "texto": "5",
+          "correcta": false
+        }
+      ],
+      "explicacion": "** es la potencia."
+    },
+    {
+      "id": "q7s7jai",
+      "enunciado": "¿Qué valores se evalúan como falsos (falsy) en Python? (elige 3)",
+      "opciones": [
+        {
+          "texto": "0",
+          "correcta": true
+        },
+        {
+          "texto": "\"\" (cadena vacía)",
+          "correcta": true
+        },
+        {
+          "texto": "[] (lista vacía)",
+          "correcta": true
+        },
+        {
+          "texto": "\"False\" (cadena con texto)",
+          "correcta": false
+        },
+        {
+          "texto": "[0] (lista con un elemento)",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También 0.0, {}, set() y None. Cualquier cadena o lista no vacía es verdadera."
+    },
+    {
+      "id": "qrjgq5v",
+      "enunciado": "Con s = \"Hola\", ¿qué da s[1:3]?",
+      "opciones": [
+        {
+          "texto": "\"ol\"",
+          "correcta": true
+        },
+        {
+          "texto": "\"Hol\"",
+          "correcta": false
+        },
+        {
+          "texto": "\"ola\"",
+          "correcta": false
+        },
+        {
+          "texto": "\"oa\"",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El slicing incluye el índice inicial y excluye el final. s[-1] sería \"a\"."
+    },
+    {
+      "id": "q07rzj0",
+      "enunciado": "¿Qué hace a, b = b, a?",
+      "opciones": [
+        {
+          "texto": "Intercambia los valores de a y b",
+          "correcta": true
+        },
+        {
+          "texto": "Asigna b a ambas variables",
+          "correcta": false
+        },
+        {
+          "texto": "Da error de sintaxis",
+          "correcta": false
+        },
+        {
+          "texto": "Crea una tupla vacía",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es asignación múltiple con desempaquetado de tuplas."
+    },
+    {
+      "id": "qhfcayz",
+      "enunciado": "¿Cuál de estos tipos es inmutable?",
+      "opciones": [
+        {
+          "texto": "tuple",
+          "correcta": true
+        },
+        {
+          "texto": "list",
+          "correcta": false
+        },
+        {
+          "texto": "dict",
+          "correcta": false
+        },
+        {
+          "texto": "set",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Inmutables: int, float, bool, str y tuple. Mutables: list, dict y set."
+    },
+    {
+      "id": "qd871ld",
+      "enunciado": "¿Cómo se crea una tupla de un solo elemento?",
+      "opciones": [
+        {
+          "texto": "(1,)",
+          "correcta": true
+        },
+        {
+          "texto": "(1)",
+          "correcta": false
+        },
+        {
+          "texto": "[1]",
+          "correcta": false
+        },
+        {
+          "texto": "tuple 1",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sin la coma, (1) es simplemente el entero 1 entre paréntesis."
+    },
+    {
+      "id": "qb5zbw6",
+      "enunciado": "¿Qué imprime este código? for i in range(3): print(i)",
+      "opciones": [
+        {
+          "texto": "0, 1 y 2",
+          "correcta": true
+        },
+        {
+          "texto": "1, 2 y 3",
+          "correcta": false
+        },
+        {
+          "texto": "0, 1, 2 y 3",
+          "correcta": false
+        },
+        {
+          "texto": "3",
+          "correcta": false
+        }
+      ],
+      "explicacion": "range(n) va de 0 a n−1."
+    },
+    {
+      "id": "qfqh2a7",
+      "enunciado": "¿Cuándo se ejecuta el bloque else de un bucle while o for?",
+      "opciones": [
+        {
+          "texto": "Cuando el bucle termina sin haber salido por break",
+          "correcta": true
+        },
+        {
+          "texto": "Siempre que haya un break",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca: los bucles no tienen else",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si la condición es falsa desde el principio",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es una particularidad de Python poco conocida."
+    },
+    {
+      "id": "qg9ngbw",
+      "enunciado": "¿Qué expresión es el operador ternario de Python?",
+      "opciones": [
+        {
+          "texto": "\"par\" if x % 2 == 0 else \"impar\"",
+          "correcta": true
+        },
+        {
+          "texto": "x % 2 == 0 ? \"par\" : \"impar\"",
+          "correcta": false
+        },
+        {
+          "texto": "if x % 2 == 0 then \"par\" else \"impar\"",
+          "correcta": false
+        },
+        {
+          "texto": "iif(x % 2 == 0, \"par\", \"impar\")",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La sintaxis es valor_si_cierto if condición else valor_si_falso."
+    },
+    {
+      "id": "q3f3nlj",
+      "enunciado": "¿Qué diferencia hay entre == e is?",
+      "opciones": [
+        {
+          "texto": "== compara valores; is compara identidad (si son el mismo objeto)",
+          "correcta": true
+        },
+        {
+          "texto": "Son equivalentes",
+          "correcta": false
+        },
+        {
+          "texto": "is compara valores y == identidad",
+          "correcta": false
+        },
+        {
+          "texto": "is solo funciona con cadenas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para comparar con None se usa is None."
+    },
+    {
+      "id": "qdg9jiw",
+      "enunciado": "¿Qué devuelve \"a,b,c\".split(\",\")?",
+      "opciones": [
+        {
+          "texto": "['a', 'b', 'c']",
+          "correcta": true
+        },
+        {
+          "texto": "\"abc\"",
+          "correcta": false
+        },
+        {
+          "texto": "('a', 'b', 'c')",
+          "correcta": false
+        },
+        {
+          "texto": "['a,b,c']",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La operación inversa es \",\".join(lista)."
+    },
+    {
+      "id": "qzi8qad",
+      "enunciado": "¿Qué hace enumerate([\"a\", \"b\"]) en un for?",
+      "opciones": [
+        {
+          "texto": "Da pares (índice, valor): (0, \"a\") y (1, \"b\")",
+          "correcta": true
+        },
+        {
+          "texto": "Cuenta los elementos de la lista",
+          "correcta": false
+        },
+        {
+          "texto": "Ordena la lista",
+          "correcta": false
+        },
+        {
+          "texto": "Une la lista con otra",
+          "correcta": false
+        }
+      ],
+      "explicacion": "zip(a, b) recorre dos iterables en paralelo."
+    },
+    {
+      "id": "q7q9d70",
+      "enunciado": "Para calcular la letra del DNI se usa letras[dni % 23]. ¿Por qué % 23?",
+      "opciones": [
+        {
+          "texto": "Porque la cadena de letras de control tiene 23 posiciones y el resto da el índice",
+          "correcta": true
+        },
+        {
+          "texto": "Porque hay 23 comunidades autónomas",
+          "correcta": false
+        },
+        {
+          "texto": "Porque el DNI tiene 23 dígitos",
+          "correcta": false
+        },
+        {
+          "texto": "Es un número aleatorio",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El resto de dividir entre 23 siempre está entre 0 y 22."
+    },
+    {
+      "id": "qv4ldmd",
+      "enunciado": "¿Cómo convertirías un número a binario a mano, como en el ejercicio de Credit 0?",
+      "opciones": [
+        {
+          "texto": "Dividiendo entre 2 repetidamente y concatenando los restos al principio de la cadena",
+          "correcta": true
+        },
+        {
+          "texto": "Multiplicando por 2 hasta llegar a 1",
+          "correcta": false
+        },
+        {
+          "texto": "Sumando 2 en cada iteración",
+          "correcta": false
+        },
+        {
+          "texto": "Usando el operador **",
+          "correcta": false
+        }
+      ],
+      "explicacion": "resultado = str(div % 2) + resultado; div = div // 2, hasta que div sea 0. También existe bin()."
+    }
+  ],
+  "redaccion": []
+}

@@ -1,0 +1,401 @@
+{
+  "asignatura": "Estructura de Computadors, Paral·lelisme i Sistemes Distribuïts",
+  "asignatura_slug": "estructura-computadors",
+  "tema": "2 · OpenMP",
+  "tema_id": "ecpsd_t2",
+  "orden": 20,
+  "test": [
+    {
+      "id": "q8tcnta",
+      "enunciado": "¿Cuál es el orden del modelo fork-join de OpenMP?",
+      "opciones": [
+        {
+          "texto": "Hilo principal → fork al entrar en la región paralela → los hilos ejecutan el bloque → join al terminar → sigue el hilo principal",
+          "correcta": true
+        },
+        {
+          "texto": "Se crean todos los hilos al arrancar el programa y nunca se unen",
+          "correcta": false
+        },
+        {
+          "texto": "Cada función crea un proceso nuevo",
+          "correcta": false
+        },
+        {
+          "texto": "El hilo principal termina y los hilos siguen solos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se divide el trabajo entre hilos y después se vuelve a la ejecución secuencial."
+    },
+    {
+      "id": "qg8d4qv",
+      "enunciado": "Con #pragma omp parallel { printf(\"Hola des de fil %d\\n\", omp_get_thread_num()); } y 4 hilos, ¿qué se imprime?",
+      "opciones": [
+        {
+          "texto": "4 mensajes, uno por hilo, en un orden que puede cambiar en cada ejecución",
+          "correcta": true
+        },
+        {
+          "texto": "1 mensaje del hilo 0",
+          "correcta": false
+        },
+        {
+          "texto": "4 mensajes siempre en orden 0, 1, 2, 3",
+          "correcta": false
+        },
+        {
+          "texto": "Un error de compilación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Cada hilo ejecuta todo el bloque. Sin la directiva solo saldría «Hola des de fil 0»."
+    },
+    {
+      "id": "qpss1y0",
+      "enunciado": "¿Cómo se controla el número de hilos sin cambiar el código?",
+      "opciones": [
+        {
+          "texto": "Con la variable de entorno OMP_NUM_THREADS",
+          "correcta": true
+        },
+        {
+          "texto": "Con mpirun -np",
+          "correcta": false
+        },
+        {
+          "texto": "Recompilando con -O3",
+          "correcta": false
+        },
+        {
+          "texto": "No se puede: siempre usa todos los núcleos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, en PowerShell: $env:OMP_NUM_THREADS=2."
+    },
+    {
+      "id": "qn5ol38",
+      "enunciado": "¿Qué variables son privadas por defecto en una región paralela? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Las declaradas dentro de la región",
+          "correcta": true
+        },
+        {
+          "texto": "El índice del bucle de un omp for",
+          "correcta": true
+        },
+        {
+          "texto": "Las declaradas fuera de la región",
+          "correcta": false
+        },
+        {
+          "texto": "Los arrays globales",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lo declarado fuera normalmente es compartido. Escribir en una variable compartida sin sincronizar produce errores."
+    },
+    {
+      "id": "qps8ye9",
+      "enunciado": "¿Qué ocurre con este código? int suma = 0; #pragma omp parallel for … suma += i;",
+      "opciones": [
+        {
+          "texto": "Hay una condición de carrera: el resultado es incorrecto y distinto entre ejecuciones",
+          "correcta": true
+        },
+        {
+          "texto": "Funciona perfectamente",
+          "correcta": false
+        },
+        {
+          "texto": "No compila",
+          "correcta": false
+        },
+        {
+          "texto": "Se ejecuta en secuencial automáticamente",
+          "correcta": false
+        }
+      ],
+      "explicacion": "suma += i es leer, sumar y escribir; dos hilos pueden pisarse la actualización. Con 1 hilo daría bien."
+    },
+    {
+      "id": "qsrcrnw",
+      "enunciado": "¿Qué hace internamente reduction(+:suma)?",
+      "opciones": [
+        {
+          "texto": "Da a cada hilo una copia privada inicializada a 0, cada uno acumula en la suya y al final se combinan",
+          "correcta": true
+        },
+        {
+          "texto": "Bloquea suma con un mutex en cada iteración",
+          "correcta": false
+        },
+        {
+          "texto": "Ejecuta el bucle en un solo hilo",
+          "correcta": false
+        },
+        {
+          "texto": "Divide suma entre el número de hilos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El valor inicial es el neutro del operador (0 para +, 1 para *)."
+    },
+    {
+      "id": "qwuw77j",
+      "enunciado": "¿Por qué reduction es más rápido que critical o atomic para acumular una suma?",
+      "opciones": [
+        {
+          "texto": "Porque cada hilo suma en paralelo sobre su copia y solo se sincronizan una vez al final",
+          "correcta": true
+        },
+        {
+          "texto": "Porque reduction no sincroniza nunca",
+          "correcta": false
+        },
+        {
+          "texto": "Porque critical no funciona con enteros",
+          "correcta": false
+        },
+        {
+          "texto": "No lo es: critical es siempre más rápido",
+          "correcta": false
+        }
+      ],
+      "explicacion": "critical y atomic hacen que los hilos «hagan cola» en cada iteración."
+    },
+    {
+      "id": "q3w3n7s",
+      "enunciado": "¿Qué diferencia hay entre critical y atomic?",
+      "opciones": [
+        {
+          "texto": "critical protege un bloque de instrucciones; atomic protege una única operación sobre memoria y suele ser más eficiente",
+          "correcta": true
+        },
+        {
+          "texto": "atomic protege bloques y critical una operación",
+          "correcta": false
+        },
+        {
+          "texto": "Son idénticos",
+          "correcta": false
+        },
+        {
+          "texto": "atomic solo existe en MPI",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Ambos evitan carreras, pero atomic es más limitado y ligero."
+    },
+    {
+      "id": "qxv92gs",
+      "enunciado": "Con una matriz de 100×150 y collapse(2), ¿cuántas iteraciones se reparten entre los hilos?",
+      "opciones": [
+        {
+          "texto": "100",
+          "correcta": false
+        },
+        {
+          "texto": "150",
+          "correcta": false
+        },
+        {
+          "texto": "15.000",
+          "correcta": true
+        },
+        {
+          "texto": "250",
+          "correcta": false
+        }
+      ],
+      "explicacion": "collapse fusiona los dos bucles en un solo espacio de iteraciones; útil cuando el bucle externo es corto respecto al número de hilos."
+    },
+    {
+      "id": "qghzdwf",
+      "enunciado": "¿Qué requisito tiene collapse(2)?",
+      "opciones": [
+        {
+          "texto": "Que los bucles estén perfectamente anidados (nada entre medias) y sus iteraciones sean independientes",
+          "correcta": true
+        },
+        {
+          "texto": "Que la matriz sea cuadrada",
+          "correcta": false
+        },
+        {
+          "texto": "Que se use reduction",
+          "correcta": false
+        },
+        {
+          "texto": "Que haya exactamente 2 hilos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Si el bucle externo ya tiene muchas iteraciones, collapse solo añade sobrecarga."
+    },
+    {
+      "id": "qmldfx4",
+      "enunciado": "¿Dónde hay barreras implícitas en OpenMP? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Al final de cada omp for",
+          "correcta": true
+        },
+        {
+          "texto": "Al final de una región parallel",
+          "correcta": true
+        },
+        {
+          "texto": "Antes de cada printf",
+          "correcta": false
+        },
+        {
+          "texto": "Al principio de cada iteración",
+          "correcta": false
+        }
+      ],
+      "explicacion": "nowait elimina la barrera del final de un omp for."
+    },
+    {
+      "id": "qs8sg01",
+      "enunciado": "Se pone nowait en un primer bucle que escribe a[i] y el segundo bucle lee a[i]. ¿Qué pasa?",
+      "opciones": [
+        {
+          "texto": "Condición de carrera: un hilo puede leer a[i] antes de que otro lo haya escrito",
+          "correcta": true
+        },
+        {
+          "texto": "Nada: nowait solo afecta al rendimiento",
+          "correcta": false
+        },
+        {
+          "texto": "El compilador lo detecta y añade la barrera",
+          "correcta": false
+        },
+        {
+          "texto": "Se ejecuta en secuencial",
+          "correcta": false
+        }
+      ],
+      "explicacion": "nowait solo es seguro si los bucles son independientes."
+    },
+    {
+      "id": "qrrh2em",
+      "enunciado": "¿Qué es mejor: una región parallel con dos omp for o dos parallel for seguidos?",
+      "opciones": [
+        {
+          "texto": "Una única región, porque crea los hilos una sola vez",
+          "correcta": true
+        },
+        {
+          "texto": "Dos parallel for, porque son más claros",
+          "correcta": false
+        },
+        {
+          "texto": "Da igual siempre",
+          "correcta": false
+        },
+        {
+          "texto": "Una región única no puede contener dos bucles",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Menos overhead de creación; con nowait se gana más si los bucles son independientes."
+    },
+    {
+      "id": "qkr09h3",
+      "enunciado": "¿Por qué el bubble sort no se paraleliza poniendo parallel for en el bucle interno?",
+      "opciones": [
+        {
+          "texto": "Porque cada comparación depende de la anterior y dos hilos pueden tocar posiciones solapadas",
+          "correcta": true
+        },
+        {
+          "texto": "Porque usa variables de tipo int",
+          "correcta": false
+        },
+        {
+          "texto": "Porque los bucles anidados nunca se paralelizan",
+          "correcta": false
+        },
+        {
+          "texto": "Sí se puede, sin problemas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Alternativa: ordenación par-impar (odd-even transposition), donde en cada fase las parejas no se solapan."
+    },
+    {
+      "id": "q1r63ns",
+      "enunciado": "En la ordenación par-impar, ¿qué garantiza que una fase no empiece antes de que acabe la anterior?",
+      "opciones": [
+        {
+          "texto": "La barrera implícita al final de cada parallel for",
+          "correcta": true
+        },
+        {
+          "texto": "Un critical alrededor del intercambio",
+          "correcta": false
+        },
+        {
+          "texto": "El reduction del bucle",
+          "correcta": false
+        },
+        {
+          "texto": "El orden de los hilos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Dentro de una fase las parejas son independientes; entre fases hay dependencia y la resuelve la barrera."
+    },
+    {
+      "id": "q8l3d95",
+      "enunciado": "Producto escalar con N = 10^8: el speedup con 8 hilos fue solo de 1,6. ¿Cuál es la causa principal según la práctica?",
+      "opciones": [
+        {
+          "texto": "El cálculo está limitado por el ancho de banda de la memoria RAM, no por la CPU",
+          "correcta": true
+        },
+        {
+          "texto": "El overhead de crear 8 hilos",
+          "correcta": false
+        },
+        {
+          "texto": "Una condición de carrera",
+          "correcta": false
+        },
+        {
+          "texto": "El desbordamiento del long long",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Con 10^6 se obtuvieron las mejores aceleraciones; con 10^8 la memoria es el cuello de botella."
+    },
+    {
+      "id": "qv1b1k0",
+      "enunciado": "¿Qué función se usa para medir el tiempo real en OpenMP?",
+      "opciones": [
+        {
+          "texto": "omp_get_wtime()",
+          "correcta": true
+        },
+        {
+          "texto": "omp_get_thread_num()",
+          "correcta": false
+        },
+        {
+          "texto": "clock_gettime_omp()",
+          "correcta": false
+        },
+        {
+          "texto": "MPI_Wtime()",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se resta el valor final menos el inicial y se obtienen segundos. MPI_Wtime es su equivalente en MPI."
+    }
+  ],
+  "redaccion": []
+}

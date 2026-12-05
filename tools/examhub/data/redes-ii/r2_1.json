@@ -1,0 +1,363 @@
+{
+  "asignatura": "Redes II",
+  "asignatura_slug": "redes-ii",
+  "tema": "1 · Implementación, seguridad y amenazas",
+  "tema_id": "r2_1",
+  "orden": 10,
+  "test": [
+    {
+      "id": "qb70qez",
+      "enunciado": "¿Para qué sirve VLSM (Variable Length Subnet Mask)?",
+      "opciones": [
+        {
+          "texto": "Para asignar subredes de distintos tamaños y aprovechar mejor las direcciones IP",
+          "correcta": true
+        },
+        {
+          "texto": "Para cifrar el tráfico entre subredes",
+          "correcta": false
+        },
+        {
+          "texto": "Para que todas las subredes tengan el mismo tamaño",
+          "correcta": false
+        },
+        {
+          "texto": "Para traducir direcciones privadas a públicas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Lo de traducir direcciones privadas a públicas es NAT."
+    },
+    {
+      "id": "qx0fdi6",
+      "enunciado": "Empareja cada protocolo de enrutamiento con su descripción",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "RIP",
+          "Vector de distancia, simple, para redes pequeñas"
+        ],
+        [
+          "OSPF",
+          "Estado de enlace, escalable para redes grandes"
+        ],
+        [
+          "EIGRP",
+          "Propietario de Cisco, combina rasgos de RIP y OSPF"
+        ],
+        [
+          "BGP",
+          "Interconecta sistemas autónomos en Internet"
+        ]
+      ],
+      "explicacion": "Los routers deben soportarlos según el diseño de la red."
+    },
+    {
+      "id": "q4otzj4",
+      "enunciado": "Empareja cada tecnología con su función",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "VLAN",
+          "Segmenta una red física en varias redes lógicas"
+        ],
+        [
+          "NAT",
+          "Varios dispositivos comparten una IP pública"
+        ],
+        [
+          "ACL",
+          "Filtra el tráfico en routers"
+        ]
+      ],
+      "explicacion": "Son configuraciones básicas del administrador de red."
+    },
+    {
+      "id": "qhu4w6x",
+      "enunciado": "¿Qué es NFV?",
+      "opciones": [
+        {
+          "texto": "Sustituir hardware de red por funciones virtuales (VNF) que corren en servidores estándar",
+          "correcta": true
+        },
+        {
+          "texto": "Un protocolo de enrutamiento",
+          "correcta": false
+        },
+        {
+          "texto": "Un tipo de cable de fibra",
+          "correcta": false
+        },
+        {
+          "texto": "Un estándar de cifrado Wi-Fi",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por ejemplo, un firewall o un router en una máquina virtual. SDN centraliza y programa el control."
+    },
+    {
+      "id": "qaauex6",
+      "enunciado": "¿Qué técnica protege la integridad de una imagen ISO descargada?",
+      "opciones": [
+        {
+          "texto": "Comprobar su hash",
+          "correcta": true
+        },
+        {
+          "texto": "Comprimirla",
+          "correcta": false
+        },
+        {
+          "texto": "Copiarla a un USB",
+          "correcta": false
+        },
+        {
+          "texto": "Balancear la carga",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Integridad: sumas de verificación, firmas digitales, control de versiones."
+    },
+    {
+      "id": "qbrfcmb",
+      "enunciado": "¿Qué técnicas ayudan a la disponibilidad? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Redundancia y balanceo de carga",
+          "correcta": true
+        },
+        {
+          "texto": "Protección ante DoS/DDoS",
+          "correcta": true
+        },
+        {
+          "texto": "Cifrar los correos",
+          "correcta": false
+        },
+        {
+          "texto": "Firmar digitalmente los documentos",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El cifrado protege la confidencialidad; la firma, la integridad."
+    },
+    {
+      "id": "qjss2tl",
+      "enunciado": "Empareja cada herramienta con su uso",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Ping / Traceroute",
+          "Pruebas de conectividad y trazado de ruta"
+        ],
+        [
+          "iperf",
+          "Medir ancho de banda y throughput"
+        ],
+        [
+          "Wireshark",
+          "Capturar y analizar paquetes"
+        ],
+        [
+          "SNMP",
+          "Recolectar métricas de los dispositivos"
+        ]
+      ],
+      "explicacion": "Syslog centraliza registros; un SIEM los correlaciona para detectar incidentes."
+    },
+    {
+      "id": "qjxpep5",
+      "enunciado": "¿Qué diferencia hay entre mantenimiento proactivo y reactivo?",
+      "opciones": [
+        {
+          "texto": "El proactivo previene (copias, documentación, monitorización); el reactivo diagnostica fallos ya ocurridos (troubleshooting)",
+          "correcta": true
+        },
+        {
+          "texto": "El reactivo se hace antes de los fallos",
+          "correcta": false
+        },
+        {
+          "texto": "Son lo mismo",
+          "correcta": false
+        },
+        {
+          "texto": "El proactivo solo consiste en comprar hardware nuevo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El reactivo usa ping, traceroute y Wireshark para diagnosticar."
+    },
+    {
+      "id": "qsyzegb",
+      "enunciado": "¿Cuál es el orden de las fases del proceso de seguridad de red?",
+      "opciones": [
+        {
+          "texto": "Planificación y análisis → diseño → construcción → pruebas → implementación",
+          "correcta": true
+        },
+        {
+          "texto": "Implementación → pruebas → diseño → planificación → construcción",
+          "correcta": false
+        },
+        {
+          "texto": "Diseño → implementación → planificación → pruebas → construcción",
+          "correcta": false
+        },
+        {
+          "texto": "Construcción → diseño → pruebas → planificación → implementación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La implementación incluye capacitación, piloto y transferencia a operaciones."
+    },
+    {
+      "id": "qvwxj5q",
+      "enunciado": "¿Qué hace el componente \"dropper\" de un malware?",
+      "opciones": [
+        {
+          "texto": "Instala malware de forma encubierta",
+          "correcta": true
+        },
+        {
+          "texto": "Oculta el malware ante el antivirus",
+          "correcta": false
+        },
+        {
+          "texto": "Ejecuta la acción maliciosa final",
+          "correcta": false
+        },
+        {
+          "texto": "Comprime el malware",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Crypter: ocultar. Payload: acción maliciosa. Packer: comprimir. Downloader: descargar otro malware."
+    },
+    {
+      "id": "q3dti41",
+      "enunciado": "Empareja cada tipo de malware con su característica",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Virus",
+          "Necesita la acción del usuario e infecta ejecutables"
+        ],
+        [
+          "Gusano",
+          "Se propaga solo explotando vulnerabilidades"
+        ],
+        [
+          "Troyano",
+          "Se presenta como software legítimo"
+        ],
+        [
+          "Rootkit",
+          "Se oculta al usuario y al antivirus"
+        ]
+      ],
+      "explicacion": "Ransomware cifra archivos y pide rescate; spyware recopila datos sin consentimiento."
+    },
+    {
+      "id": "q6hjtmj",
+      "enunciado": "¿Cómo podía ejecutarse malware desde un USB al conectarlo?",
+      "opciones": [
+        {
+          "texto": "Mediante Autorun.inf si la reproducción automática está activa",
+          "correcta": true
+        },
+        {
+          "texto": "Mediante el protocolo SNMP",
+          "correcta": false
+        },
+        {
+          "texto": "Solo si se formatea el USB",
+          "correcta": false
+        },
+        {
+          "texto": "No es posible",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Por eso conviene desactivar la reproducción automática."
+    },
+    {
+      "id": "qun4js2",
+      "enunciado": "¿Qué es un ataque XSS?",
+      "opciones": [
+        {
+          "texto": "Inyectar scripts maliciosos en una web por falta de validación de entradas, afectando a cookies o sesiones de quien la visita",
+          "correcta": true
+        },
+        {
+          "texto": "Saturar un servidor con peticiones",
+          "correcta": false
+        },
+        {
+          "texto": "Registrar dominios con errores tipográficos",
+          "correcta": false
+        },
+        {
+          "texto": "Interceptar tráfico Wi-Fi",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Puede provocar robo de credenciales, secuestro de sesión o redirección a sitios falsos."
+    },
+    {
+      "id": "q9u9ayg",
+      "enunciado": "Registrar el dominio goggle.com para engañar a usuarios de google.com es…",
+      "opciones": [
+        {
+          "texto": "Typosquatting",
+          "correcta": true
+        },
+        {
+          "texto": "Ataque homográfico",
+          "correcta": false
+        },
+        {
+          "texto": "XSS",
+          "correcta": false
+        },
+        {
+          "texto": "DDoS",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El ataque homográfico usa caracteres Unicode parecidos (appIe.com con i mayúscula). Punycode los representa en ASCII (xn--…)."
+    },
+    {
+      "id": "qd5mpmh",
+      "enunciado": "¿Qué medidas ayudan contra el phishing? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Filtros antispam",
+          "correcta": true
+        },
+        {
+          "texto": "Formación para detectar phishing",
+          "correcta": true
+        },
+        {
+          "texto": "No usar credenciales corporativas en sitios externos",
+          "correcta": true
+        },
+        {
+          "texto": "Desactivar el firewall",
+          "correcta": false
+        },
+        {
+          "texto": "Compartir contraseñas por correo",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También SIEM, NGFW, cifrado y bloqueo de descargas sospechosas."
+    }
+  ],
+  "redaccion": []
+}

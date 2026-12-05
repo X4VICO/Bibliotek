@@ -218,6 +218,8 @@
           tipo: tipo,
           imagenes: q.imagenes || [],
           tabla: q.tabla || [],
+          senuelos: q.senuelos || [],
+          senuelos_terminos: q.senuelos_terminos || [],
           explicacion: q.explicacion || "",
         });
       });
@@ -440,12 +442,14 @@
   var currentSelection = [];
   var currentMatch = null;
   var locked = false;
+  var kbCursor = -1; // opción resaltada con ↑/↓ (-1 = ninguna)
 
   function renderCurrent() {
     var item = currentItem();
     currentSelection = [];
     currentMatch = null;
     locked = false;
+    kbCursor = -1;
 
     document.getElementById("ticketNum").textContent = String(session.index + 1).padStart(3, "0");
     updateTrail();
@@ -462,6 +466,11 @@
     else renderRedQuestion(item.q);
 
     if (session.answers[item.q.qid]) showAnswered(item);
+
+    // Si la tarjeta quedó fuera de la vista (p. ej. tras bajar a leer la
+    // explicación), se sube para que la pregunta nueva se vea entera.
+    var qCard = document.getElementById("qCard");
+    if (qCard.getBoundingClientRect().top < 0) qCard.scrollIntoView({ block: "start" });
   }
 
   function tagsHtml(q, extra) {
@@ -531,7 +540,8 @@
         (q.tipo === "multi"
           ? '<svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#052420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
           : "<i></i>") +
-        '</span><span class="option-text">' + escapeHtml(opt) + "</span>";
+        '</span><span class="option-text">' + escapeHtml(opt) + "</span>" +
+        (idx < 10 ? '<span class="opt-key" aria-hidden="true">' + ((idx + 1) % 10) + "</span>" : "");
       if (draft.indexOf(idx) > -1) row.classList.add("selected");
       row.addEventListener("click", function () {
         if (locked) return;
@@ -1270,15 +1280,151 @@
   }
   lightbox.addEventListener("click", function () { lightbox.classList.remove("show"); });
 
+  /* ---------- chuleta de atajos ---------- */
+  var elKeysModal = document.getElementById("keysModal");
+  function keysOpen() { return elKeysModal.style.display !== "none"; }
+  function showKeys(show) { elKeysModal.style.display = show ? "flex" : "none"; }
+  document.getElementById("keysBtn").addEventListener("click", function () { showKeys(true); });
+  document.getElementById("kbdHint").addEventListener("click", function () { showKeys(true); });
+  document.getElementById("keysCloseBtn").addEventListener("click", function () { showKeys(false); });
+  elKeysModal.addEventListener("click", function (e) { if (e.target === elKeysModal) showKeys(false); });
+
   /* ---------- keyboard shortcuts ---------- */
+  function isVisible(el) { return !!el && el.offsetParent !== null && !el.disabled; }
+
+  function setKbCursor(i) {
+    var rows = elOptions.children;
+    if (!rows.length) return;
+    if (rows[kbCursor]) rows[kbCursor].classList.remove("kb-focus");
+    kbCursor = (i + rows.length) % rows.length;
+    rows[kbCursor].classList.add("kb-focus");
+    rows[kbCursor].scrollIntoView({ block: "nearest" });
+  }
+
+  function activeTermIdx() {
+    if (!currentMatch) return -1;
+    for (var i = 0; i < currentMatch.termEls.length; i++) {
+      if (currentMatch.termEls[i].classList.contains("active")) return i;
+    }
+    return -1;
+  }
+
+  // Enter: verificar / siguiente, o la acción natural de cada tipo de pregunta.
+  function handleEnter(item) {
+    if (item.kind === "red" && !locked) {
+      var ta = document.getElementById("redInput");
+      if (ta) ta.focus();
+      return;
+    }
+    var reveal = elMatchArea.querySelector(".reveal-btn");
+    if (isVisible(reveal)) { reveal.click(); return; }
+    if (isVisible(elCheckBtn)) elCheckBtn.click();
+  }
+
   document.addEventListener("keydown", function (e) {
-    if (document.getElementById("view-session").style.display === "none") return;
-    if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
-    if (e.key === "Enter") elCheckBtn.click();
-    if (e.key >= "1" && e.key <= "9") {
-      var idx = parseInt(e.key, 10) - 1;
-      var row = elOptions.children[idx];
-      if (row && !locked) row.click();
+    if (!session || document.getElementById("view-session").style.display === "none") return;
+    if (e.altKey) return;
+    var key = e.key;
+    // «?» depende de la distribución del teclado: se aceptan también «/» y «H».
+    var isHelp = key === "?" || key === "/" || key === "h" || key === "H";
+
+    // Con la chuleta abierta solo se atiende a cerrarla.
+    if (keysOpen()) {
+      if (key === "Escape" || isHelp || key === "Enter") { e.preventDefault(); showKeys(false); }
+      return;
+    }
+    if (lightbox.classList.contains("show")) {
+      if (key === "Escape") lightbox.classList.remove("show");
+      return;
+    }
+
+    // Escribiendo en redacción: solo Esc (salir) y Ctrl+Enter (guardar).
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT")) {
+      if (key === "Escape") { e.preventDefault(); ae.blur(); }
+      else if (key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ae.blur(); elCheckBtn.click(); }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey) {
+      if (key === "Enter") { e.preventDefault(); elCheckBtn.click(); }
+      return; // no pisar Ctrl+C, Ctrl+F, etc.
+    }
+
+    var item = currentItem();
+    var lower = key.length === 1 ? key.toLowerCase() : key;
+
+    // Emparejar: con un término seleccionado, la letra lo une a esa definición.
+    if (currentMatch && !locked && /^[a-z]$/.test(lower) && activeTermIdx() > -1) {
+      var def = currentMatch.defEls[lower.charCodeAt(0) - 97];
+      if (def) def.click();
+      e.preventDefault();
+      return;
+    }
+
+    // «¿La sabías?» tras mostrar la respuesta: S = sí, N = no.
+    var selfAssess = elMatchArea.querySelector(".self-assess");
+    if (selfAssess && (lower === "s" || lower === "n")) {
+      e.preventDefault();
+      selfAssess.querySelector(lower === "s" ? ".sa-yes" : ".sa-no").click();
+      return;
+    }
+
+    // Números: opción (test) o término (emparejar). 0 = la décima.
+    if (/^[0-9]$/.test(key)) {
+      var idx = key === "0" ? 9 : parseInt(key, 10) - 1;
+      if (locked) return;
+      e.preventDefault();
+      if (currentMatch) {
+        if (currentMatch.termEls[idx]) currentMatch.termEls[idx].click();
+      } else if (elOptions.children[idx]) {
+        elOptions.children[idx].click();
+        setKbCursor(idx);
+      }
+      return;
+    }
+
+    switch (key) {
+      case "Enter":
+        // Siempre lo gestionamos aquí: si no, un botón con foco (p. ej. tras
+        // hacer clic en «Verificar») recibiría el Enter dos veces.
+        e.preventDefault();
+        if (ae && ae.blur) ae.blur();
+        handleEnter(item);
+        return;
+      case " ":
+        // Con un botón enfocado (navegando con Tab) se deja el Espacio nativo.
+        if (ae && ae.tagName === "BUTTON") return;
+        e.preventDefault();
+        if (!locked && kbCursor > -1 && elOptions.children[kbCursor]) elOptions.children[kbCursor].click();
+        return;
+      case "ArrowDown":
+      case "ArrowUp":
+        if (locked || !elOptions.children.length) return; // deja hacer scroll
+        e.preventDefault();
+        var down = key === "ArrowDown";
+        setKbCursor(kbCursor < 0 ? (down ? 0 : elOptions.children.length - 1) : kbCursor + (down ? 1 : -1));
+        return;
+      case "ArrowRight":
+        e.preventDefault();
+        goTo(session.index + 1); // en la última no finaliza: para eso, Enter o el botón
+        return;
+      case "ArrowLeft":
+        e.preventDefault();
+        goTo(session.index - 1);
+        return;
+      case "Escape":
+        if (elPalettePanel.style.display !== "none") { elPalettePanel.style.display = "none"; return; }
+        var t = activeTermIdx();
+        if (t > -1 && !locked) currentMatch.termEls[t].click();
+        return;
+    }
+    if (isHelp) { e.preventDefault(); showKeys(true); return; }
+
+    switch (lower) {
+      case "s": if (isVisible(elSkipBtn)) { e.preventDefault(); elSkipBtn.click(); } return;
+      case "m": e.preventDefault(); elFlagBtn.click(); return;
+      case "g": if (isVisible(elFlagsNavBtn)) { e.preventDefault(); elFlagsNavBtn.click(); } return;
+      case "p": e.preventDefault(); elPaletteBtn.click(); return;
     }
   });
 })();

@@ -39,87 +39,63 @@
 
   <div id="mainContent" style="display:none;">
 
-    <div class="upload-card">
-      <div class="upload-card-text">
-        <h3>📚 Cargar tus propias preguntas</h3>
-        <p>
-          Sube un archivo <code>.json</code> con tus preguntas (test y/o redacción) y aparecerán
-          agrupadas en <b>Mis preguntas</b>, como una asignatura más — solas en este navegador,
-          sin tocar <code>/data</code> ni el repositorio.
-        </p>
-      </div>
-      <div class="upload-card-actions">
-        <button class="btn-primary" id="customUploadBtn" type="button">
-          Cargar archivo JSON
-        </button>
-        <button class="chip-btn" id="customPromptBtn" type="button">
-          Cómo preparar tus preguntas
-        </button>
-        <button class="chip-btn" id="readmeBtn" type="button">📖 Ver README</button>
-      </div>
-      <input type="file" id="customUploadInput" accept="application/json" style="display:none;">
-    </div>
-
-    <div id="readmeCard" class="readme-card" style="display:none;">
-      <div class="readme-card-head">
-        <h2>📖 README.md</h2>
-      </div>
-      <div id="readmeContent" class="readme-body"></div>
-    </div>
-
-    <div class="section-label">Asignaturas y temas</div>
-    <div class="toolbar">
-      <button class="chip-btn" id="selectAll">Seleccionar todo</button>
-      <button class="chip-btn" id="selectNone">Vaciar selección</button>
-      <button class="chip-btn" id="selectFailed" style="display:none;" title="Selecciona automáticamente, en todas las asignaturas, los temas donde tienes preguntas falladas">Todo lo fallado (todas asignaturas)</button>
-    </div>
-
-    <div id="subjectList"></div>
-
-    <div class="section-label">Progreso guardado (en este navegador)</div>
-    <div class="toolbar">
-      <button class="chip-btn" id="exportProgressBtn" title="Descarga un archivo .json con todo tu progreso, por si cambias de equipo o navegador">Exportar progreso</button>
-      <button class="chip-btn" id="exportFailedBtn" style="display:none;" title="Descarga un .txt con tus preguntas falladas (enunciado, opciones y explicación) listo para pegar en una IA">Exportar falladas</button>
-      <button class="chip-btn" id="importProgressBtn" title="Carga un archivo .json de progreso exportado antes">Importar progreso</button>
-      <input type="file" id="importProgressFile" accept="application/json" style="display:none;">
-      <button class="chip-btn chip-btn-danger" id="clearAllProgressBtn" style="display:none;" title="Borra todo el progreso guardado en este navegador">Borrar todo el progreso</button>
-    </div>
-    <p style="font-size:12px; color:var(--text-faint); margin:-6px 0 0;">
-      Puedes borrar el progreso de un tema o asignatura concretos con el icono 🗑 que aparece cuando ya tienen preguntas practicadas.
-      No hay cuentas ni servidor: todo se guarda solo en este navegador. Usa "Exportar progreso" para llevártelo a otro equipo,
-      y "Exportar falladas" para llevarte solo las preguntas que has fallado a una IA y repasar la teoría.
-    </p>
-
-    <div class="section-label">Modo de sesión</div>
-    <div class="config-row">
-      <div class="config-card">
-        <h3>Comportamiento</h3>
-        <div class="seg" id="modeSeg">
-          <button class="active" data-mode="practice">Práctica</button>
-          <button data-mode="exam">Examen</button>
+    <!-- ============ 1 · QUÉ ESTUDIAR ============ -->
+    <section class="block" style="--accent: var(--cyan);">
+      <div class="block-head">
+        <span class="block-num">01</span>
+        <div class="block-title">
+          <h2>Elige qué estudiar</h2>
+          <p>Abre una asignatura y marca los temas que quieres practicar.</p>
         </div>
-        <p class="seg-desc" id="modeDesc">Corriges cada pregunta al momento y lees la explicación antes de continuar. Ideal para estudiar.</p>
-
-        <span class="field-label">Orden</span>
-        <div class="seg" id="orderSeg">
-          <button class="active" data-order="random">Aleatorio</button>
-          <button data-order="sequential">En orden</button>
+        <div class="toolbar block-tools">
+          <button class="chip-btn" id="selectAll">Seleccionar todo</button>
+          <button class="chip-btn" id="selectNone">Vaciar selección</button>
+          <button class="chip-btn" id="selectFailed" style="display:none;" title="Selecciona automáticamente, en todas las asignaturas, los temas donde tienes preguntas falladas">Todo lo fallado (todas asignaturas)</button>
         </div>
       </div>
-      <div class="config-card">
-        <h3>Cantidad de preguntas</h3>
-        <span class="field-label">Tipo test (<span id="testAvail">0</span> disponibles)</span>
-        <div class="count-row">
-          <input type="range" id="countTest" min="0" max="0" value="0" step="1">
-          <span class="count-val" id="countTestVal">0</span>
-        </div>
-        <span class="field-label">Redacción (<span id="redAvail">0</span> disponibles)</span>
-        <div class="count-row">
-          <input type="range" id="countRed" min="0" max="0" value="0" step="1">
-          <span class="count-val" id="countRedVal">0</span>
+      <div id="subjectList"></div>
+    </section>
+
+    <!-- ============ 2 · CONFIGURAR SESIÓN ============ -->
+    <section class="block" style="--accent: var(--violet);">
+      <div class="block-head">
+        <span class="block-num">02</span>
+        <div class="block-title">
+          <h2>Configura la sesión</h2>
+          <p>Cómo quieres que se corrija, en qué orden y cuántas preguntas.</p>
         </div>
       </div>
-    </div>
+      <div class="config-row">
+        <div class="config-card">
+          <h3>Comportamiento</h3>
+          <div class="seg" id="modeSeg">
+            <button class="active" data-mode="practice">Práctica</button>
+            <button data-mode="exam">Examen</button>
+          </div>
+          <p class="seg-desc" id="modeDesc">Corriges cada pregunta al momento y lees la explicación antes de continuar. Ideal para estudiar.</p>
+
+          <span class="field-label">Orden</span>
+          <div class="seg" id="orderSeg">
+            <button class="active" data-order="random">Aleatorio</button>
+            <button data-order="sequential">En orden</button>
+          </div>
+        </div>
+        <div class="config-card">
+          <h3>Cantidad de preguntas</h3>
+          <span class="field-label">Tipo test (<span id="testAvail">0</span> disponibles)</span>
+          <div class="count-row">
+            <input type="range" id="countTest" min="0" max="0" value="0" step="1">
+            <span class="count-val" id="countTestVal">0</span>
+          </div>
+          <span class="field-label">Redacción (<span id="redAvail">0</span> disponibles)</span>
+          <div class="count-row">
+            <input type="range" id="countRed" min="0" max="0" value="0" step="1">
+            <span class="count-val" id="countRedVal">0</span>
+          </div>
+        </div>
+      </div>
+      <p class="block-note">⌨️ Durante la sesión puedes responder solo con el teclado: pulsa <kbd>?</kbd> dentro del test para ver la chuleta de atajos.</p>
+    </section>
 
     <div class="start-bar">
       <div class="start-info"><b id="selCount">0</b> preguntas seleccionadas &nbsp;·&nbsp; modo <b id="selMode">práctica</b></div>
@@ -128,6 +104,65 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
+
+    <!-- ============ 3 · PROGRESO ============ -->
+    <section class="block" style="--accent: var(--green);">
+      <div class="block-head">
+        <span class="block-num">03</span>
+        <div class="block-title">
+          <h2>Progreso guardado</h2>
+          <p>Se guarda solo en este navegador: sin cuentas ni servidor.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="chip-btn" id="exportProgressBtn" title="Descarga un archivo .json con todo tu progreso, por si cambias de equipo o navegador">Exportar progreso</button>
+        <button class="chip-btn" id="exportFailedBtn" style="display:none;" title="Descarga un .txt con tus preguntas falladas (enunciado, opciones y explicación) listo para pegar en una IA">Exportar falladas</button>
+        <button class="chip-btn" id="importProgressBtn" title="Carga un archivo .json de progreso exportado antes">Importar progreso</button>
+        <input type="file" id="importProgressFile" accept="application/json" style="display:none;">
+        <button class="chip-btn chip-btn-danger" id="clearAllProgressBtn" style="display:none;" title="Borra todo el progreso guardado en este navegador">Borrar todo el progreso</button>
+      </div>
+      <p class="block-note">
+        Puedes borrar el progreso de un tema o asignatura concretos con el icono 🗑 que aparece cuando ya tienen preguntas practicadas.
+        Usa «Exportar progreso» para llevártelo a otro equipo, y «Exportar falladas» para llevarte solo las preguntas que has fallado a una IA y repasar la teoría.
+      </p>
+    </section>
+
+    <!-- ============ 4 · TUS PREGUNTAS ============ -->
+    <section class="block" style="--accent: var(--amber);">
+      <div class="block-head">
+        <span class="block-num">04</span>
+        <div class="block-title">
+          <h2>Tus propias preguntas</h2>
+          <p>Sube un <code>.json</code> y aparecerá como la asignatura <b>Mis preguntas</b>, solo en este navegador.</p>
+        </div>
+      </div>
+      <div class="upload-card">
+        <div class="upload-card-text">
+          <p>
+            Sube un archivo <code>.json</code> con tus preguntas (test y/o redacción) y aparecerán
+            agrupadas en <b>Mis preguntas</b>, como una asignatura más — sin tocar <code>/data</code>
+            ni el repositorio.
+          </p>
+        </div>
+        <div class="upload-card-actions">
+          <button class="btn-primary" id="customUploadBtn" type="button">
+            Cargar archivo JSON
+          </button>
+          <button class="chip-btn" id="customPromptBtn" type="button">
+            Cómo preparar tus preguntas
+          </button>
+          <button class="chip-btn" id="readmeBtn" type="button">📖 Ver README</button>
+        </div>
+        <input type="file" id="customUploadInput" accept="application/json" style="display:none;">
+      </div>
+
+      <div id="readmeCard" class="readme-card" style="display:none;">
+        <div class="readme-card-head">
+          <h2>📖 README.md</h2>
+        </div>
+        <div id="readmeContent" class="readme-body"></div>
+      </div>
+    </section>
   </div>
 
   <div class="lock-modal" id="failedModal" style="display:none;">

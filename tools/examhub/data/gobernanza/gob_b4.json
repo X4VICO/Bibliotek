@@ -1,0 +1,357 @@
+{
+  "asignatura": "Gobernanza, Regulación y Estándares",
+  "asignatura_slug": "gobernanza",
+  "tema": "5 · Normativa nacional: ENS, PIC, NIS2 e IA",
+  "tema_id": "gob_b4",
+  "orden": 50,
+  "test": [
+    {
+      "id": "qel4ewk",
+      "enunciado": "¿A quién se aplica el ENS (RD 311/2022)?",
+      "opciones": [
+        {
+          "texto": "Al sector público español y a los proveedores que le prestan servicios",
+          "correcta": true
+        },
+        {
+          "texto": "Solo a bancos y aseguradoras",
+          "correcta": false
+        },
+        {
+          "texto": "A cualquier empresa de la UE",
+          "correcta": false
+        },
+        {
+          "texto": "Solo a la automoción",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Se basa en la gestión continua de riesgos y en la defensa en profundidad."
+    },
+    {
+      "id": "qzsfy38",
+      "enunciado": "Empareja cada marco de medidas del ENS con su contenido",
+      "opciones": [],
+      "tipo": "matching_table",
+      "tabla": [
+        [
+          "Marco organizativo (org)",
+          "Gobernanza, políticas y roles"
+        ],
+        [
+          "Marco operacional (op)",
+          "Protección diaria, arquitectura de seguridad y respuesta a incidentes"
+        ],
+        [
+          "Medidas de protección (mp)",
+          "Controles técnicos: cifrado, seguridad física, comunicaciones"
+        ]
+      ],
+      "explicacion": "La categoría del sistema (básica, media o alta) determina qué medidas aplicar."
+    },
+    {
+      "id": "q6lps9i",
+      "enunciado": "¿Cada cuánto deben pasar auditoría externa los sistemas ENS de categoría media o alta?",
+      "opciones": [
+        {
+          "texto": "Como mínimo cada dos años",
+          "correcta": true
+        },
+        {
+          "texto": "Cada mes",
+          "correcta": false
+        },
+        {
+          "texto": "Cada diez años",
+          "correcta": false
+        },
+        {
+          "texto": "Nunca: solo autoevaluación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "La realiza una entidad certificadora acreditada."
+    },
+    {
+      "id": "qy2c81m",
+      "enunciado": "¿Qué ley española regula la protección de infraestructuras críticas?",
+      "opciones": [
+        {
+          "texto": "La Ley 8/2011 (Ley PIC), con su reglamento RD 704/2011",
+          "correcta": true
+        },
+        {
+          "texto": "La LOPDGDD 3/2018",
+          "correcta": false
+        },
+        {
+          "texto": "El RD 311/2022",
+          "correcta": false
+        },
+        {
+          "texto": "La Ley 41/2002",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Protege instalaciones cuya perturbación tendría un impacto grave en servicios esenciales (energía, agua, transporte…)."
+    },
+    {
+      "id": "qmvhhq0",
+      "enunciado": "¿Qué plazos de notificación de incidentes significativos impone NIS2?",
+      "opciones": [
+        {
+          "texto": "Aviso inicial en 24 h, informe detallado en 72 h e informe final posterior",
+          "correcta": true
+        },
+        {
+          "texto": "Todo en 1 mes",
+          "correcta": false
+        },
+        {
+          "texto": "Solo un informe anual",
+          "correcta": false
+        },
+        {
+          "texto": "72 h para el aviso inicial y 1 año para el detalle",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El RGPD, por su parte, exige notificar brechas de datos personales en 72 h."
+    },
+    {
+      "id": "q9ehww2",
+      "enunciado": "¿Qué sanción máxima prevé NIS2 para entidades esenciales?",
+      "opciones": [
+        {
+          "texto": "10 millones de euros o el 2 % del volumen de negocio mundial",
+          "correcta": true
+        },
+        {
+          "texto": "20 millones o el 4 %",
+          "correcta": false
+        },
+        {
+          "texto": "35 millones o el 7 %",
+          "correcta": false
+        },
+        {
+          "texto": "600 euros",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Para entidades importantes el máximo es de 7 millones (o el 1,4 %). 35 M€ / 7 % es del régimen de IA."
+    },
+    {
+      "id": "qk8jj4a",
+      "enunciado": "¿Qué categorías de entidades distingue NIS2?",
+      "opciones": [
+        {
+          "texto": "Entidades esenciales y entidades importantes",
+          "correcta": true
+        },
+        {
+          "texto": "Entidades grandes y pequeñas",
+          "correcta": false
+        },
+        {
+          "texto": "Públicas y privadas solamente",
+          "correcta": false
+        },
+        {
+          "texto": "Críticas y no críticas",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Amplía la cobertura a más sectores que la NIS original."
+    },
+    {
+      "id": "qbsflle",
+      "enunciado": "¿Qué exige la normativa sobre las historias clínicas? (elige 2)",
+      "opciones": [
+        {
+          "texto": "Registrar quién accede a cada historia y con qué finalidad",
+          "correcta": true
+        },
+        {
+          "texto": "Notificar las brechas a la AEPD en 72 horas",
+          "correcta": true
+        },
+        {
+          "texto": "Publicarlas para investigación sin restricciones",
+          "correcta": false
+        },
+        {
+          "texto": "Borrarlas tras cada visita",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Los datos de salud son categoría especial; la Ley 41/2002 garantiza la intimidad y el acceso del paciente a su historia."
+    },
+    {
+      "id": "qvue0i3",
+      "enunciado": "¿Qué organismo es la autoridad central de supervisión de la IA en España?",
+      "opciones": [
+        {
+          "texto": "AESIA (Agencia Española de Supervisión de la IA)",
+          "correcta": true
+        },
+        {
+          "texto": "AEPD",
+          "correcta": false
+        },
+        {
+          "texto": "CCN-CERT",
+          "correcta": false
+        },
+        {
+          "texto": "INCIBE",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Sigue un modelo de supervisión híbrido coordinado con otras autoridades sectoriales."
+    },
+    {
+      "id": "qngrqa5",
+      "enunciado": "¿Qué sanción máxima contempla el régimen de IA para infracciones muy graves?",
+      "opciones": [
+        {
+          "texto": "35 millones de euros o el 7 % del volumen de negocio mundial",
+          "correcta": true
+        },
+        {
+          "texto": "20 millones o el 4 %",
+          "correcta": false
+        },
+        {
+          "texto": "10 millones o el 2 %",
+          "correcta": false
+        },
+        {
+          "texto": "1 millón",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además, la autoridad puede retirar provisionalmente del mercado sistemas de IA que causen incidentes graves."
+    },
+    {
+      "id": "qf92s4g",
+      "enunciado": "¿En qué ámbitos se considera de alto riesgo un sistema de IA? (elige 3)",
+      "opciones": [
+        {
+          "texto": "Infraestructuras críticas",
+          "correcta": true
+        },
+        {
+          "texto": "Empleo",
+          "correcta": true
+        },
+        {
+          "texto": "Administración de justicia",
+          "correcta": true
+        },
+        {
+          "texto": "Videojuegos de entretenimiento",
+          "correcta": false
+        },
+        {
+          "texto": "Filtros de spam",
+          "correcta": false
+        }
+      ],
+      "explicacion": "También educación y procesos democráticos."
+    },
+    {
+      "id": "qj5ufu3",
+      "enunciado": "Un sistema de IA usado en un sector crítico debe cumplir una doble exigencia. ¿Cuál?",
+      "opciones": [
+        {
+          "texto": "Fiabilidad algorítmica (AI Act) y seguridad de la infraestructura (NIS2)",
+          "correcta": true
+        },
+        {
+          "texto": "Solo el RGPD",
+          "correcta": false
+        },
+        {
+          "texto": "ISO 9001 e ISO 14001",
+          "correcta": false
+        },
+        {
+          "texto": "Ninguna adicional",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Además afronta dobles obligaciones de notificación de incidentes."
+    },
+    {
+      "id": "qx2nobl",
+      "enunciado": "¿Qué otorga el Data Act a los usuarios?",
+      "opciones": [
+        {
+          "texto": "El derecho de acceder y compartir con terceros los datos generados por sus dispositivos conectados",
+          "correcta": true
+        },
+        {
+          "texto": "El derecho al olvido",
+          "correcta": false
+        },
+        {
+          "texto": "La prohibición de usar IA",
+          "correcta": false
+        },
+        {
+          "texto": "El derecho a no pagar impuestos digitales",
+          "correcta": false
+        }
+      ],
+      "explicacion": "El Data Governance Act (DGA) facilita reutilizar datos del sector público y regula intermediarios de datos."
+    },
+    {
+      "id": "qbpea7y",
+      "enunciado": "¿Qué derecho del RGPD se complementa con la supervisión humana del AI Act?",
+      "opciones": [
+        {
+          "texto": "No ser objeto de decisiones basadas únicamente en tratamiento automatizado con efectos significativos",
+          "correcta": true
+        },
+        {
+          "texto": "La portabilidad",
+          "correcta": false
+        },
+        {
+          "texto": "La rectificación",
+          "correcta": false
+        },
+        {
+          "texto": "La limitación del plazo de conservación",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Es el art. 22 RGPD. La transparencia algorítmica del AI Act ayuda a explicar la lógica aplicada."
+    },
+    {
+      "id": "q5l8n9z",
+      "enunciado": "¿Qué se recomienda para cumplir AI Act, NIS2 y RGPD a la vez?",
+      "opciones": [
+        {
+          "texto": "Un programa GRC integrado con evaluaciones de impacto integradas",
+          "correcta": true
+        },
+        {
+          "texto": "Gestionar cada norma en un departamento aislado",
+          "correcta": false
+        },
+        {
+          "texto": "Cumplir solo la más estricta e ignorar el resto",
+          "correcta": false
+        },
+        {
+          "texto": "Esperar a recibir una sanción",
+          "correcta": false
+        }
+      ],
+      "explicacion": "Integrar evita duplicidades y da coherencia."
+    }
+  ],
+  "redaccion": []
+}
