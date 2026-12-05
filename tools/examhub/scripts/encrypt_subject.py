@@ -86,6 +86,8 @@ def cifrar_archivo(ruta, password):
         # el progreso sin tener que descifrar. Ver scripts/assign_ids.py
         "test_ids": [q.get("id") for q in test] if all(q.get("id") for q in test) else None,
         "redaccion_count": len(redaccion),
+        # idiomas disponibles (en claro, para que el catálogo muestre ES/EN)
+        "idiomas": idiomas_de(test),
         "salt": base64.b64encode(salt).decode("ascii"),
         "iv": base64.b64encode(iv).decode("ascii"),
         "ciphertext": base64.b64encode(ciphertext).decode("ascii"),
@@ -93,12 +95,19 @@ def cifrar_archivo(ruta, password):
 
     if nueva["test_ids"] is None:
         del nueva["test_ids"]
+    if nueva["idiomas"] == ["es"]:
+        del nueva["idiomas"]
     with open(ruta, "w", encoding="utf-8", newline="\n") as f:
         json.dump(nueva, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
     print(f"  [ok] {ruta} cifrado ({nueva['test_count']} test, {nueva['redaccion_count']} redacción)")
     return True
+
+
+def idiomas_de(test):
+    extra = sorted({lang for q in test for lang in (q.get("i18n") or {})})
+    return ["es"] + [l for l in extra if l != "es"]
 
 
 def main():

@@ -21,6 +21,16 @@
     var perm = shuffle(q.opciones.map(function (_, i) { return i; }));
     var copy = Object.assign({}, q);
     copy.opciones = perm.map(function (i) { return q.opciones[i]; });
+    // Las traducciones se barajan con la misma permutación para que la
+    // opción i siga siendo la misma en todos los idiomas.
+    if (q.tr) {
+      copy.tr = {};
+      Object.keys(q.tr).forEach(function (lang) {
+        var t = Object.assign({}, q.tr[lang]);
+        if (t.opciones) t.opciones = perm.map(function (i) { return q.tr[lang].opciones[i]; });
+        copy.tr[lang] = t;
+      });
+    }
     copy.correct_indices = perm
       .map(function (orig, nuevo) { return q.correct_indices.indexOf(orig) > -1 ? nuevo : -1; })
       .filter(function (i) { return i > -1; });
@@ -44,6 +54,63 @@
   }
 
   function numAsc(a, b) { return a - b; }
+
+  /* ---------- idioma de las preguntas ----------
+     Una pregunta puede traer traducciones en "i18n": {"en": {enunciado,
+     opciones:[textos en el mismo orden], explicacion, tabla, senuelos,
+     senuelos_terminos}}. Lo que falte en la traducción se queda en castellano.
+     Cambiar de idioma no cambia la pregunta (mismo id, mismo progreso). */
+  var LANG_KEY = "examhub.lang";
+  var LANG_FIELDS = ["enunciado", "opciones", "explicacion", "tabla", "senuelos", "senuelos_terminos"];
+  var currentLang = "es";
+  try { currentLang = localStorage.getItem(LANG_KEY) || "es"; } catch (e) { /* sin localStorage */ }
+
+  function buildTr(q, base) {
+    var en = q.i18n && q.i18n.en;
+    if (!en) return null;
+    var es = {};
+    LANG_FIELDS.forEach(function (k) { es[k] = base[k]; });
+    var t = {};
+    LANG_FIELDS.forEach(function (k) {
+      var v = en[k];
+      if (k === "opciones" && Array.isArray(v) && v.length === base.opciones.length) {
+        t[k] = v.map(function (x, i) { return x || base.opciones[i]; });
+      } else if (k !== "opciones" && v && (typeof v === "string" || v.length)) {
+        t[k] = v;
+      } else {
+        t[k] = base[k];
+      }
+    });
+    return { es: es, en: t };
+  }
+
+  function applyLang(q) {
+    if (!q.tr) return q;
+    var t = q.tr[currentLang] || q.tr.es;
+    LANG_FIELDS.forEach(function (k) { q[k] = t[k]; });
+    return q;
+  }
+
+  function sessionHasLang() {
+    return !!(session && session.test.some(function (q) { return q.tr; }));
+  }
+
+  function updateLangBtn() {
+    var btn = document.getElementById("langBtn");
+    if (!btn) return;
+    btn.style.display = sessionHasLang() ? "" : "none";
+    btn.querySelector("span").textContent = currentLang.toUpperCase();
+    btn.title = currentLang === "en" ? "Questions in English — cambiar a castellano (L)" : "Preguntas en castellano — cambiar a inglés (L)";
+  }
+
+  function toggleLang() {
+    if (!sessionHasLang()) return;
+    currentLang = currentLang === "en" ? "es" : "en";
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) { /* sin localStorage */ }
+    session.test.forEach(applyLang);
+    updateLangBtn();
+    renderCurrent();
+  }
 
   function shortCode(name) {
     var words = name.replace(/[()]/g, "").split(/\s+/).filter(Boolean);
@@ -222,6 +289,9 @@
           senuelos_terminos: q.senuelos_terminos || [],
           explicacion: q.explicacion || "",
         });
+        var last = testPool[testPool.length - 1];
+        var tr = buildTr(q, last);
+        if (tr) last.tr = tr;
       });
       (data.redaccion || []).forEach(function (q, idx) {
         redPool.push({
@@ -255,7 +325,7 @@
     });
 
     // Opciones siempre barajadas: la posición de la correcta no da pistas
-    testPool = testPool.map(shuffleOptions);
+    testPool = testPool.map(shuffleOptions).map(applyLang);
 
     if (config.order === "random") {
       testPool = shuffle(testPool);
@@ -272,6 +342,7 @@
 
   function startSession(files, customPools) {
     var pools = customPools || buildPools(files);
+    pools.testPool.forEach(applyLang);
     session = {
       files: files,
       test: pools.testPool,
@@ -292,6 +363,7 @@
     document.getElementById("lgCorrect").style.display = isExam ? "none" : "";
     document.getElementById("lgWrong").style.display = isExam ? "none" : "";
     document.getElementById("lgAnswered").style.display = isExam ? "" : "none";
+    updateLangBtn();
     startTimer();
     buildTrail();
     renderCurrent();
@@ -1103,6 +1175,8 @@
     }
   });
 
+  document.getElementById("langBtn").addEventListener("click", toggleLang);
+
   /* ---------- results ---------- */
   var lastFailedQs = [];
 
@@ -1458,6 +1532,7 @@
       case "m": e.preventDefault(); elFlagBtn.click(); return;
       case "g": if (isVisible(elFlagsNavBtn)) { e.preventDefault(); elFlagsNavBtn.click(); } return;
       case "p": e.preventDefault(); elPaletteBtn.click(); return;
+      case "l": if (sessionHasLang()) { e.preventDefault(); toggleLang(); } return;
     }
   });
 })();

@@ -229,6 +229,7 @@
           "</div>" +
           '<div class="topic-name">' + escapeHtml(t.nombre) + "</div>" +
           '<div class="topic-count">' + t.test_count + " test" + (t.redaccion_count ? " · " + t.redaccion_count + " redacción" : "") +
+          (hasEnglish(t) ? ' · <span class="lang-tag" title="Tiene traducción al inglés">ES/EN</span>' : "") +
           (st.failed ? ' · <span style="color:var(--red)">' + st.failed + " falladas</span>" : "") +
           "</div>" +
           '<div class="topic-progress"><div style="width:' + st.pct + '%"></div></div>';
@@ -680,6 +681,24 @@
   var sessionMode = "practice";
   var sessionOrder = "random";
 
+  // Idioma de las preguntas: se guarda en localStorage y lo lee quiz.html
+  // (allí también se puede cambiar en mitad de la sesión con el botón ES/EN).
+  var LANG_KEY = "examhub.lang";
+  function getLang() {
+    try { return localStorage.getItem(LANG_KEY) || "es"; } catch (e) { return "es"; }
+  }
+  function hasEnglish(t) {
+    return (t.idiomas || []).indexOf("en") > -1;
+  }
+  function refreshLangCard() {
+    var any = selectedTemas().some(hasEnglish);
+    document.getElementById("langField").style.display = any ? "" : "none";
+    var lang = getLang();
+    document.querySelectorAll("#langSeg button").forEach(function (x) {
+      x.classList.toggle("active", x.dataset.lang === lang);
+    });
+  }
+
   function setupControls() {
     document.getElementById("modeSeg").addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -699,6 +718,13 @@
       document.querySelectorAll("#orderSeg button").forEach(function (x) { x.classList.remove("active"); });
       b.classList.add("active");
       sessionOrder = b.dataset.order;
+    });
+
+    document.getElementById("langSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (err) { /* sin localStorage */ }
+      refreshLangCard();
     });
 
     ["countTest", "countRed"].forEach(function (id) {
@@ -744,6 +770,7 @@
             asignatura_slug: a.slug,
             test_count: t.test_count,
             redaccion_count: t.redaccion_count,
+            idiomas: t.idiomas,
           });
         }
       });
@@ -764,6 +791,7 @@
     cr.value = totalRed;
     document.getElementById("testAvail").textContent = totalTest;
     document.getElementById("redAvail").textContent = totalRed;
+    refreshLangCard();
     refreshSummary();
   }
 

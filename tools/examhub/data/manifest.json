@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:34:42Z",
+  "generated_at": "2026-12-05T19:19:31Z",
   "asignaturas": [
     {
       "slug": "control-d-acces",
@@ -321,6 +321,10 @@
           "test_count": 28,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "qbtb2nq",
             "q5opffa",
@@ -360,6 +364,10 @@
           "test_count": 35,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "q5tvd3q",
             "q0ndohg",
@@ -406,6 +414,10 @@
           "test_count": 62,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "qgdfur5",
             "qva1e7g",
@@ -479,6 +491,10 @@
           "test_count": 35,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "q3fn5dq",
             "q53bhow",
@@ -525,6 +541,10 @@
           "test_count": 51,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "q0adaie",
             "q6177wb",
@@ -587,6 +607,10 @@
           "test_count": 33,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "qvvwf62",
             "qdocbhs",
@@ -631,6 +655,10 @@
           "test_count": 36,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "q2053wb",
             "qdngfe7",
@@ -678,6 +706,10 @@
           "test_count": 30,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "qgs9m79",
             "qj8sker",
@@ -719,6 +751,10 @@
           "test_count": 37,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "qmpqnwd",
             "q8w0cwd",
@@ -767,6 +803,10 @@
           "test_count": 92,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "q7jnlto",
             "qrs2uif",
@@ -870,6 +910,10 @@
           "test_count": 68,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "q1v7lf4",
             "qlmbkxc",
@@ -949,6 +993,10 @@
           "test_count": 185,
           "redaccion_count": 0,
           "encrypted": true,
+          "idiomas": [
+            "es",
+            "en"
+          ],
           "test_ids": [
             "qz8kr7u",
             "qe2rnt1",
