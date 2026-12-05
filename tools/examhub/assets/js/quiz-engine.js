@@ -288,8 +288,39 @@
     document.getElementById("ticketTotal").textContent = String(session.total).padStart(3, "0");
     document.getElementById("view-results").style.display = "none";
     document.getElementById("view-session").style.display = "block";
+    var isExam = session.mode === "exam";
+    document.getElementById("lgCorrect").style.display = isExam ? "none" : "";
+    document.getElementById("lgWrong").style.display = isExam ? "none" : "";
+    document.getElementById("lgAnswered").style.display = isExam ? "" : "none";
+    startTimer();
     buildTrail();
     renderCurrent();
+  }
+
+  /* ---------- cronómetro de la sesión ---------- */
+  var elTimer = document.getElementById("sessionTimer");
+  var timerId = null;
+
+  function formatElapsed(ms) {
+    var secs = Math.floor(ms / 1000);
+    var h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+    var mm = String(m).padStart(h ? 2 : 1, "0") + ":" + String(s).padStart(2, "0");
+    return h ? h + ":" + mm : mm;
+  }
+
+  function tickTimer() {
+    elTimer.textContent = formatElapsed(Date.now() - session.startTime);
+  }
+
+  function startTimer() {
+    stopTimer();
+    tickTimer();
+    timerId = setInterval(tickTimer, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
   }
 
   function currentItem() {
@@ -307,6 +338,8 @@
     var a = session.answers[q.qid];
     if (!a) return "";
     if (a.skipped) return "st-skipped";
+    // En examen no se delata si está bien o mal hasta el informe final.
+    if (session.mode === "exam") return "done-answered";
     if (i < session.test.length) return a.correct ? "done-correct" : "done-wrong";
     return "done-correct"; // redacción guardada / matching revelado cuenta como completada
   }
@@ -1111,8 +1144,8 @@
     document.getElementById("statCorrect").textContent = correct;
     document.getElementById("statWrong").textContent = wrong;
     document.getElementById("statSkipped").textContent = skipped + redSkipped;
-    var secs = Math.round((Date.now() - session.startTime) / 1000);
-    document.getElementById("statTime").textContent = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+    stopTimer();
+    document.getElementById("statTime").textContent = formatElapsed(Date.now() - session.startTime);
 
     document.getElementById("testResultsSection").style.display = session.test.length ? "block" : "none";
 
