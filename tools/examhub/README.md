@@ -153,8 +153,11 @@ desde el menú del navegador para que se abra como una app.
 - **Sin repetidas:** si una pregunta aparece en varios temas (p. ej. un
   examen final que repite preguntas de los módulos), solo sale una vez.
 - **Modo práctica:** corriges cada pregunta al momento y ves la explicación.
-- **Modo examen:** respondes sin saber si aciertas; al final, el informe
-  lista las falladas con la respuesta correcta y la explicación.
+- **Modo examen:** respondes sin saber si aciertas. La barra de progreso y la
+  paleta marcan las preguntas como «respondidas» (violeta), sin verde ni rojo.
+  Al final, el informe lista las falladas con la respuesta correcta y la explicación.
+- **Cronómetro:** la cabecera de la sesión muestra el tiempo que llevas; se para
+  al terminar y el tiempo total sale en el informe.
 - **Preguntas de "Mostrar respuesta"** (emparejar con imagen o tabla): tras
   ver la solución dices si la sabías, y eso es lo que cuenta en tu progreso.
 
