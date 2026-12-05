@@ -31,14 +31,17 @@
     <div class="session-head">
       <div class="ticket-id">TICKET <b id="ticketNum">001</b> / <span id="ticketTotal">000</span></div>
       <div class="head-actions">
-        <button class="icon-btn" id="paletteBtn" title="Ver todas las preguntas">
+        <button class="icon-btn" id="keysBtn" title="Atajos de teclado (?)">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="paletteBtn" title="Ver todas las preguntas (P)">
           <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/></svg>
         </button>
-        <button class="icon-btn flags-btn" id="flagsNavBtn" title="Ir a la siguiente marcada" style="display:none;">
+        <button class="icon-btn flags-btn" id="flagsNavBtn" title="Ir a la siguiente marcada (G)" style="display:none;">
           <svg viewBox="0 0 24 24" fill="none"><path d="M5 3v18M5 4h11l-2.5 3.5L16 11H5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="flags-badge" id="flagsBadge">0</span>
         </button>
-        <button class="icon-btn" id="flagBtn" title="Marcar para repasar">
+        <button class="icon-btn" id="flagBtn" title="Marcar para repasar (M)">
           <svg viewBox="0 0 24 24" fill="none"><path d="M5 3v18M5 4h11l-2.5 3.5L16 11H5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button class="icon-btn" id="exitBtn" title="Salir de la sesión">
@@ -80,7 +83,10 @@
 
     <div class="action-bar">
       <div class="action-bar-inner">
-        <span class="multi-hint" id="multiHint"></span>
+        <div class="hint-col">
+          <span class="multi-hint" id="multiHint"></span>
+          <button type="button" class="kbd-hint" id="kbdHint">⌨ pulsa <kbd>?</kbd> para ver los atajos de teclado</button>
+        </div>
         <div>
           <button class="btn-secondary" id="skipBtn">Saltar</button>
           <button class="btn-primary" id="checkBtn">Verificar respuesta</button>
@@ -139,6 +145,61 @@
     <div class="end-actions">
       <button class="btn-primary" id="retryFailedBtn">Repasar solo las falladas</button>
       <button class="btn-secondary" id="restartBtn">Volver al catálogo</button>
+    </div>
+  </div>
+
+  <!-- ============ CHULETA DE ATAJOS ============ -->
+  <div class="lock-modal" id="keysModal" style="display:none;">
+    <div class="lock-modal-card keys-card">
+      <h3>⌨ Atajos de teclado</h3>
+      <p>Puedes hacer todo el test sin tocar el ratón. Pulsa <kbd>?</kbd> o <kbd>Esc</kbd> para cerrar.</p>
+
+      <div class="keys-group">
+        <h4>Responder</h4>
+        <div class="keys-list">
+          <span><kbd>1</kbd>…<kbd>9</kbd> <kbd>0</kbd></span><span>Elegir la opción con ese número (<kbd>0</kbd> = la 10.ª)</span>
+          <span><kbd>↑</kbd> <kbd>↓</kbd></span><span>Moverse por las opciones</span>
+          <span><kbd>Espacio</kbd></span><span>Marcar / desmarcar la opción resaltada</span>
+          <span><kbd>Enter</kbd></span><span>Verificar respuesta · si ya está corregida, siguiente pregunta</span>
+          <span><kbd>S</kbd></span><span>Saltar la pregunta (dejarla en blanco)</span>
+        </div>
+      </div>
+
+      <div class="keys-group">
+        <h4>Emparejar</h4>
+        <div class="keys-list">
+          <span><kbd>1</kbd>…<kbd>9</kbd></span><span>Seleccionar el término de la izquierda</span>
+          <span><kbd>A</kbd>…<kbd>Z</kbd></span><span>Con un término seleccionado: unirlo a esa definición</span>
+          <span><kbd>Esc</kbd></span><span>Soltar el término seleccionado</span>
+          <span><kbd>Enter</kbd></span><span>Comprobar emparejamiento · «Mostrar respuesta» si es de solo ver</span>
+          <span><kbd>S</kbd> / <kbd>N</kbd></span><span>Tras ver la respuesta: «¿La sabías?» sí / no</span>
+        </div>
+      </div>
+
+      <div class="keys-group">
+        <h4>Redacción</h4>
+        <div class="keys-list">
+          <span><kbd>Enter</kbd></span><span>Empezar a escribir en el cuadro de texto</span>
+          <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span>Guardar y continuar</span>
+          <span><kbd>Esc</kbd></span><span>Salir del cuadro de texto (vuelven los atajos)</span>
+        </div>
+      </div>
+
+      <div class="keys-group">
+        <h4>Moverse por la sesión</h4>
+        <div class="keys-list">
+          <span><kbd>←</kbd> <kbd>→</kbd></span><span>Pregunta anterior / siguiente (sin responder)</span>
+          <span><kbd>M</kbd></span><span>Marcar / desmarcar para repasar</span>
+          <span><kbd>G</kbd></span><span>Ir a la siguiente pregunta marcada</span>
+          <span><kbd>P</kbd></span><span>Abrir / cerrar la paleta de preguntas</span>
+          <span><kbd>?</kbd> <kbd>H</kbd></span><span>Mostrar / ocultar esta chuleta</span>
+          <span><kbd>Esc</kbd></span><span>Cerrar paneles, imágenes y esta chuleta</span>
+        </div>
+      </div>
+
+      <div class="lock-modal-actions">
+        <button class="btn-primary" id="keysCloseBtn">Entendido</button>
+      </div>
     </div>
   </div>
 
