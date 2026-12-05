@@ -116,6 +116,30 @@ tabla o con una imagen de la respuesta, puedes usar:
 ```
 La web muestra un botón "Mostrar respuesta".
 
+### Preguntas en varios idiomas (opcional)
+
+Una pregunta puede llevar su traducción dentro de `i18n`, sin duplicar temas:
+
+```json
+{ "enunciado": "¿Qué puerto usa SSH?",
+  "opciones": [{"texto": "22", "correcta": true}, {"texto": "Ninguno"}],
+  "explicacion": "SSH escucha en el 22.",
+  "i18n": { "en": {
+    "enunciado": "Which port does SSH use?",
+    "opciones": ["22", "None"],
+    "explicacion": "SSH listens on 22." } } }
+```
+
+- `opciones` es una lista de textos **en el mismo orden** que las originales
+  (la corrección sale siempre de `correcta` del original). También se pueden
+  traducir `tabla` (mismas filas), `senuelos` y `senuelos_terminos`.
+- Lo que no esté traducido se muestra en castellano.
+- `build_manifest.py` detecta los idiomas y añade `"idiomas": ["es","en"]` al
+  tema en el manifest (en los cifrados lo guarda `encrypt_subject.py` en claro).
+- En el hub, al elegir temas con inglés aparece **Idioma de las preguntas**;
+  durante la sesión se cambia con el botón del globo (ES/EN) o la tecla **L**.
+  La preferencia se guarda en el navegador.
+
 
 ---
 
@@ -158,6 +182,8 @@ desde el menú del navegador para que se abra como una app.
   Al final, el informe lista las falladas con la respuesta correcta y la explicación.
 - **Cronómetro:** la cabecera de la sesión muestra el tiempo que llevas; se para
   al terminar y el tiempo total sale en el informe.
+- **Idioma:** en temas traducidos (CyberOps, de momento) el globo de la
+  cabecera o la tecla **L** cambian entre castellano e inglés al vuelo.
 - **Preguntas de "Mostrar respuesta"** (emparejar con imagen o tabla): tras
   ver la solución dices si la sabías, y eso es lo que cuenta en tu progreso.
 
@@ -267,6 +293,7 @@ no teclearla en cada script de una misma sesión.
 | `test[].tipo` | string | no | `matching_table` / `matching_image` para preguntas de emparejar |
 | `test[].tabla` | array | solo si `tipo: matching_table` | Filas `[clave, valor]` |
 | `test[].imagenes` | array | solo si `tipo: matching_image` (o como imagen normal de apoyo) | URLs de imagen |
+| `test[].i18n` | object | no | Traducciones por idioma: `{"en": {enunciado, opciones[], explicacion, tabla, senuelos, senuelos_terminos}}` |
 | `redaccion` | array | sí (puede ser `[]`) | Preguntas de desarrollo |
 | `redaccion[].titulo` | string | sí | Título corto |
 | `redaccion[].enunciado` | string | sí | Enunciado completo |

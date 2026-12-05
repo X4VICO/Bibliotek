@@ -231,6 +231,7 @@ kbd{
 .topic-card.checked .topic-check svg{opacity:1;}
 .topic-name{font-size:13px; font-weight:500; line-height:1.35;}
 .topic-count{font-family:var(--font-mono); font-size:11px; color:var(--text-faint);}
+.lang-tag{color:var(--cyan);}
 .topic-progress{height:3px; border-radius:3px; background:var(--line-soft); overflow:hidden; margin-top:1px;}
 .topic-progress > div{height:100%; background:var(--green);}
 
@@ -289,6 +290,8 @@ kbd{
 .icon-btn:hover{color:var(--text); border-color:var(--text-faint);}
 .icon-btn.flagged{color:var(--amber); border-color:var(--amber);}
 .icon-btn svg{width:16px;height:16px;}
+.icon-btn.lang-btn{width:auto; padding:0 9px; gap:5px; color:var(--cyan);}
+.lang-code{font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; letter-spacing:.04em;}
 
 .trail{display:flex; gap:3px; margin-bottom:16px; flex-wrap:wrap;}
 .trail i{flex:1; min-width:4px; height:5px; border-radius:3px; background:var(--line-soft); cursor:pointer; transition:.15s;}

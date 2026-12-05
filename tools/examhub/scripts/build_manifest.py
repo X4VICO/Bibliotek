@@ -40,6 +40,14 @@ def ids_de(data):
     return ids
 
 
+def idiomas_de(data):
+    """Idiomas de las preguntas del tema: ["es"] o p. ej. ["es", "en"]."""
+    if data.get("encrypted"):
+        return data.get("idiomas") or ["es"]
+    extra = sorted({lang for q in data.get("test", []) for lang in (q.get("i18n") or {})})
+    return ["es"] + [l for l in extra if l != "es"]
+
+
 def validar_tema(data, ruta):
     errores = []
     if data.get("encrypted"):
@@ -63,6 +71,12 @@ def validar_tema(data, ruta):
         correctas = sum(1 for o in p.get("opciones", []) if o.get("correcta"))
         if correctas == 0:
             errores.append(f"test[{i}] no tiene ninguna opción marcada como correcta")
+    for i, p in enumerate(data.get("test", [])):
+        for lang, tr in (p.get("i18n") or {}).items():
+            if "opciones" in tr and len(tr["opciones"]) != len(p.get("opciones", [])):
+                errores.append(f"test[{i}] i18n.{lang}: opciones no tiene las mismas que el original")
+            if "tabla" in tr and len(tr["tabla"]) != len(p.get("tabla", [])):
+                errores.append(f"test[{i}] i18n.{lang}: tabla no tiene las mismas filas que el original")
     ids = [q.get("id") for q in data.get("test", []) if q.get("id")]
     if len(ids) != len(set(ids)):
         errores.append("hay ids de pregunta repetidos en este tema")
@@ -124,6 +138,9 @@ def main():
                 "redaccion_count": n_red,
                 "encrypted": bool(data.get("encrypted")),
             }
+            idiomas = idiomas_de(data)
+            if idiomas != ["es"]:
+                tema["idiomas"] = idiomas
             ids = ids_de(data)
             if ids:
                 tema["test_ids"] = ids
