@@ -9,6 +9,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" integrity="sha384-Ay26V7L8bsJTsX9Sxclnvsn+hkdiwRnrjZJXqKmkIDobPgIIWBOVguEcQQLDuhfN" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link href="css/styles.css" rel="stylesheet" />
+
+    <!-- Librería para renderizar el README (versión fijada + comprobación de integridad) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+            integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+"
+            crossorigin="anonymous"></script>
 </head>
 
 <body class="bg-dark text-light d-flex flex-column min-vh-100">
@@ -21,7 +26,7 @@
             </a>
 
             <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="assets/0xFlag_Logo.png" alt="Logo" width="40" height="auto" class="d-inline-block align-text-center me-2">
+                <img src="assets/0xFlag_NoBkg.png" alt="Logo" width="40" height="auto" class="d-inline-block align-text-center me-2">
                 <span class="fw-bold font-monospace">0xFlag</span>
             </a>
 
@@ -77,11 +82,14 @@
             <div class="row gx-5 justify-content-center">
                 <div class="col-lg-8">
                     <div class="text-center my-4">
-                        <h1 class="display-5 fw-bolder text-white mb-2 separator-lila">0xFlag</h1>
+                        <h1 class="display-5 fw-bolder text-white mb-2">0xFlag</h1>
                         <h2 class="text-success font-monospace fs-4">CTF Helper & Automation Toolkit</h2>
                         <p class="lead text-white-50 mb-4">
                             Herramienta creada para automatizar tus retos CTF. Céntrate en hackear, no en recordar sintaxis.
                         </p>
+                        <button type="button" class="btn btn-outline-success font-monospace" data-bs-toggle="modal" data-bs-target="#readmeModal">
+                            <i class="bi bi-book"></i> Leer el README
+                        </button>
                     </div>
                 </div>
             </div>
@@ -132,6 +140,29 @@
     <footer class="bg-dark border-top border-secondary text-white-50 text-center py-3 mt-auto font-monospace small">
         © 2026 0xFlag - Bibliotek Suite
     </footer>
+
+    <!-- Modal README -->
+    <div class="modal fade" id="readmeModal" tabindex="-1" aria-labelledby="readmeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content bg-card border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title font-monospace text-success" id="readmeModalLabel">
+                        <i class="bi bi-book"></i> README
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body readme-body" id="readme-content">
+                    <p class="text-white-50 font-monospace">⏳ Cargando README.md…</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <a class="btn btn-outline-success btn-sm font-monospace" href="https://github.com/X4VICO/Bibliotek/tree/main/tools/0xflag" target="_blank" rel="noopener">
+                        <i class="bi bi-github"></i> Ver en GitHub
+                    </a>
+                    <button type="button" class="btn btn-success btn-sm font-monospace" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <script src="js/commands.js"></script>

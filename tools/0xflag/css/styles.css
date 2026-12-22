@@ -37,7 +37,7 @@
   color: #ffffff;
 }
 
-body, 
+body,
 .bg-dark {
   background-color: var(--bg-main) !important;
   background-image:
@@ -47,6 +47,28 @@ body,
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-body);
+}
+
+/* Rejilla tenue tipo "blueprint" de fondo (bajo todo el contenido) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(33, 216, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 216, 248, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 55%, transparent 100%);
+}
+
+/* El fondo transparente de .bg-dark deja ver la rejilla en navbar/footer/cards */
+.navbar.bg-dark,
+footer.bg-dark,
+header.bg-dark {
+  background-color: transparent !important;
 }
 
 /* Tipografías Cyber */
@@ -244,3 +266,80 @@ code, pre, .font-monospace {
 .btn-copy {
   cursor: pointer;
 }
+
+/* 6. Modal README */
+.bg-card {
+  background-color: var(--bg-card) !important;
+}
+
+.readme-body {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.readme-body h1,
+.readme-body h2,
+.readme-body h3 {
+  font-family: var(--font-display);
+  color: var(--cyber-green);
+  margin-top: 1.4rem;
+}
+
+.readme-body h1 { font-size: 1.5rem; }
+.readme-body h2 { font-size: 1.25rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+.readme-body h3 { font-size: 1.05rem; color: var(--cyber-blue); }
+
+.readme-body a { color: var(--cyber-blue); }
+
+.readme-body code {
+  font-family: var(--font-mono);
+  background: var(--bg-main);
+  color: var(--cyber-green);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+
+.readme-body pre {
+  background: var(--bg-main);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.readme-body pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+}
+
+.readme-body blockquote {
+  border-left: 3px solid var(--cyber-lila);
+  margin: 1rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--text-dim);
+}
+
+.readme-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+}
+
+.readme-body th,
+.readme-body td {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+}
+
+.readme-body th {
+  background: var(--panel-hi);
+  color: var(--cyber-green);
+  font-family: var(--font-mono);
+}
+
+.readme-body img { max-width: 100%; height: auto; }
